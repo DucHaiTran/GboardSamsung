@@ -53,7 +53,7 @@ Built as a focused downstream fork of [jasonwu1994/Gboard-patches](https://githu
     </td>
     <td valign="top" width="50%">
       <h4>🎯 Samsung-Style 2D Cursor Control Veil <code>NEW</code></h4>
-      Built directly into Spacebar language swipe: dims the keyboard with a minimalist One UI icon and a live <b>«Cursor control»</b> label automatically matching your active keyboard layout language (20 locales).
+      Built directly into Spacebar language swipe: dims the keyboard and navigation bar area to the very bottom with a minimalist One UI icon and a live <b>«Cursor control»</b> label matching your active keyboard layout (20 locales), plus clean cursor movement inside Gboard Translate.
     </td>
   </tr>
   <tr>
@@ -121,6 +121,25 @@ Built as a focused downstream fork of [jasonwu1994/Gboard-patches](https://githu
 ---
 
 ## 📸 Preview
+
+### ✨ v4.22.0 - Autofill Toolbar Key, Full-Bottom Cursor Veil & Translate Cursor Fix
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/assets/preview-autofill-toolbar.jpg" alt="Autofill Toolbar Button" width="260"/><br/>
+      <sub><b>Autofill Key on Toolbar</b>: One-tap access to saved passwords and passkeys (Bitwarden, Google, Samsung Pass) even when system autofill does not pop up automatically (off by default in Patch settings)</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/assets/preview-spacebar-cursor-veil.jpg" alt="Full-Bottom Cursor Control Veil" width="260"/><br/>
+      <sub><b>Full-Bottom Cursor Veil</b>: The spacebar cursor dimming veil now extends smoothly all the way down under the system navigation buttons</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/assets/preview-spacebar-translate-cursor.jpg" alt="Translate Input Cursor Control" width="260"/><br/>
+      <sub><b>Translate Input Cursor</b>: Sliding on the spacebar inside Gboard's Translate bar moves the cursor accurately inside the translation box without dimming the screen</sub>
+    </td>
+  </tr>
+</table>
 
 ### ✨ v4.20.0 — Keys Cafe-Style Visual Effects, Custom Sounds & Suggestion Studio
 

@@ -50,6 +50,18 @@
       "options": []
     },
     {
+      "name": "Autofill Toolbar Button",
+      "description": "Adds a secure Autofill quick-access button to the toolbar and tools grid to manually trigger your active Android Autofill provider (Bitwarden, Google Password Manager, Samsung Pass, 1Password, KeePassDX, Proton Pass) when automatic suggestions do not appear. Includes an optional fallback to open your password manager if the active field rejects manual Autofill.\nДобавляет кнопку быстрого доступа к автозаполнению (Autofill) в сетку инструментов и на тулбар для ручного вызова активного менеджера паролей Android (Bitwarden, Google Менеджер паролей, Samsung Pass, 1Password, KeePassDX, Proton Pass), если подсказки не появились автоматически. Включает опциональный переход в менеджер паролей, если поле не поддерживает ручной Autofill.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.5.4.993608717-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Backup & Restore",
       "description": "Export or restore all Patches settings, and back up, compare, or restore the Gboard PB/XML flag store.\nЭкспорт и восстановление всех настроек патчей, а также резервное копирование и сравнение хранилища флагов Gboard (PB/XML).",
       "use": true,
