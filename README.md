@@ -12,16 +12,38 @@
 
 *A curated, no-root Morphe patch suite for Gboard — pairing Google's typing engine and predictions with Samsung Keys Cafe-style visual effects & custom sounds, Samsung-grade gestures, true AMOLED black, whole-block clipboard, Text Shortcuts, and quality-of-life upgrades you won't find in stock Gboard.*
 
-[English](README.md) · [Русский](README.ru.md)
+**English** · [Русский](README.ru.md)
 
-[![Add to Morphe](https://img.shields.io/badge/Add%20to%20Morphe-1--Tap%20Install-1a73e8?style=for-the-badge&logo=android&logoColor=white)](https://morphe.software/add-source?github=vortexnode/GboardSamsung)
+<p>
+  <a href="https://morphe.software/add-source?github=vortexnode/GboardSamsung"><img src="https://img.shields.io/badge/Add%20to%20Morphe-1--Tap%20Install-1a73e8?style=for-the-badge&logo=android&logoColor=white" alt="Add to Morphe: 1-Tap Install" /></a>
+  <a href="#-support-the-project"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Boosty%20%E2%80%A2%20USDT%20%E2%80%A2%20BTC-F15F2C?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Support the Author: Boosty, USDT, BTC" /></a>
+  <a href="https://t.me/vortex_node"><img src="https://img.shields.io/badge/Telegram-%40vortex__node-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram: @vortex_node" /></a>
+</p>
 
-[![Latest Release](https://img.shields.io/github/v/release/vortexnode/GboardSamsung?style=flat-square&label=release&color=00ACC1)](https://github.com/vortexnode/GboardSamsung/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/vortexnode/GboardSamsung/total?style=flat-square&label=downloads&color=brightgreen)](https://github.com/vortexnode/GboardSamsung/releases)
-[![CI](https://github.com/vortexnode/GboardSamsung/actions/workflows/ci.yml/badge.svg)](https://github.com/vortexnode/GboardSamsung/actions/workflows/ci.yml)
-![Patches](https://img.shields.io/badge/patches-42-blue?style=flat-square)
-![Target Gboard](https://img.shields.io/badge/Gboard-18.5.4%20APKM-informational?style=flat-square)
-[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-green?style=flat-square)](LICENSE)
+<details>
+<summary>☕ <b>Support the Author</b> · Boosty · USDT (TRC20 / TON) · Bitcoin (BTC)</summary>
+<br />
+
+| Method | Address / Link |
+| :--- | :--- |
+| **Boosty (Visa / Mastercard / PayPal / SBP)** | [boosty.to/vortexnode/donate](https://boosty.to/vortexnode/donate) |
+| **USDT (TRC20)** | `TL1dvN9DLJMgo1zoKQ682BoUNr2wVYB6rW` |
+| **USDT (TON)** | `UQBy-hdr5yjVBPV8W4cz-stesuYvvHRghALfqltCEyagM-8N` |
+| **Bitcoin (BTC)** | `17tzAY6JXuy6KzfZcDmb22DiHsxDKiNpx1` |
+
+</details>
+
+<br />
+
+<p>
+  <a href="https://github.com/vortexnode/GboardSamsung/releases/latest"><img src="https://img.shields.io/github/v/release/vortexnode/GboardSamsung?style=flat-square&label=release&color=00ACC1" alt="Latest Release" /></a>
+  <a href="https://github.com/vortexnode/GboardSamsung/releases"><img src="https://img.shields.io/github/downloads/vortexnode/GboardSamsung/total?style=flat-square&label=downloads&color=brightgreen" alt="Total Downloads" /></a>
+  <a href="https://github.com/vortexnode/GboardSamsung/actions/workflows/ci.yml"><img src="https://github.com/vortexnode/GboardSamsung/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/patches-44-blue?style=flat-square" alt="44 Patches" />
+  <img src="https://img.shields.io/badge/Gboard-18.5.4%20APKM-1428A0?style=flat-square" alt="Target Gboard 18.5.4 APKM" />
+  <img src="https://img.shields.io/badge/languages-20-6f42c1?style=flat-square" alt="20 Languages" />
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/vortexnode/GboardSamsung?style=flat-square&color=green" alt="GPL-3.0 License" /></a>
+</p>
 
 <br/>
 
