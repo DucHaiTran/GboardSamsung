@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- New id resources to merge into res/values/ids.xml -->
+<resources>
+    <item type="id" name="npv_r1c1" />
+    <item type="id" name="npv_r1c2" />
+    <item type="id" name="npv_r1c3" />
+    <item type="id" name="npv_r1c4" />
+    <item type="id" name="npv_r1c5" />
+    <item type="id" name="npv_r1c6" />
+    <item type="id" name="npv_r1c7" />
+    <item type="id" name="npv_r1c8" />
+    <item type="id" name="npv_r1c9" />
+    <item type="id" name="npv_r2c1" />
+    <item type="id" name="npv_r2c2" />
+    <item type="id" name="npv_r2c3" />
+    <item type="id" name="npv_r2c4" />
+    <item type="id" name="npv_r2c5" />
+    <item type="id" name="npv_r2c6" />
+    <item type="id" name="npv_r2c7" />
+    <item type="id" name="npv_r2c8" />
+    <item type="id" name="npv_r2c9" />
+    <item type="id" name="npv_r3c1" />
+    <item type="id" name="npv_r3c2" />
+    <item type="id" name="npv_r3c3" />
+    <item type="id" name="npv_r3c4" />
+    <item type="id" name="npv_r3c5" />
+    <item type="id" name="npv_r3c6" />
+    <item type="id" name="npv_r3c7" />
+    <item type="id" name="npv_r3c8" />
+    <item type="id" name="npv_r3c9" />
+    <item type="id" name="npv_r4c2" />
+    <item type="id" name="npv_r4c3" />
+    <item type="id" name="npv_r4c4" />
+    <item type="id" name="npv_r4c5" />
+    <item type="id" name="npv_r4c6" />
+    <item type="id" name="npv_r4c7" />
+    <item type="id" name="npk_hash" />
+    <item type="id" name="npk_dong" />
+    <item type="id" name="npk_amp" />
+    <item type="id" name="npk_under" />
+    <item type="id" name="npk_at" />
+    <item type="id" name="npk_apos" />
+    <item type="id" name="npk_colon" />
+    <item type="id" name="npk_quote" />
+    <item type="id" name="npk_quest" />
+    <item type="id" name="npk_excl" />
+    <item type="id" name="npk_template" />
+</resources>

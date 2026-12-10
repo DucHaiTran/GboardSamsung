@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<framework>
+    <keyboard class=".latin.keyboard.LatinDigitsKeyboard" initial_states="LOCK_KEYBOARD">
+        <ifnot keyboard_mode="floating_panel">
+            <view direction="locale" layout="@layout/layout_0x7f0e052a" scalable="false" type="header" />
+        </ifnot>
+        <view type="body">
+            <motion_event_handler class=".motioneventhandler.BasicMotionEventHandler" />
+            <include href="@xml/xml_0x7f170ebf" />
+            <softkeys href="@xml/xml_0x7f170fac" />
+            <softkeys href="@xml/xml_0x7f170f05" />
+            <softkeys href="@xml/xml_0x7f170f09" />
+            <softkeys href="@xml/xml_0x7f17122a" />
+            <softkeys href="@xml/xml_0x7f171221" />
+            <softkeys href="@xml/xml_0x7f17110e" />
+            <softkeys href="@xml/xml_0x7f170ef5" />
+        </view>
+        <view layout="@layout/np_swiftkey" type="body">
+            <softkeys href="@xml/xml_0x7f17122e" />
+            <softkeys href="@xml/xml_0x7f17122f" />
+            <softkeys href="@xml/np_softkeys" />
+            <key_mapping>
+        <mapping key_id="@id/npk_hash" view_id="@id/npv_r1c1" />
+        <mapping key_id="@id/npk_dong" view_id="@id/npv_r1c2" />
+        <mapping key_id="@id/npk_amp" view_id="@id/npv_r1c3" />
+        <mapping key_id="@id/npk_under" view_id="@id/npv_r1c4" />
+        <mapping key_id="@id/id_0x7f0b2031" view_id="@id/npv_r1c5" />
+        <mapping key_id="@id/id_0x7f0b0f44" view_id="@id/npv_r1c6" />
+        <mapping key_id="@id/id_0x7f0b0f45" view_id="@id/npv_r1c7" />
+        <mapping key_id="@id/id_0x7f0b0f46" view_id="@id/npv_r1c8" />
+        <mapping key_id="@id/npk_quest" view_id="@id/npv_r1c9" />
+        <mapping key_id="@id/npk_at" view_id="@id/npv_r2c1" />
+        <mapping key_id="@id/id_0x7f0b1a2f" view_id="@id/npv_r2c2" />
+        <mapping key_id="@id/id_0x7f0b234b" view_id="@id/npv_r2c3" />
+        <mapping key_id="@id/id_0x7f0b0fed" view_id="@id/npv_r2c4" />
+        <mapping key_id="@id/id_0x7f0b22fa" view_id="@id/npv_r2c5" />
+        <mapping key_id="@id/id_0x7f0b0f47" view_id="@id/npv_r2c6" />
+        <mapping key_id="@id/id_0x7f0b0f48" view_id="@id/npv_r2c7" />
+        <mapping key_id="@id/id_0x7f0b0f49" view_id="@id/npv_r2c8" />
+        <mapping key_id="@id/npk_excl" view_id="@id/npv_r2c9" />
+        <mapping key_id="@id/id_0x7f0b2199" view_id="@id/npv_r3c1" />
+        <mapping key_id="@id/npk_apos" view_id="@id/npv_r3c2" />
+        <mapping key_id="@id/npk_colon" view_id="@id/npv_r3c3" />
+        <mapping key_id="@id/id_0x7f0b22db" view_id="@id/npv_r3c4" />
+        <mapping key_id="@id/id_0x7f0b240e" view_id="@id/npv_r3c5" />
+        <mapping key_id="@id/id_0x7f0b0f4a" view_id="@id/npv_r3c6" />
+        <mapping key_id="@id/id_0x7f0b0f4b" view_id="@id/npv_r3c7" />
+        <mapping key_id="@id/id_0x7f0b0f4c" view_id="@id/npv_r3c8" />
+        <mapping key_id="@id/id_0x7f0b0e10" view_id="@id/npv_r3c9" />
+        <mapping key_id="@id/npk_quote" view_id="@id/npv_r4c2" />
+        <mapping key_id="@id/id_0x7f0b2421" view_id="@id/npv_r4c3" />
+        <mapping key_id="@id/id_0x7f0b2426" view_id="@id/npv_r4c4" />
+        <mapping key_id="@id/id_0x7f0b0cf4" view_id="@id/npv_r4c5" />
+        <mapping key_id="@id/id_0x7f0b2415" view_id="@id/npv_r4c6" />
+        <mapping key_id="@id/id_0x7f0b22de" view_id="@id/npv_r4c7" />
+            </key_mapping>
+            <include href="@xml/xml_0x7f170c35" />
+            <include href="@xml/xml_0x7f170c37" />
+            <include href="@xml/xml_0x7f170c38" />
+            <include href="@xml/xml_0x7f170a2f" />
+        </view>
+    </keyboard>
+</framework>

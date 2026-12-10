@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<framework>
+    <softkeys>
+        <softkey_template id="@id/npk_template" layout="@layout/layout_0x7f0e06de" popup_timing="ON_TOUCH">
+            <action data="$param_data$" intention="COMMIT" keycode="PLAIN_TEXT" type="PRESS" />
+            <label location="@id/id_0x7f0b05f5" value="$param_data$" />
+        </softkey_template>
+        <softkey_list template_id="@id/npk_template">
+            <softkey id="@id/npk_hash" param_data="#" />
+            <softkey id="@id/npk_dong" param_data="đ" />
+            <softkey id="@id/npk_amp" param_data="&amp;" />
+            <softkey id="@id/npk_under" param_data="_" />
+            <softkey id="@id/npk_at" param_data="@" />
+            <softkey id="@id/npk_apos" param_data="\'" />
+            <softkey id="@id/npk_colon" param_data=":" />
+            <softkey id="@id/npk_quote" param_data="\&quot;" />
+            <softkey id="@id/npk_quest" param_data="\?" />
+            <softkey id="@id/npk_excl" param_data="!" />
+        </softkey_list>
+    </softkeys>
+</framework>
