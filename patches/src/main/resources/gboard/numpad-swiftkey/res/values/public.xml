@@ -78,4 +78,10 @@
     <public type="id" name="npk_to_numpad" id="0x7f0b2a9c" />
     <public type="id" name="npk_tab" id="0x7f0b2a9d" />
     <public type="id" name="npk_period" id="0x7f0b2a9e" />
+    <public type="id" name="npt_vi_tone" id="0x7f0b2a9f" />
+    <public type="id" name="npk_vi_g" id="0x7f0b2aa0" />
+    <public type="id" name="npk_vi_h" id="0x7f0b2aa1" />
+    <public type="id" name="npk_vi_j" id="0x7f0b2aa2" />
+    <public type="id" name="npk_vi_k" id="0x7f0b2aa3" />
+    <public type="id" name="npk_vi_l" id="0x7f0b2aa4" />
 </resources>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="pref_manual_incognito_feature_enabled" value="false" />
+    <boolean name="pref_incognito_allow_clipboard" value="false" />
+    <boolean name="pref_manual_incognito_requested" value="false" />
+    <boolean name="pref_incognito_allow_voice_typing" value="false" />
+</map>

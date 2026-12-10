@@ -37,7 +37,7 @@
             <softkey id="@id/id_0x7f0b1080" long_press_data="@string/string_0x7f14066b" />
         </softkey_list>
         <softkey_list splitter=" " template_id="@id/id_0x7f0b128f">
-            <softkey id="@id/npk_period" long_press_data=". ? , !" />
+            <softkey hint_label=",!?" id="@id/npk_period" long_press_data=". ? , !" param_layout="@layout/layout_0x7f0e0743" />
         </softkey_list>
         <softkey_list splitter=" " template_id="@id/id_0x7f0b128b">
             <softkey id="@id/id_0x7f0b1081" long_press_data="⹁ U+1E95F ؟ U+1E95E ! ' # ( ) / ⁏ @ : - &quot; + % &amp;" long_press_label="⹁ U+1E95F ؟ U+1E95E ! ' # ) ( / ⁏ @ : - &quot; + % &amp;" />

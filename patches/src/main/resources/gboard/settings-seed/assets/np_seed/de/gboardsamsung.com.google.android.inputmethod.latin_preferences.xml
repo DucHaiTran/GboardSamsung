@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <set name="previously_enabled_entries">
+        <string>vi</string>
+        <string>en-US</string>
+    </set>
+    <string name="pref_key_translate_target_language">en</string>
+    <boolean name="clipboard_opt_in" value="true" />
+    <boolean name="enable_autospace_after_punctuation" value="true" />
+    <string name="access_points_showing_order">undo;clipboard;text_edit_paste;text_edit_select_all;autofill_toolbar;translate;settings;text_edit_copy;textediting;theme_setting;one_handed;gif_search;share;floating_keyboard;jarvis;keyboard_resize;language_switcher;smiley;split;super_insert;text_edit_cut;sticker;text_shortcuts;web_search</string>
+    <int name="access_points_count_on_bar" value="6" />
+    <string name="pref_key_translate_source_language">vi</string>
+    <string name="current_input_method_entry">vi-VN:qwerty</string>
+    <int name="enable_reason_vi-VN_qwerty" value="1" />
+    <boolean name="pref_key_translate_accepted_term" value="true" />
+    <boolean name="clipboard_opt_in_dialog_shown" value="true" />
+    <boolean name="pref_enable_flick_symbols" value="true" />
+    <boolean name="show_emoji_switch_key" value="false" />
+    <string name="pref_key_translate_recent_target_languages">en</string>
+    <int name="enable_reason_en-US_qwerty" value="1" />
+    <boolean name="enable_secondary_symbols" value="true" />
+    <boolean name="import_user_contacts" value="false" />
+    <boolean name="has_shown_access_points_edit_mode_education" value="true" />
+    <boolean name="show_language_switch_key" value="false" />
+    <string name="pref_key_translate_recent_source_languages">vi,auto</string>
+    <string name="enabled_ime_language_tags">vi;en-US</string>
+    <boolean name="enable_auto_capitalization" value="true" />
+    <boolean name="pref_key_auto_correction" value="false" />
+    <boolean name="pref_np_swap_header_keys" value="false" />
+</map>

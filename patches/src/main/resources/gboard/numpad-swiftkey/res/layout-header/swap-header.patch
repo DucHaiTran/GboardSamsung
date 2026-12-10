@@ -1,0 +1,705 @@
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/np_numpad_kb.xml
+--- a/res/xml
++++ ../np-p1/res/xml/np_numpad_kb.xml	2026-12-10 22:39:56.012671837 +0700
+@@ -2,7 +2,12 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinDigitsKeyboard" initial_states="LOCK_KEYBOARD">
+         <ifnot keyboard_mode="floating_panel">
+-            <view direction="locale" layout="@layout/layout_0x7f0e052a" scalable="false" type="header" />
++            <if pref_np_swap_header_keys="true">
++                <view direction="locale" layout="@layout/np_hdr_052a" scalable="false" type="header" />
++            </if>
++            <else>
++                <view direction="locale" layout="@layout/layout_0x7f0e052a" scalable="false" type="header" />
++            </else>
+         </ifnot>
+         <view type="body">
+             <motion_event_handler class=".motioneventhandler.BasicMotionEventHandler" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/np_numpad_sym_kb.xml
+--- a/res/xml
++++ ../np-p1/res/xml/np_numpad_sym_kb.xml	2026-12-10 22:39:55.976671865 +0700
+@@ -2,7 +2,12 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinDigitsKeyboard" initial_states="LOCK_KEYBOARD">
+         <ifnot keyboard_mode="floating_panel">
+-            <view direction="locale" layout="@layout/layout_0x7f0e052a" scalable="false" type="header" />
++            <if pref_np_swap_header_keys="true">
++                <view direction="locale" layout="@layout/np_hdr_052a" scalable="false" type="header" />
++            </if>
++            <else>
++                <view direction="locale" layout="@layout/layout_0x7f0e052a" scalable="false" type="header" />
++            </else>
+         </ifnot>
+         <view type="body">
+             <motion_event_handler class=".motioneventhandler.BasicMotionEventHandler" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/setting_preferences.xml
+--- a/res/xml
++++ ../np-p1/res/xml/setting_preferences.xml	2026-12-10 23:11:22.727639225 +0700
+@@ -5,6 +5,7 @@
+         <SwitchPreferenceCompat android:persistent="true" android:title="@string/string_0x7f140b9f" android:key="@string/string_0x7f14095d" android:summary="@string/string_0x7f140ba2" android:disableDependentsState="true" />
+         <SwitchPreferenceCompat android:persistent="true" android:title="@string/string_0x7f140ba0" android:key="@string/string_0x7f14095e" android:summary="@string/string_0x7f140ba1" android:dependency="@string/string_0x7f14095d" />
+         <com.google.android.libraries.inputmethod.preferencewidgets.AutoSyncedSwitchPreference android:persistent="true" android:title="@string/string_0x7f140c76" android:key="@string/string_0x7f140a87" android:summary="@string/string_0x7f140c74" />
++        <SwitchPreferenceCompat android:persistent="true" android:defaultValue="false" android:title="Đổi chỗ phím micro và nút menu" android:key="@string/np_swap_header_pref" android:summary="Micro sang trái, nút 4 ô vuông sang phải" />
+         <com.google.android.libraries.inputmethod.preferencewidgets.AutoSyncedSwitchPreference android:persistent="true" android:title="@string/string_0x7f140c79" android:key="@string/string_0x7f140a8a" android:summary="@string/string_0x7f140c77" />
+         <SwitchPreferenceCompat android:persistent="true" android:title="@string/string_0x7f140c6f" android:key="@string/string_0x7f140a85" android:summary="@string/string_0x7f140c70" />
+         <SwitchPreferenceCompat android:persistent="true" android:title="@string/string_0x7f140c7c" android:key="@string/string_0x7f140a8c" android:summary="@string/string_0x7f140c70" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170493.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170493.xml	2026-12-10 22:39:56.048671811 +0700
+@@ -2,11 +2,20 @@
+ <framework>
+     <keyboard candidate_text_size_ratio="1.0" class=".latin.keyboard.LatinPrimeKeyboard" popup="@attr/attr_0x7f040279" session_states="CAPS_LOCK">
+         <view default_show="false" layout="@layout/layout_0x7f0e0236" scalable="false" touchable="false" type="floating_candidates" />
+-        <view direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header">
+-            <softkeys href="@xml/xml_0x7f170f1b" />
+-            <include href="@xml/xml_0x7f170c60" />
+-            <motion_event_handler class=".libs.latin5.handler.HeaderMotionEventHandler" />
+-        </view>
++        <if pref_np_swap_header_keys="true">
++            <view direction="locale" layout="@layout/np_hdr_053c" scalable="false" type="header">
++                <softkeys href="@xml/xml_0x7f170f1b" />
++                <include href="@xml/xml_0x7f170c60" />
++                <motion_event_handler class=".libs.latin5.handler.HeaderMotionEventHandler" />
++            </view>
++        </if>
++        <else>
++            <view direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header">
++                <softkeys href="@xml/xml_0x7f170f1b" />
++                <include href="@xml/xml_0x7f170c60" />
++                <motion_event_handler class=".libs.latin5.handler.HeaderMotionEventHandler" />
++            </view>
++        </else>
+         <view type="body">
+             <motion_event_handler class=".libs.latin5.handler.LatinMotionEventHandler" />
+             <motion_event_handler class=".libs.latin5.handler.LatinPreemptiveDecodeHandler" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170615.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170615.xml	2026-12-10 22:39:56.520671454 +0700
+@@ -2,7 +2,12 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinPasswordKeyboard" popup="@attr/attr_0x7f040279">
+         <if show_suggestion_strip="true">
+-            <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" override="all" scalable="false" type="header" />
++            <if pref_np_swap_header_keys="true">
++                <view default_show="true" direction="locale" layout="@layout/np_hdr_053c" override="all" scalable="false" type="header" />
++            </if>
++            <else>
++                <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" override="all" scalable="false" type="header" />
++            </else>
+         </if>
+         <else>
+             <view direction="locale" override="all" scalable="false" type="header" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f1706cd.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f1706cd.xml	2026-12-10 22:39:56.832671218 +0700
+@@ -1,10 +1,18 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <framework>
+     <keyboard candidate_text_size_ratio="1.0" class="com.google.android.apps.inputmethod.latin.keyboard.LatinHandwritingPrimeKeyboard" popup="@attr/attr_0x7f040279" session_states="CAPS_LOCK">
+-        <view direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header">
+-            <softkeys href="@xml/xml_0x7f170f1b" />
+-            <include href="@xml/xml_0x7f170c60" />
+-        </view>
++        <if pref_np_swap_header_keys="true">
++            <view direction="locale" layout="@layout/np_hdr_053c" scalable="false" type="header">
++                <softkeys href="@xml/xml_0x7f170f1b" />
++                <include href="@xml/xml_0x7f170c60" />
++            </view>
++        </if>
++        <else>
++            <view direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header">
++                <softkeys href="@xml/xml_0x7f170f1b" />
++                <include href="@xml/xml_0x7f170c60" />
++            </view>
++        </else>
+         <if device="tablet" device_size="large" keyboard_mode="normal">
+             <view layout="@layout/layout_0x7f0e021e" type="body" />
+         </if>
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f1706cf.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f1706cf.xml	2026-12-10 22:39:56.156671729 +0700
+@@ -1,10 +1,18 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <framework>
+     <keyboard candidate_text_size_ratio="1.0" class="com.google.android.apps.inputmethod.latin.keyboard.LatinHandwritingPrimeKeyboard" popup="@attr/attr_0x7f040279" session_states="CAPS_LOCK">
+-        <view direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header">
+-            <softkeys href="@xml/xml_0x7f170f1b" />
+-            <include href="@xml/xml_0x7f170c60" />
+-        </view>
++        <if pref_np_swap_header_keys="true">
++            <view direction="locale" layout="@layout/np_hdr_053c" scalable="false" type="header">
++                <softkeys href="@xml/xml_0x7f170f1b" />
++                <include href="@xml/xml_0x7f170c60" />
++            </view>
++        </if>
++        <else>
++            <view direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header">
++                <softkeys href="@xml/xml_0x7f170f1b" />
++                <include href="@xml/xml_0x7f170c60" />
++            </view>
++        </else>
+         <if device="tablet" device_size="large" keyboard_mode="normal">
+             <view layout="@layout/layout_0x7f0e0219" type="body" />
+         </if>
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f1706f5.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f1706f5.xml	2026-12-10 22:39:56.084671783 +0700
+@@ -1,7 +1,12 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <framework>
+     <keyboard class="com.google.android.apps.inputmethod.libs.jarvis.JarvisKeyboard">
+-        <view direction="locale" layout="@layout/layout_0x7f0e053e" scalable="false" type="header" />
++        <if pref_np_swap_header_keys="true">
++            <view direction="locale" layout="@layout/np_hdr_053e" scalable="false" type="header" />
++        </if>
++        <else>
++            <view direction="locale" layout="@layout/layout_0x7f0e053e" scalable="false" type="header" />
++        </else>
+         <view direction="locale" id="@id/id_0x7f0b043c" layout="@layout/layout_0x7f0e0264" scalable="false" type="header">
+             <softkeys href="@xml/xml_0x7f17120b" />
+             <include href="@xml/xml_0x7f170c79" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f1706f6.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f1706f6.xml	2026-12-10 22:39:56.120671756 +0700
+@@ -1,7 +1,12 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <framework>
+     <keyboard class="com.google.android.apps.inputmethod.libs.jarvis.JarvisKeyboard">
+-        <view direction="locale" layout="@layout/layout_0x7f0e053e" scalable="false" type="header" />
++        <if pref_np_swap_header_keys="true">
++            <view direction="locale" layout="@layout/np_hdr_053e" scalable="false" type="header" />
++        </if>
++        <else>
++            <view direction="locale" layout="@layout/layout_0x7f0e053e" scalable="false" type="header" />
++        </else>
+         <view direction="locale" id="@id/id_0x7f0b043c" layout="@layout/layout_0x7f0e0265" scalable="false" type="header">
+             <softkeys href="@xml/xml_0x7f17120b" />
+             <include href="@xml/xml_0x7f170c79" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170743.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170743.xml	2026-12-10 22:39:56.188671705 +0700
+@@ -2,7 +2,12 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinNumberKeyboard">
+         <if show_suggestion_strip="true">
+-            <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header" />
++            <if pref_np_swap_header_keys="true">
++                <view default_show="true" direction="locale" layout="@layout/np_hdr_053c" scalable="false" type="header" />
++            </if>
++            <else>
++                <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header" />
++            </else>
+         </if>
+         <if device="tablet" device_size="large" keyboard_mode="normal|split">
+             <view layout="@layout/layout_0x7f0e0596" type="body">
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f1707c4.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f1707c4.xml	2026-12-10 22:39:56.260671650 +0700
+@@ -2,7 +2,12 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinDigitsKeyboard" initial_states="LOCK_KEYBOARD">
+         <ifnot keyboard_mode="floating_panel">
+-            <view direction="locale" layout="@layout/layout_0x7f0e052a" scalable="false" type="header" />
++            <if pref_np_swap_header_keys="true">
++                <view direction="locale" layout="@layout/np_hdr_052a" scalable="false" type="header" />
++            </if>
++            <else>
++                <view direction="locale" layout="@layout/layout_0x7f0e052a" scalable="false" type="header" />
++            </else>
+         </ifnot>
+         <view type="body">
+             <motion_event_handler class=".motioneventhandler.BasicMotionEventHandler" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f1707c5.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f1707c5.xml	2026-12-10 22:39:56.292671626 +0700
+@@ -2,7 +2,12 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinDigitsKeyboard" initial_states="LOCK_KEYBOARD">
+         <ifnot keyboard_mode="floating_panel">
+-            <view direction="locale" layout="@layout/layout_0x7f0e052a" scalable="false" type="header" />
++            <if pref_np_swap_header_keys="true">
++                <view direction="locale" layout="@layout/np_hdr_052a" scalable="false" type="header" />
++            </if>
++            <else>
++                <view direction="locale" layout="@layout/layout_0x7f0e052a" scalable="false" type="header" />
++            </else>
+         </ifnot>
+         <view layout="@layout/layout_0x7f0e0590" type="body">
+             <motion_event_handler class=".motioneventhandler.BasicMotionEventHandler" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f1707c9.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f1707c9.xml	2026-12-10 22:39:56.224671677 +0700
+@@ -2,7 +2,12 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinNumberKeyboard">
+         <if show_suggestion_strip="true">
+-            <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header" />
++            <if pref_np_swap_header_keys="true">
++                <view default_show="true" direction="locale" layout="@layout/np_hdr_053c" scalable="false" type="header" />
++            </if>
++            <else>
++                <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header" />
++            </else>
+         </if>
+         <if device="tablet" device_size="large" keyboard_mode="normal|split">
+             <view layout="@layout/layout_0x7f0e0596" type="body">
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f1707ca.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f1707ca.xml	2026-12-10 22:39:56.876671185 +0700
+@@ -2,7 +2,12 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinNumberKeyboard">
+         <if show_suggestion_strip="true">
+-            <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header" />
++            <if pref_np_swap_header_keys="true">
++                <view default_show="true" direction="locale" layout="@layout/np_hdr_053c" scalable="false" type="header" />
++            </if>
++            <else>
++                <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header" />
++            </else>
+         </if>
+         <if device="tablet" device_size="large" keyboard_mode="normal|split">
+             <view layout="@layout/layout_0x7f0e0598" type="body" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f1707e3.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f1707e3.xml	2026-12-10 22:39:56.916671155 +0700
+@@ -2,7 +2,12 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinDialKeyboard">
+         <if show_suggestion_strip="true">
+-            <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header" />
++            <if pref_np_swap_header_keys="true">
++                <view default_show="true" direction="locale" layout="@layout/np_hdr_053c" scalable="false" type="header" />
++            </if>
++            <else>
++                <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header" />
++            </else>
+         </if>
+         <if device="tablet" device_size="large" keyboard_mode="normal|split">
+             <view layout="@layout/layout_0x7f0e0599" type="body">
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f1707e6.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f1707e6.xml	2026-12-10 22:39:56.408671538 +0700
+@@ -1,6 +1,11 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <framework>
+     <keyboard class=".latin.keyboard.LatinPasswordKeyboard" popup="@attr/attr_0x7f040279">
+-        <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header" />
++        <if pref_np_swap_header_keys="true">
++            <view default_show="true" direction="locale" layout="@layout/np_hdr_053c" scalable="false" type="header" />
++        </if>
++        <else>
++            <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" scalable="false" type="header" />
++        </else>
+     </keyboard>
+ </framework>
+\ No newline at end of file
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f17085e.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f17085e.xml	2026-12-10 22:39:56.952671128 +0700
+@@ -2,7 +2,12 @@
+ <framework>
+     <include href="@xml/xml_0x7f170493" />
+     <keyboard popup="@layout/layout_0x7f0e0617">
+-        <view direction="locale" layout="@layout/layout_0x7f0e0542" scalable="false" type="header" />
++        <if pref_np_swap_header_keys="true">
++            <view direction="locale" layout="@layout/np_hdr_0542" scalable="false" type="header" />
++        </if>
++        <else>
++            <view direction="locale" layout="@layout/layout_0x7f0e0542" scalable="false" type="header" />
++        </else>
+         <if device="tablet" device_size="large" keyboard_mode="normal">
+             <view layout="@layout/layout_0x7f0e0309" type="body" />
+         </if>
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170878.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170878.xml	2026-12-10 22:39:56.748671282 +0700
+@@ -4,14 +4,29 @@
+         <ifnot keyboard_mode="floating_panel">
+             <if language="my" variant="burmese">
+                 <if burmese_zawgyi="true">
+-                    <view direction="locale" layout="@layout/layout_0x7f0e0530" scalable="false" type="header" />
++                    <if pref_np_swap_header_keys="true">
++                        <view direction="locale" layout="@layout/np_hdr_0530" scalable="false" type="header" />
++                    </if>
++                    <else>
++                        <view direction="locale" layout="@layout/layout_0x7f0e0530" scalable="false" type="header" />
++                    </else>
+                 </if>
+                 <else>
+-                    <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++                    <if pref_np_swap_header_keys="true">
++                        <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header" />
++                    </if>
++                    <else>
++                        <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++                    </else>
+                 </else>
+             </if>
+             <else>
+-                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++                <if pref_np_swap_header_keys="true">
++                    <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header" />
++                </if>
++                <else>
++                    <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++                </else>
+             </else>
+         </ifnot>
+         <include href="@xml/xml_0x7f17087e" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170879.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170879.xml	2026-12-10 22:39:56.564671421 +0700
+@@ -3,7 +3,12 @@
+     <if device="tablet" device_size="large" keyboard_mode="normal">
+         <keyboard class=".latin.keyboard.LatinSymbolsKeyboard" popup="@attr/attr_0x7f040279" recent_key_layout="@layout/layout_0x7f0e073d" recent_key_popup_layout="@layout/layout_0x7f0e061b">
+             <ifnot keyboard_mode="floating_panel">
+-                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++                <if pref_np_swap_header_keys="true">
++                    <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header" />
++                </if>
++                <else>
++                    <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++                </else>
+             </ifnot>
+             <view layout="@layout/layout_0x7f0e0514" type="body">
+                 <motion_event_handler class=".motioneventhandler.BasicMotionEventHandler" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f17087a.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f17087a.xml	2026-12-10 22:39:56.476671487 +0700
+@@ -2,9 +2,16 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinSymbolsKeyboard" popup="@attr/attr_0x7f040279" recent_key_layout="@layout/layout_0x7f0e073d" recent_key_popup_layout="@layout/layout_0x7f0e061b">
+         <ifnot keyboard_mode="floating_panel">
+-            <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
+-                <softkeys href="@xml/xml_0x7f170f05" />
+-            </view>
++            <if pref_np_swap_header_keys="true">
++                <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header">
++                    <softkeys href="@xml/xml_0x7f170f05" />
++                </view>
++            </if>
++            <else>
++                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
++                    <softkeys href="@xml/xml_0x7f170f05" />
++                </view>
++            </else>
+         </ifnot>
+         <include href="@xml/xml_0x7f17087e" />
+         <view type="body">
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f17087b.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f17087b.xml	2026-12-10 22:39:56.604671391 +0700
+@@ -2,9 +2,16 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinSymbolsKeyboard" popup="@attr/attr_0x7f040279" recent_key_layout="@layout/layout_0x7f0e073d" recent_key_popup_layout="@layout/layout_0x7f0e061b">
+         <ifnot keyboard_mode="floating_panel">
+-            <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
+-                <softkeys href="@xml/xml_0x7f170f05" />
+-            </view>
++            <if pref_np_swap_header_keys="true">
++                <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header">
++                    <softkeys href="@xml/xml_0x7f170f05" />
++                </view>
++            </if>
++            <else>
++                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
++                    <softkeys href="@xml/xml_0x7f170f05" />
++                </view>
++            </else>
+         </ifnot>
+         <include href="@xml/xml_0x7f17087e" />
+         <view type="body">
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f17087c.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f17087c.xml	2026-12-10 22:39:56.444671511 +0700
+@@ -2,9 +2,16 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinSymbolsKeyboard" popup="@attr/attr_0x7f040279" recent_key_layout="@layout/layout_0x7f0e073d" recent_key_popup_layout="@layout/layout_0x7f0e061b">
+         <ifnot keyboard_mode="floating_panel">
+-            <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
+-                <softkeys href="@xml/xml_0x7f170f05" />
+-            </view>
++            <if pref_np_swap_header_keys="true">
++                <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header">
++                    <softkeys href="@xml/xml_0x7f170f05" />
++                </view>
++            </if>
++            <else>
++                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
++                    <softkeys href="@xml/xml_0x7f170f05" />
++                </view>
++            </else>
+         </ifnot>
+         <include href="@xml/xml_0x7f17087e" />
+         <view type="body">
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f17087d.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f17087d.xml	2026-12-10 22:39:56.332671596 +0700
+@@ -3,9 +3,16 @@
+     <if device="tablet" device_size="large" keyboard_mode="normal">
+         <keyboard class=".latin.keyboard.LatinSymbolsKeyboard" popup="@attr/attr_0x7f040279" recent_key_layout="@layout/layout_0x7f0e073d" recent_key_popup_layout="@layout/layout_0x7f0e061b">
+             <ifnot keyboard_mode="floating_panel">
+-                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
+-                    <softkeys href="@xml/xml_0x7f170f05" />
+-                </view>
++                <if pref_np_swap_header_keys="true">
++                    <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header">
++                        <softkeys href="@xml/xml_0x7f170f05" />
++                    </view>
++                </if>
++                <else>
++                    <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
++                        <softkeys href="@xml/xml_0x7f170f05" />
++                    </view>
++                </else>
+             </ifnot>
+             <include href="@xml/xml_0x7f17087e" />
+             <view type="body">
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f17087f.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f17087f.xml	2026-12-10 22:39:56.368671569 +0700
+@@ -2,9 +2,16 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinSymbolsKeyboard" popup="@attr/attr_0x7f040279" recent_key_layout="@layout/layout_0x7f0e073d" recent_key_popup_layout="@layout/layout_0x7f0e061b">
+         <ifnot keyboard_mode="floating_panel">
+-            <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
+-                <softkeys href="@xml/xml_0x7f170f05" />
+-            </view>
++            <if pref_np_swap_header_keys="true">
++                <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header">
++                    <softkeys href="@xml/xml_0x7f170f05" />
++                </view>
++            </if>
++            <else>
++                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
++                    <softkeys href="@xml/xml_0x7f170f05" />
++                </view>
++            </else>
+         </ifnot>
+         <if keyboard_mode="split">
+             <view layout="@layout/layout_0x7f0e0504" type="body" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170880.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170880.xml	2026-12-10 22:39:57.048671057 +0700
+@@ -2,9 +2,16 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinSymbolsKeyboard" popup="@attr/attr_0x7f040279" recent_key_layout="@layout/layout_0x7f0e073d" recent_key_popup_layout="@layout/layout_0x7f0e061b">
+         <ifnot keyboard_mode="floating_panel">
+-            <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
+-                <softkeys href="@xml/xml_0x7f170f05" />
+-            </view>
++            <if pref_np_swap_header_keys="true">
++                <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header">
++                    <softkeys href="@xml/xml_0x7f170f05" />
++                </view>
++            </if>
++            <else>
++                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
++                    <softkeys href="@xml/xml_0x7f170f05" />
++                </view>
++            </else>
+         </ifnot>
+         <include href="@xml/xml_0x7f17087e" />
+         <view type="body">
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170881.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170881.xml	2026-12-10 22:39:57.136670992 +0700
+@@ -3,9 +3,16 @@
+     <if device="tablet" device_size="large" keyboard_mode="normal">
+         <keyboard class=".latin.keyboard.LatinSymbolsKeyboard" popup="@attr/attr_0x7f040279" recent_key_layout="@layout/layout_0x7f0e073d" recent_key_popup_layout="@layout/layout_0x7f0e061b">
+             <ifnot keyboard_mode="floating_panel">
+-                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
+-                    <softkeys href="@xml/xml_0x7f170f05" />
+-                </view>
++                <if pref_np_swap_header_keys="true">
++                    <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header">
++                        <softkeys href="@xml/xml_0x7f170f05" />
++                    </view>
++                </if>
++                <else>
++                    <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
++                        <softkeys href="@xml/xml_0x7f170f05" />
++                    </view>
++                </else>
+             </ifnot>
+             <include href="@xml/xml_0x7f17087e" />
+             <view layout="@layout/layout_0x7f0e0514" type="body">
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170883.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170883.xml	2026-12-10 22:39:57.092671025 +0700
+@@ -2,9 +2,16 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinSymbolsKeyboard" popup="@attr/attr_0x7f040279" recent_key_layout="@layout/layout_0x7f0e073d" recent_key_popup_layout="@layout/layout_0x7f0e061b">
+         <ifnot keyboard_mode="floating_panel">
+-            <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
+-                <softkeys href="@xml/xml_0x7f170f05" />
+-            </view>
++            <if pref_np_swap_header_keys="true">
++                <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header">
++                    <softkeys href="@xml/xml_0x7f170f05" />
++                </view>
++            </if>
++            <else>
++                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
++                    <softkeys href="@xml/xml_0x7f170f05" />
++                </view>
++            </else>
+         </ifnot>
+         <include href="@xml/xml_0x7f17087e" />
+         <if device="tablet" device_size="large" keyboard_mode="normal">
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170884.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170884.xml	2026-12-10 22:39:57.000671091 +0700
+@@ -4,14 +4,29 @@
+         <ifnot keyboard_mode="floating_panel">
+             <if language="my" variant="burmese">
+                 <if burmese_zawgyi="true">
+-                    <view direction="locale" layout="@layout/layout_0x7f0e0530" scalable="false" type="header" />
++                    <if pref_np_swap_header_keys="true">
++                        <view direction="locale" layout="@layout/np_hdr_0530" scalable="false" type="header" />
++                    </if>
++                    <else>
++                        <view direction="locale" layout="@layout/layout_0x7f0e0530" scalable="false" type="header" />
++                    </else>
+                 </if>
+                 <else>
+-                    <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++                    <if pref_np_swap_header_keys="true">
++                        <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header" />
++                    </if>
++                    <else>
++                        <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++                    </else>
+                 </else>
+             </if>
+             <else>
+-                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++                <if pref_np_swap_header_keys="true">
++                    <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header" />
++                </if>
++                <else>
++                    <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++                </else>
+             </else>
+         </ifnot>
+         <include href="@xml/xml_0x7f17087e" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170885.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170885.xml	2026-12-10 22:39:56.796671246 +0700
+@@ -2,7 +2,12 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinSymbolsKeyboard" popup="@attr/attr_0x7f040279" recent_key_layout="@layout/layout_0x7f0e073d" recent_key_popup_layout="@layout/layout_0x7f0e061b">
+         <ifnot keyboard_mode="floating_panel">
+-            <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++            <if pref_np_swap_header_keys="true">
++                <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header" />
++            </if>
++            <else>
++                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++            </else>
+         </ifnot>
+         <include href="@xml/xml_0x7f17087e" />
+         <view type="body">
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170886.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170886.xml	2026-12-10 22:39:56.704671315 +0700
+@@ -6,9 +6,16 @@
+     <else>
+         <keyboard class=".latin.keyboard.LatinSymbolsKeyboard" popup="@attr/attr_0x7f040279" recent_key_layout="@layout/layout_0x7f0e073d" recent_key_popup_layout="@layout/layout_0x7f0e061b">
+             <ifnot keyboard_mode="floating_panel">
+-                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
+-                    <softkeys href="@xml/xml_0x7f170f05" />
+-                </view>
++                <if pref_np_swap_header_keys="true">
++                    <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header">
++                        <softkeys href="@xml/xml_0x7f170f05" />
++                    </view>
++                </if>
++                <else>
++                    <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header">
++                        <softkeys href="@xml/xml_0x7f170f05" />
++                    </view>
++                </else>
+             </ifnot>
+             <include href="@xml/xml_0x7f17087e" />
+             <view type="body">
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170887.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170887.xml	2026-12-10 22:39:56.648671357 +0700
+@@ -3,7 +3,12 @@
+     <if device="tablet" device_size="large" keyboard_mode="normal">
+         <keyboard class=".latin.keyboard.LatinSymbolsKeyboard" popup="@attr/attr_0x7f040279" recent_key_layout="@layout/layout_0x7f0e073d" recent_key_popup_layout="@layout/layout_0x7f0e061b">
+             <ifnot keyboard_mode="floating_panel">
+-                <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++                <if pref_np_swap_header_keys="true">
++                    <view direction="locale" layout="@layout/np_hdr_052f" scalable="false" type="header" />
++                </if>
++                <else>
++                    <view direction="locale" layout="@layout/layout_0x7f0e052f" scalable="false" type="header" />
++                </else>
+             </ifnot>
+             <view layout="@layout/layout_0x7f0e0514" type="body">
+                 <motion_event_handler class=".motioneventhandler.BasicMotionEventHandler" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f17088e.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f17088e.xml	2026-12-10 22:39:57.176670962 +0700
+@@ -2,7 +2,12 @@
+ <framework>
+     <keyboard class=".latin.keyboard.LatinPasswordKeyboard" popup="@attr/attr_0x7f040279">
+         <if show_suggestion_strip="true">
+-            <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" override="all" scalable="false" type="header" />
++            <if pref_np_swap_header_keys="true">
++                <view default_show="true" direction="locale" layout="@layout/np_hdr_053c" override="all" scalable="false" type="header" />
++            </if>
++            <else>
++                <view default_show="true" direction="locale" layout="@layout/layout_0x7f0e053c" override="all" scalable="false" type="header" />
++            </else>
+         </if>
+         <else>
+             <view direction="locale" override="all" scalable="false" type="header" />
+diff --color -ruN --label a/res/xml a/res/xml ../np-p1/res/xml/xml_0x7f170f00.xml
+--- a/res/xml
++++ ../np-p1/res/xml/xml_0x7f170f00.xml	2026-12-10 22:39:45.180681238 +0700
+@@ -5,24 +5,24 @@
+         <softkey_list splitter=",">
+             <if pref_enable_flick_symbols="true">
+                 <softkey_template content_description="$desc$" id="@id/npt_vi_tone" layout="@layout/layout_0x7f0e0765" multi_touch="false" popup_timing="@string/string_0x7f140ae8" slide_sensitivity="LESS">
+-                    <action data="$long_press_data$" intention="D,C" keycode="PLAIN_TEXT" popup_label="$long_press_label$" popup_layout="@attr/attr_0x7f040280" type="LONG_PRESS" />
++                    <action data="$long_press_data$" intention="C,D" keycode="PLAIN_TEXT" popup_label="$long_press_label$" popup_layout="@attr/attr_0x7f040280" type="LONG_PRESS" />
+                     <action data="$slide_down_data$" intention="COMMIT" keycode="PLAIN_TEXT" popup_label="$slide_down_data$" type="SLIDE_DOWN" />
+                     <label location="@id/id_0x7f0b05fc" value="$hint_label$" />
+                 </softkey_template>
+             </if>
+             <else>
+                 <softkey_template content_description="$desc$" id="@id/npt_vi_tone" layout="@layout/layout_0x7f0e0761" multi_touch="false" popup_timing="@string/string_0x7f140ae8" slide_sensitivity="NORMAL">
+-                    <action data="$long_press_data$" intention="D,C" keycode="PLAIN_TEXT" popup_label="$long_press_label$" popup_layout="@attr/attr_0x7f040280" type="LONG_PRESS" />
++                    <action data="$long_press_data$" intention="C,D" keycode="PLAIN_TEXT" popup_label="$long_press_label$" popup_layout="@attr/attr_0x7f040280" type="LONG_PRESS" />
+                     <label location="@id/id_0x7f0b05fc" value="$hint_label$" />
+                 </softkey_template>
+             </else>
+         </softkey_list>
+         <softkey_list splitter="," template_id="@id/npt_vi_tone">
+-            <softkey hint_label="` -" id="@id/npk_vi_g" long_press_data="f,-" long_press_label="◌̀,-" slide_down_data="-" />
+-            <softkey hint_label=" ̉+" id="@id/npk_vi_h" long_press_data="r,+" long_press_label="◌̉,+" slide_down_data="+" />
+-            <softkey hint_label="~ =" id="@id/npk_vi_j" long_press_data="x,=" long_press_label="◌̃,=" slide_down_data="=" />
+-            <softkey hint_label="´ (" id="@id/npk_vi_k" long_press_data="s,(" long_press_label="◌́,(" slide_down_data="(" />
+-            <softkey hint_label=". )" id="@id/npk_vi_l" long_press_data="j,)" long_press_label="◌̣,)" slide_down_data=")" />
++            <softkey hint_label="` -" id="@id/npk_vi_g" long_press_data="-,f" long_press_label="-,◌̀" slide_down_data="-" />
++            <softkey hint_label=" ̉+" id="@id/npk_vi_h" long_press_data="+,r" long_press_label="+,◌̉" slide_down_data="+" />
++            <softkey hint_label="~ =" id="@id/npk_vi_j" long_press_data="=,x" long_press_label="=,◌̃" slide_down_data="=" />
++            <softkey hint_label="´ (" id="@id/npk_vi_k" long_press_data="(,s" long_press_label="(,◌́" slide_down_data="(" />
++            <softkey hint_label=". )" id="@id/npk_vi_l" long_press_data="),j" long_press_label="),◌̣" slide_down_data=")" />
+         </softkey_list>
+         <softkey_list splitter="," template_id="@id/id_0x7f0b266c">
+             <softkey id="@id/id_0x7f0b113b" long_press_data="&amp;" />
+--- a/res/values/arrays.xml
++++ b/res/values/arrays.xml
+@@ -6690,6 +6690,7 @@
+         <item>@bool/bool_0x7f050055</item>
+     </string-array>
+     <string-array name="array_0x7f0300b1">
++        <item>pref_np_swap_header_keys</item>
+         <item>@string/string_0x7f140900</item>
+         <item>@string/string_0x7f140a1d</item>
+         <item>@string/string_0x7f140a1e</item>

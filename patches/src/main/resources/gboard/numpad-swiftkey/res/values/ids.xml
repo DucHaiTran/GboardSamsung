@@ -77,4 +77,10 @@
     <item type="id" name="npk_to_numpad" />
     <item type="id" name="npk_tab" />
     <item type="id" name="npk_period" />
+    <item type="id" name="npt_vi_tone" />
+    <item type="id" name="npk_vi_g" />
+    <item type="id" name="npk_vi_h" />
+    <item type="id" name="npk_vi_j" />
+    <item type="id" name="npk_vi_k" />
+    <item type="id" name="npk_vi_l" />
 </resources>

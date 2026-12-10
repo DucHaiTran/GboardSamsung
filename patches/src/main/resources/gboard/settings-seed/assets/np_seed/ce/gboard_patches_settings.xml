@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="pref_long_press_quick_actions_enabled" value="true" />
+    <boolean name="pref_force_split_keyboard_enabled" value="true" />
+    <boolean name="pref_advanced_voice_typing_enabled" value="true" />
+    <int name="pref_access_point_count_value" value="6" />
+    <string name="pref_spacebar_language_swipe_mode">samsung</string>
+    <int name="pref_frosted_glass_custom_opacity" value="20" />
+    <string name="pref_new_settings_seen_ids">text_shortcuts_v419,whatsapp_enter_key_v419,smooth_suggestions_v419,key_effects_v420,custom_sounds_v420</string>
+    <boolean name="pref_spacebar_language_swipe_enabled" value="true" />
+    <boolean name="pref_long_press_quick_actions_select_all_when_unselected" value="false" />
+    <boolean name="pref_numpad_symbol_key_enabled" value="true" />
+    <boolean name="pref_spacebar_language_chevrons_enabled" value="true" />
+    <boolean name="pref_close_proactive_suggestions_access_point_enabled" value="true" />
+    <boolean name="pref_advanced_voice_disable_voice_beep" value="false" />
+    <string name="pref_frosted_glass_transparency_mode">theme</string>
+    <string name="pref_advanced_voice_backend">advanced</string>
+    <string name="pref_frosted_glass_blur_radius_px">20</string>
+    <string name="pref_floating_web_search_browser_provider">system_default</string>
+    <boolean name="pref_access_point_count_enabled" value="true" />
+    <string name="pref_new_settings_version_timestamps">4.16.0=1796837807343;4.17.0=1796837807343;4.18.0=1796837807343;4.19.0=1796837807343;4.20.0=1796837807343;4.21.0=1796837807343;4.22.0=1796837807343</string>
+    <boolean name="pref_simple_calculator_enabled" value="true" />
+    <string name="pref_floating_web_search_start_page_mode">google</string>
+    <boolean name="pref_stock_key_defaults_applied_v1" value="true" />
+    <boolean name="pref_quick_insert_enabled" value="true" />
+    <boolean name="pref_force_emoji_scale_supported" value="true" />
+    <boolean name="pref_long_press_quick_actions_globe_drag_enabled" value="false" />
+    <boolean name="pref_rounded_keyboard_panel_enabled" value="false" />
+    <string name="pref_last_seen_whats_new_version">4.22.0</string>
+    <boolean name="pref_floating_web_search_enabled" value="true" />
+    <string name="pref_floating_web_search_custom_start_page_url">https://www.google.com/</string>
+    <boolean name="pref_long_press_quick_actions_disable_enter_one_handed" value="false" />
+    <boolean name="pref_amoled_black_enabled" value="false" />
+    <boolean name="pref_advanced_voice_zh_tw_punctuation_enabled" value="false" />
+    <int name="pref_frosted_glass_key_custom_opacity" value="20" />
+    <boolean name="pref_access_points_menu_redesign_enabled" value="true" />
+    <int name="pref_floating_web_search_initial_height_percent" value="100" />
+    <string name="pref_rounded_keyboard_panel_mode">all</string>
+    <string name="pref_rounded_keyboard_panel_bottom_radius_dp">32</string>
+    <string name="pref_rounded_keyboard_panel_top_radius_dp">32</string>
+    <boolean name="pref_auto_split_keyboard_enabled" value="false" />
+    <string name="pref_frosted_glass_key_transparency_mode">theme</string>
+    <boolean name="pref_frosted_glass_enabled" value="false" />
+</map>

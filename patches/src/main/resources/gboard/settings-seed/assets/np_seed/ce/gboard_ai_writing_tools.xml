@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="pref_ai_writing_tools_all_keyboards_enabled" value="true" />
+    <string name="pref_ai_writing_tools_backend_type">GBOARD_SERVER</string>
+    <boolean name="pref_ai_writing_tools_enabled" value="true" />
+</map>

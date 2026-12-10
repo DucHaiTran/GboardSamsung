@@ -7,13 +7,6 @@
                 <merge key_id="@id/id_0x7f0b1252" view_id="@id/C02" />
                 <merge key_id="@id/id_0x7f0b113b" view_id="@id/C03" />
                 <merge key_id="@id/id_0x7f0b1156" view_id="@id/C04" />
-                <merge key_id="@id/id_0x7f0b1204" view_id="@id/C05" />
-                <merge key_id="@id/id_0x7f0b1204" view_id="@id/C05_dup" />
-                <merge key_id="@id/id_0x7f0b125f" view_id="@id/C06" />
-                <merge key_id="@id/id_0x7f0b125f" view_id="@id/C06_dup" />
-                <merge key_id="@id/id_0x7f0b11e0" view_id="@id/C07" />
-                <merge key_id="@id/id_0x7f0b121f" view_id="@id/C08" />
-                <merge key_id="@id/id_0x7f0b1269" view_id="@id/C09" />
                 <merge key_id="@id/id_0x7f0b126d" view_id="@id/C10" />
                 <merge key_id="@id/id_0x7f0b127a" view_id="@id/C11" />
                 <merge key_id="@id/id_0x7f0b127d" view_id="@id/C12" />
@@ -31,6 +24,28 @@
                 <merge key_id="@id/id_0x7f0b125d" view_id="@id/B09" />
                 <merge key_id="@id/id_0x7f0b117f" view_id="@id/B10" />
             </merge_key_mapping>
+            <if language="vi">
+                <merge_key_mapping exclude_state="ALT,CTRL,META,ALTGR">
+                    <merge key_id="@id/npk_vi_g" view_id="@id/C05" />
+                    <merge key_id="@id/npk_vi_g" view_id="@id/C05_dup" />
+                    <merge key_id="@id/npk_vi_h" view_id="@id/C06" />
+                    <merge key_id="@id/npk_vi_h" view_id="@id/C06_dup" />
+                    <merge key_id="@id/npk_vi_j" view_id="@id/C07" />
+                    <merge key_id="@id/npk_vi_k" view_id="@id/C08" />
+                    <merge key_id="@id/npk_vi_l" view_id="@id/C09" />
+                </merge_key_mapping>
+            </if>
+            <else>
+                <merge_key_mapping exclude_state="ALT,CTRL,META,ALTGR">
+                    <merge key_id="@id/id_0x7f0b1204" view_id="@id/C05" />
+                    <merge key_id="@id/id_0x7f0b1204" view_id="@id/C05_dup" />
+                    <merge key_id="@id/id_0x7f0b125f" view_id="@id/C06" />
+                    <merge key_id="@id/id_0x7f0b125f" view_id="@id/C06_dup" />
+                    <merge key_id="@id/id_0x7f0b11e0" view_id="@id/C07" />
+                    <merge key_id="@id/id_0x7f0b121f" view_id="@id/C08" />
+                    <merge key_id="@id/id_0x7f0b1269" view_id="@id/C09" />
+                </merge_key_mapping>
+            </else>
         </if>
     </if>
     <else>

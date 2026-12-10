@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<framework>
+    <include href="@xml/xml_0x7f170ef2" />
+    <softkeys>
+        <softkey_list splitter=",">
+            <if pref_enable_flick_symbols="true">
+                <softkey_template content_description="$desc$" id="@id/npt_vi_tone" layout="@layout/layout_0x7f0e0765" multi_touch="false" popup_timing="@string/string_0x7f140ae8" slide_sensitivity="LESS">
+                    <action data="$long_press_data$" intention="C,D" keycode="PLAIN_TEXT" popup_label="$long_press_label$" popup_layout="@attr/attr_0x7f040280" type="LONG_PRESS" />
+                    <action data="$slide_down_data$" intention="COMMIT" keycode="PLAIN_TEXT" popup_label="$slide_down_data$" type="SLIDE_DOWN" />
+                    <label location="@id/id_0x7f0b05fc" value="$hint_label$" />
+                </softkey_template>
+            </if>
+            <else>
+                <softkey_template content_description="$desc$" id="@id/npt_vi_tone" layout="@layout/layout_0x7f0e0761" multi_touch="false" popup_timing="@string/string_0x7f140ae8" slide_sensitivity="NORMAL">
+                    <action data="$long_press_data$" intention="C,D" keycode="PLAIN_TEXT" popup_label="$long_press_label$" popup_layout="@attr/attr_0x7f040280" type="LONG_PRESS" />
+                    <label location="@id/id_0x7f0b05fc" value="$hint_label$" />
+                </softkey_template>
+            </else>
+        </softkey_list>
+        <softkey_list splitter="," template_id="@id/npt_vi_tone">
+            <softkey hint_label="` -" id="@id/npk_vi_g" long_press_data="-,f" long_press_label="-,◌̀" slide_down_data="-" />
+            <softkey hint_label=" ̉+" id="@id/npk_vi_h" long_press_data="+,r" long_press_label="+,◌̉" slide_down_data="+" />
+            <softkey hint_label="~ =" id="@id/npk_vi_j" long_press_data="=,x" long_press_label="=,◌̃" slide_down_data="=" />
+            <softkey hint_label="´ (" id="@id/npk_vi_k" long_press_data="(,s" long_press_label="(,◌́" slide_down_data="(" />
+            <softkey hint_label=". )" id="@id/npk_vi_l" long_press_data="),j" long_press_label="),◌̣" slide_down_data=")" />
+        </softkey_list>
+        <softkey_list splitter="," template_id="@id/id_0x7f0b266c">
+            <softkey id="@id/id_0x7f0b113b" long_press_data="&amp;" />
+            <softkey id="@id/id_0x7f0b113c" long_press_data="'" />
+            <softkey id="@id/id_0x7f0b113d" long_press_data="٫" />
+            <softkey id="@id/id_0x7f0b114e" long_press_data="٪" />
+            <softkey id="@id/id_0x7f0b114f" long_press_data="؟" />
+            <softkey id="@id/id_0x7f0b1154" long_press_data="؛" />
+            <softkey id="@id/id_0x7f0b1156" long_press_data="*" />
+            <softkey id="@id/id_0x7f0b1158" long_press_data="꛴" />
+            <softkey id="@id/id_0x7f0b1167" long_press_data="꛶" />
+            <softkey id="@id/id_0x7f0b1165" long_press_data="꛲" />
+            <softkey id="@id/id_0x7f0b1166" long_press_data="꛷" />
+            <softkey id="@id/id_0x7f0b117e" long_press_data="𑅃" />
+            <softkey id="@id/id_0x7f0b117f" long_press_data="^" />
+            <softkey id="@id/id_0x7f0b1180" long_press_data=":" />
+            <softkey id="@id/id_0x7f0b1181" long_press_data="\@" />
+            <softkey id="@id/id_0x7f0b1183" long_press_data="°" />
+            <softkey id="@id/id_0x7f0b11de" long_press_data="$" />
+            <softkey id="@id/id_0x7f0b11e0" long_press_data="=" />
+            <softkey id="@id/id_0x7f0b11e2" long_press_data="!" />
+            <softkey id="@id/id_0x7f0b11ee" long_press_data="." />
+            <softkey id="@id/id_0x7f0b11ef" long_press_data="：" />
+            <softkey id="@id/id_0x7f0b11f0" long_press_data="！" />
+            <softkey id="@id/id_0x7f0b11f1" long_press_data="（" />
+            <softkey id="@id/id_0x7f0b11f2" long_press_data="？" />
+            <softkey id="@id/id_0x7f0b11f3" long_press_data="&quot;" long_press_intention="DECODE" />
+            <softkey id="@id/id_0x7f0b11f4" long_press_data="）" />
+            <softkey id="@id/id_0x7f0b11f5" long_press_data="；" />
+            <softkey id="@id/id_0x7f0b11f7" long_press_data="`" />
+            <softkey id="@id/id_0x7f0b1204" long_press_data="-" />
+            <softkey id="@id/id_0x7f0b1205" long_press_data="、" />
+            <softkey id="@id/id_0x7f0b121d" long_press_data="{" />
+            <softkey id="@id/id_0x7f0b121e" long_press_data="“" />
+            <softkey id="@id/id_0x7f0b121f" long_press_data="(" />
+            <softkey id="@id/id_0x7f0b1220" long_press_data="[" />
+            <softkey id="@id/id_0x7f0b122b" long_press_data="&lt;" />
+            <softkey id="@id/id_0x7f0b122d" long_press_data="_" />
+            <softkey id="@id/id_0x7f0b122f" long_press_data=">" />
+            <softkey id="@id/id_0x7f0b1252" long_press_data="\#" />
+            <softkey id="@id/id_0x7f0b125d" long_press_data="%" />
+            <softkey id="@id/id_0x7f0b125f" long_press_data="+" />
+            <softkey id="@id/id_0x7f0b1260" long_press_data="\?" />
+            <softkey id="@id/id_0x7f0b1262" long_press_data="&quot;" />
+            <softkey id="@id/id_0x7f0b1264" long_press_data="@string/string_0x7f1413e9" />
+            <softkey id="@id/id_0x7f0b1265" long_press_data="⁏" />
+            <softkey id="@id/id_0x7f0b1267" long_press_data="}" />
+            <softkey id="@id/id_0x7f0b1268" long_press_data="”" />
+            <softkey id="@id/id_0x7f0b1269" long_press_data=")" />
+            <softkey id="@id/id_0x7f0b126a" long_press_data="]" />
+            <softkey id="@id/id_0x7f0b126c" long_press_data=";" />
+            <softkey id="@id/id_0x7f0b126d" long_press_data="/" />
+            <softkey id="@id/id_0x7f0b127a" long_press_data="~" />
+            <softkey id="@id/id_0x7f0b127d" long_press_data="|" />
+        </softkey_list>
+        <softkey_list splitter="," template_id="@id/id_0x7f0b266c">
+            <softkey id="@id/id_0x7f0b113a" long_press_data="؋" />
+            <softkey id="@id/id_0x7f0b1155" long_press_data="֏" />
+            <softkey id="@id/id_0x7f0b1157" long_press_data="฿" />
+            <softkey id="@id/id_0x7f0b1172" long_press_data="৳" />
+            <softkey id="@id/id_0x7f0b1173" long_press_data="₵" />
+            <softkey id="@id/id_0x7f0b1182" long_press_data="£" />
+            <softkey id="@id/id_0x7f0b11df" long_press_data="₫" />
+            <softkey id="@id/id_0x7f0b11e1" long_press_data="€" />
+            <softkey id="@id/id_0x7f0b11ed" long_press_data="ƒ" />
+            <softkey id="@id/id_0x7f0b11f8" long_press_data="₲" />
+            <softkey id="@id/id_0x7f0b1203" long_press_data="₴" />
+            <softkey id="@id/id_0x7f0b1206" long_press_data="₹" />
+            <softkey id="@id/id_0x7f0b121b" long_press_data="៛" />
+            <softkey id="@id/id_0x7f0b121c" long_press_data="₭" />
+            <softkey id="@id/id_0x7f0b122c" long_press_data="₤" />
+            <softkey id="@id/id_0x7f0b122e" long_press_data="₼" />
+            <softkey id="@id/id_0x7f0b1245" long_press_data="₦" />
+            <softkey id="@id/id_0x7f0b1246" long_press_data="रु." />
+            <softkey id="@id/id_0x7f0b1247" long_press_data="₪" />
+            <softkey id="@id/id_0x7f0b125e" long_press_data="₱" />
+            <softkey id="@id/id_0x7f0b1266" long_press_data="﷼" />
+            <softkey id="@id/id_0x7f0b126b" long_press_data="₽" />
+            <softkey id="@id/id_0x7f0b126e" long_press_data="රු" />
+            <softkey id="@id/id_0x7f0b126f" long_press_data="₸" />
+            <softkey id="@id/id_0x7f0b127b" long_press_data="₮" />
+            <softkey id="@id/id_0x7f0b127c" long_press_data="₺" />
+            <softkey id="@id/id_0x7f0b127f" long_press_data="¥" />
+            <softkey id="@id/id_0x7f0b127e" long_press_data="₩" />
+        </softkey_list>
+        <softkey_list splitter="," template_id="@id/id_0x7f0b2660">
+            <softkey hint_label="{" id="@id/id_0x7f0b1148" long_press_data="}" long_press_label="{" />
+            <softkey hint_label="(" id="@id/id_0x7f0b1149" long_press_data=")" long_press_label="(" />
+            <softkey hint_label="&lt;" id="@id/id_0x7f0b114c" long_press_data=">" long_press_label="&lt;" />
+            <softkey hint_label="«" id="@id/id_0x7f0b114a" long_press_data="»" long_press_label="«" />
+            <softkey hint_label="[" id="@id/id_0x7f0b114b" long_press_data="]" long_press_label="[" />
+            <softkey hint_label="}" id="@id/id_0x7f0b1150" long_press_data="{" long_press_label="}" />
+            <softkey hint_label=")" id="@id/id_0x7f0b1151" long_press_data="(" long_press_label=")" />
+            <softkey hint_label=">" id="@id/id_0x7f0b114d" long_press_data="&lt;" long_press_label=">" />
+            <softkey hint_label="»" id="@id/id_0x7f0b1152" long_press_data="«" long_press_label="»" />
+            <softkey hint_label="]" id="@id/id_0x7f0b1153" long_press_data="[" long_press_label="]" />
+            <softkey hint_label="႟" id="@id/id_0x7f0b1244" long_press_data="႟,!" long_press_label="႟,!" />
+            <softkey hint_label="&quot;" id="@id/id_0x7f0b1263" long_press_data="&quot;,»,«" long_press_label="&quot;,»,«" />
+        </softkey_list>
+        <softkey_list splitter="," template_id="@id/id_0x7f0b266e">
+            <softkey id="@id/id_0x7f0b1261" long_press_data="\?" />
+        </softkey_list>
+    </softkeys>
+</framework>

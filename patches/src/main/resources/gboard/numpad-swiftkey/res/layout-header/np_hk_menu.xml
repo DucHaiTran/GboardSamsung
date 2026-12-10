@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/key_pos_header_access_points_menu" android:tag=".oval-navigation-highlight" android:paddingStart="?attr_0x7f0402d9" app:attr_0x7f040727="id_0x7f0b06ef" app:attr_0x7f04072d="id_0x7f0b06ef" app:attr_0x7f040745="id_0x7f0b06ef" style="@style/style_0x7f150784"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" />

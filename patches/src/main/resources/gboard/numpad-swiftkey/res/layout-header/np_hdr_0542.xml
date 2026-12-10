@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.libraries.inputmethod.widgets.SoftKeyboardView style="@style/style_0x7f150306"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.libraries.inputmethod.widgets.scaledkeyboard.ScaledKeyboardViewInner style="@style/style_0x7f15030e">
+        <include layout="@layout/np_hk_menu" />
+        <include layout="@layout/layout_0x7f0e0228" />
+        <LinearLayout app:attr_0x7f040727="id_0x7f0b06ef" app:attr_0x7f04072e="@id/key_pos_header_access_points_menu" app:attr_0x7f040740="@id/key_pos_header_power_key" app:attr_0x7f040745="id_0x7f0b06ef" style="@style/style_0x7f15030f">
+            <com.google.android.libraries.inputmethod.widgets.ManagedFrameLayout style="@style/style_0x7f150783">
+                <include layout="@layout/layout_0x7f0e0224" />
+                <include layout="@layout/layout_0x7f0e0227" />
+                <include layout="@layout/layout_0x7f0e022e" />
+                <include layout="@layout/layout_0x7f0e066d" />
+                <include layout="@layout/layout_0x7f0e07ef" />
+            </com.google.android.libraries.inputmethod.widgets.ManagedFrameLayout>
+            <include layout="@layout/layout_0x7f0e0232" />
+        </LinearLayout>
+        <include layout="@layout/np_hk_power" />
+        <include layout="@attr/attr_0x7f04000b" />
+    </com.google.android.libraries.inputmethod.widgets.scaledkeyboard.ScaledKeyboardViewInner>
+</com.google.android.libraries.inputmethod.widgets.SoftKeyboardView>
