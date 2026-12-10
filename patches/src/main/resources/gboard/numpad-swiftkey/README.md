@@ -33,6 +33,10 @@ ABC ␣        ×  §  ¶  °  ↵
 | `res/xml/np_softkeys.xml` | `res/xml/` (new) | Extra symbol keys, page switch keys, Tab |
 | `res/values/ids.xml` | merge into `res/values/ids.xml` | New ids (`npv_*` cells, `npk_*` keys) |
 | `res/values/public.xml` | merge into `res/values/public.xml` | Pins those ids to fixed numbers |
+| `res/xml-stock/xml_0x7f170c0a.xml` | replaces `res/xml/xml_0x7f170c0a.xml` | Letter long-press symbols in SwiftKey order, for `vi` and `en-US` only |
+| `res/xml-stock/xml_0x7f170c07.xml` | replaces `res/xml/xml_0x7f170c07.xml` | Maps the period key to `npk_period` for `vi` and `en-US` |
+| `res/xml-stock/xml_0x7f170efd.xml` | replaces `res/xml/xml_0x7f170efd.xml` | Defines `npk_period` (popup `! , . ?`) |
+| `res/values-stock/styles-key-gap.patch` | `patch -p1` on the decode | Caps the key bottom inset at 6dip in every theme, so the keys look taller |
 | `res/layout-stock/layout_0x7f0e050f.xml` | replaces `res/layout/layout_0x7f0e050f.xml` | Phone symbols-page bottom row without the `1234` key, so the space bar is centred |
 
 ## Registering the keyboard types
@@ -49,6 +53,16 @@ In 18.5.4 that element appears in 17 files: `xml_0x7f1701ff`, `xml_0x7f170200`, 
 `xml_0x7f170205`, and `xml_0x7f170907` through `xml_0x7f170913`. Those names come from apktool
 on the obfuscated resource table, so a patch should match the `type="digit"` keyboard entry,
 not the file names.
+
+## Long-press symbols
+
+```
+a @  s #  d &  f *  g -  h +  j =  k (  l )
+z _  x ₫  c "  v '  b :  n ;  m /
+```
+
+The popup puts the first item of `long_press_data` at the highlighted cell and the rest alternately
+to its right and left. `. ? , !` is therefore written in that order to display as `! , . ?`.
 
 ## Runtime side
 

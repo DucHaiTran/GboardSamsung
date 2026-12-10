@@ -77,4 +77,5 @@
     <public type="id" name="npk_to_sym" id="0x7f0b2a9b" />
     <public type="id" name="npk_to_numpad" id="0x7f0b2a9c" />
     <public type="id" name="npk_tab" id="0x7f0b2a9d" />
+    <public type="id" name="npk_period" id="0x7f0b2a9e" />
 </resources>

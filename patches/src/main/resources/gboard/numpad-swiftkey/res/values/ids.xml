@@ -76,4 +76,5 @@
     <item type="id" name="npk_to_sym" />
     <item type="id" name="npk_to_numpad" />
     <item type="id" name="npk_tab" />
+    <item type="id" name="npk_period" />
 </resources>

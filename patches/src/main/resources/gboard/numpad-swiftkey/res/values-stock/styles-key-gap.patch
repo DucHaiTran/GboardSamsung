@@ -1,0 +1,126 @@
+--- a/res/values/styles.xml
++++ b/res/values/styles.xml
+@@ -9197,9 +9197,9 @@
+         <item name="attr_0x7f0402b2">6.0dip</item>
+         <item name="attr_0x7f0402b3">6.0dip</item>
+         <item name="attr_0x7f0402b4">0.0dip</item>
+-        <item name="attr_0x7f0402b6">10.0dip</item>
++        <item name="attr_0x7f0402b6">6.0dip</item>
+         <item name="attr_0x7f0402b7">4.0dip</item>
+-        <item name="attr_0x7f0402b8">8.0dip</item>
++        <item name="attr_0x7f0402b8">6.0dip</item>
+         <item name="attr_0x7f0402b9">0.0dip</item>
+         <item name="attr_0x7f0402ba">8.0dip</item>
+         <item name="attr_0x7f0402bb">0.0dip</item>
+@@ -9755,13 +9755,13 @@
+         <item name="attr_0x7f0402a8">28.0dip</item>
+         <item name="attr_0x7f0402a9">20.0dip</item>
+         <item name="attr_0x7f0402ab">12.0dip</item>
+-        <item name="attr_0x7f0402ae">8.0dip</item>
++        <item name="attr_0x7f0402ae">6.0dip</item>
+         <item name="attr_0x7f0402af">6.0dip</item>
+         <item name="attr_0x7f0402b2">10.0dip</item>
+         <item name="attr_0x7f0402b3">8.0dip</item>
+         <item name="attr_0x7f0402b4">0.0dip</item>
+-        <item name="attr_0x7f0402b6">12.0dip</item>
+-        <item name="attr_0x7f0402b8">10.0dip</item>
++        <item name="attr_0x7f0402b6">6.0dip</item>
++        <item name="attr_0x7f0402b8">6.0dip</item>
+         <item name="attr_0x7f0402b9">0.0dip</item>
+         <item name="attr_0x7f0402ba">10.0dip</item>
+         <item name="attr_0x7f0402bb">0.0dip</item>
+@@ -10047,12 +10047,12 @@
+         <item name="attr_0x7f04028a">41.0dip</item>
+         <item name="attr_0x7f0402ac">33.0dip</item>
+         <item name="attr_0x7f0402ad">50.0dip</item>
+-        <item name="attr_0x7f0402ae">8.0dip</item>
++        <item name="attr_0x7f0402ae">6.0dip</item>
+         <item name="attr_0x7f0402af">4.0dip</item>
+         <item name="attr_0x7f0402b0">19.399994dip</item>
+         <item name="attr_0x7f0402b1">2.5dip</item>
+-        <item name="attr_0x7f0402b6">12.0dip</item>
+-        <item name="attr_0x7f0402b8">8.0dip</item>
++        <item name="attr_0x7f0402b6">6.0dip</item>
++        <item name="attr_0x7f0402b8">6.0dip</item>
+         <item name="attr_0x7f0402ba">9.0dip</item>
+         <item name="attr_0x7f0402be">8.0dip</item>
+         <item name="attr_0x7f0402e2">22.0dip</item>
+@@ -10145,8 +10145,8 @@
+         <item name="attr_0x7f040288">55.0dip</item>
+         <item name="attr_0x7f040289">66.0dip</item>
+         <item name="attr_0x7f04028a">55.0dip</item>
+-        <item name="attr_0x7f0402b6">11.0dip</item>
+-        <item name="attr_0x7f0402b8">11.0dip</item>
++        <item name="attr_0x7f0402b6">6.0dip</item>
++        <item name="attr_0x7f0402b8">6.0dip</item>
+         <item name="attr_0x7f0402c0">67.0dip</item>
+         <item name="attr_0x7f0402d0">90.0dip</item>
+         <item name="attr_0x7f0402d1">6.0dip</item>
+@@ -10183,8 +10183,8 @@
+         <item name="attr_0x7f040259">54.0dip</item>
+         <item name="attr_0x7f04025a">6.5dip</item>
+         <item name="attr_0x7f0402b0">26.299988dip</item>
+-        <item name="attr_0x7f0402b6">13.0dip</item>
+-        <item name="attr_0x7f0402b8">13.0dip</item>
++        <item name="attr_0x7f0402b6">6.0dip</item>
++        <item name="attr_0x7f0402b8">6.0dip</item>
+         <item name="attr_0x7f0402ba">9.0dip</item>
+         <item name="attr_0x7f0402be">8.0dip</item>
+         <item name="attr_0x7f0402c0">106.0dip</item>
+@@ -10784,8 +10784,8 @@
+         <item name="attr_0x7f0402a8">32.0dip</item>
+         <item name="attr_0x7f0402a9">23.0dip</item>
+         <item name="attr_0x7f0402ab">6.0dip</item>
+-        <item name="attr_0x7f0402ae">10.0dip</item>
+-        <item name="attr_0x7f0402af">10.0dip</item>
++        <item name="attr_0x7f0402ae">6.0dip</item>
++        <item name="attr_0x7f0402af">6.0dip</item>
+         <item name="attr_0x7f0402b0">22.799988dip</item>
+         <item name="attr_0x7f0402b1">?attr_0x7f04025a</item>
+         <item name="attr_0x7f0402b2">5.0dip</item>
+@@ -11063,8 +11063,8 @@
+         <item name="attr_0x7f04025a">5.0dip</item>
+         <item name="attr_0x7f040294">@xml/xml_0x7f17086e</item>
+         <item name="attr_0x7f0402b0">19.0dip</item>
+-        <item name="attr_0x7f0402b6">9.0dip</item>
+-        <item name="attr_0x7f0402b8">9.0dip</item>
++        <item name="attr_0x7f0402b6">6.0dip</item>
++        <item name="attr_0x7f0402b8">6.0dip</item>
+         <item name="attr_0x7f0402ba">7.0dip</item>
+         <item name="attr_0x7f0402be">6.0dip</item>
+         <item name="attr_0x7f0402c1">13.0dip</item>
+@@ -11167,12 +11167,12 @@
+         <item name="attr_0x7f04028c">250</item>
+         <item name="attr_0x7f04028d">0.0dip</item>
+         <item name="attr_0x7f0402ab">0.0dip</item>
+-        <item name="attr_0x7f0402ae">12.0dip</item>
+-        <item name="attr_0x7f0402af">12.0dip</item>
++        <item name="attr_0x7f0402ae">6.0dip</item>
++        <item name="attr_0x7f0402af">6.0dip</item>
+         <item name="attr_0x7f0402b2">12.0dip</item>
+         <item name="attr_0x7f0402b3">8.0dip</item>
+-        <item name="attr_0x7f0402b6">12.0dip</item>
+-        <item name="attr_0x7f0402b8">12.0dip</item>
++        <item name="attr_0x7f0402b6">6.0dip</item>
++        <item name="attr_0x7f0402b8">6.0dip</item>
+         <item name="attr_0x7f0402ba">10.0dip</item>
+         <item name="attr_0x7f0402bc">8.0dip</item>
+         <item name="attr_0x7f0402be">10.0dip</item>
+@@ -11367,13 +11367,13 @@
+         <item name="attr_0x7f0402a8">28.0dip</item>
+         <item name="attr_0x7f0402a9">20.0dip</item>
+         <item name="attr_0x7f0402ab">12.0dip</item>
+-        <item name="attr_0x7f0402ae">8.0dip</item>
+-        <item name="attr_0x7f0402af">8.0dip</item>
++        <item name="attr_0x7f0402ae">6.0dip</item>
++        <item name="attr_0x7f0402af">6.0dip</item>
+         <item name="attr_0x7f0402b2">10.0dip</item>
+         <item name="attr_0x7f0402b3">8.0dip</item>
+         <item name="attr_0x7f0402b4">0.0dip</item>
+-        <item name="attr_0x7f0402b6">12.0dip</item>
+-        <item name="attr_0x7f0402b8">12.0dip</item>
++        <item name="attr_0x7f0402b6">6.0dip</item>
++        <item name="attr_0x7f0402b8">6.0dip</item>
+         <item name="attr_0x7f0402b9">0.0dip</item>
+         <item name="attr_0x7f0402ba">10.0dip</item>
+         <item name="attr_0x7f0402bb">0.0dip</item>
