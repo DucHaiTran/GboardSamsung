@@ -86,6 +86,9 @@ public final class GboardPatchesFeatureAvailability {
     public static final String FEATURE_WHATSAPP_ENTER_KEY =
             "dev.jason.gboardpatches.feature.whatsapp_enter_key";
 
+    public static final String FEATURE_SECOND_TOOLBAR =
+            "dev.jason.gboardpatches.feature.second_toolbar";
+
     public static final String FEATURE_LANGUAGE_MODELS = "dev.jason.gboardpatches.feature.language_models";
 
     private static final String TAG = "GboardPatches";

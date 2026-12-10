@@ -30,6 +30,8 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     ACCESS_POINTS_MENU_RUNTIME_COMPLETE_DRAG("Ldev/jason/gboardpatches/extension/accesspointsmenu/GboardAccessPointsMenuRuntime;->completeDrag(Landroid/view/View;)V"),
     EDITING_ACCESS_POINTS_START("Ldev/jason/gboardpatches/extension/editingaccesspoints/GboardEditingAccessPointsRuntime;->start(Ljava/lang/Object;)V"),
     EDITING_ACCESS_POINTS_END("Ldev/jason/gboardpatches/extension/editingaccesspoints/GboardEditingAccessPointsRuntime;->end()V"),
+    SECOND_TOOLBAR_START("Ldev/jason/gboardpatches/extension/secondtoolbar/GboardSecondToolbarLifecycleRuntime;->start(Ljava/lang/Object;)V"),
+    SECOND_TOOLBAR_END("Ldev/jason/gboardpatches/extension/secondtoolbar/GboardSecondToolbarLifecycleRuntime;->end()V"),
     ACCESS_POINT_COUNT_RUNTIME_APPLY_FLAG_VALUE("Ldev/jason/gboardpatches/extension/accesspointcount/GboardAccessPointCountRuntime;->applyFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
     ACCESS_POINT_CONTRIBUTIONS_AFTER_CONTROLLER_CREATED("Ldev/jason/gboardpatches/extension/accesspoint/GboardAccessPointContributionsRuntime;->afterControllerCreated(Ljava/lang/Object;Landroid/content/Context;)V"),
     ACCESS_POINT_CONTRIBUTIONS_INCLUDE_ORDER_CATALOG("Ldev/jason/gboardpatches/extension/accesspoint/GboardAccessPointContributionsRuntime;->includeOrderCatalog(Landroid/content/Context;Ljava/lang/Object;)Ljava/lang/Object;"),

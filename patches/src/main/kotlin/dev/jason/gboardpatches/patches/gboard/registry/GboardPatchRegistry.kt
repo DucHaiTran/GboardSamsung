@@ -4,6 +4,8 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.Patch
 import dev.jason.gboardpatches.patches.gboard.features.editingaccesspoints.gboardEditingAccessPointsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.editingaccesspoints.gboardEditingAccessPointsLifecyclePatch
+import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarLifecyclePatch
 import app.morphe.patcher.patch.ResourcePatchBuilder
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
@@ -192,6 +194,22 @@ val gboardEditingAccessPointsPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardEditingAccessPointsFeatureMarkerPatch,
         gboardEditingAccessPointsLifecyclePatch,
+        gboardAccessPointContributions1803Patch,
+    )
+}
+
+@Suppress("unused")
+val gboardSecondToolbarRowPatch = resourcePatch(
+    name = "Second Toolbar Row",
+    description = "Keep a persistent row of Gboard toolbar buttons above the suggestion strip, " +
+        "SwiftKey-style, with a button to hide it.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSecondToolbarFeatureMarkerPatch,
+        gboardSecondToolbarLifecyclePatch,
         gboardAccessPointContributions1803Patch,
     )
 }
@@ -908,6 +926,7 @@ object GboardPublishedPatchCatalog {
         gboardManualIncognitoModePatch,
         gboardFloatingWebSearchPatch,
         gboardEditingAccessPointsPatch,
+        gboardSecondToolbarRowPatch,
         gboardSimpleCalculatorPatch,
         gboardSwipeDismissPatch,
         gboardSamsungSpacebarGesturesPatch,

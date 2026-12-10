@@ -27,8 +27,15 @@ public final class GboardAccessPointContributionsRuntime {
     private static final Map<Object, WeakReference<Context>> CONTROLLERS =
             Collections.synchronizedMap(new WeakHashMap<>());
     private static volatile String lastLocalizedTag = null;
+    private static volatile WeakReference<Object> activeControllerRef;
 
     private GboardAccessPointContributionsRuntime() {
+    }
+
+    /** The Access Point controller Gboard built last; the second toolbar reads its buttons. */
+    public static Object activeController() {
+        WeakReference<Object> ref = activeControllerRef;
+        return ref != null ? ref.get() : null;
     }
 
     public static Object includeOrderCatalog(Context context, Object original) {
@@ -86,6 +93,9 @@ public final class GboardAccessPointContributionsRuntime {
     }
 
     public static void afterControllerCreated(Object controller, Context context) {
+        if (controller != null) {
+            activeControllerRef = new WeakReference<>(controller);
+        }
         if (controller != null && context != null) {
             CONTROLLERS.put(controller, new WeakReference<>(context));
             String tag = GboardSpacebarLanguageNavigator.resolveCurrentLanguageTag(context);
