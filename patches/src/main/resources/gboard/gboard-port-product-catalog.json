@@ -393,6 +393,16 @@
           "runtime_calls": [
             "AI_WRITING_TOOLS_RUNTIME_NOTE_OFFICIAL_PREFERENCE"
           ]
+        },
+        {
+          "contribution_id": "ai_writing_tools.entrance",
+          "anchor_family_id": "dedicated_bytecode",
+          "phase": "dedicated",
+          "order": 300,
+          "required_bindings": [],
+          "runtime_calls": [
+            "AI_WRITING_TOOLS_RUNTIME_APPLY_ENTRANCE_HANDLER_TYPE"
+          ]
         }
       ]
     },

@@ -54,7 +54,7 @@ class GboardAiWritingToolsPatchRegistrySourceTest {
     @Test
     fun formal1853AdmissionKeepsTypedFlagsAndExactPreferenceObservationOnly() {
         assertEquals(
-            setOf("ai_writing_tools.flag", "ai_writing_tools.preference_observer"),
+            setOf("ai_writing_tools.entrance", "ai_writing_tools.flag", "ai_writing_tools.preference_observer"),
             GboardTargetAdmission.admittedContributionIdsByFeature
                 .getValue("ai_writing_tools"),
         )
