@@ -1706,13 +1706,18 @@ public final class GboardFrostedGlassRuntime {
                         return null;
                     }
                     // Do not place an overlay over OEM navigation controls inside this View.
+                    // Full-height keyboard/popup overlay hosts span from above the nav padding
+                    // (top < stripTop) and become VISIBLE on key press; only reject children
+                    // anchored inside the bottom navigation strip itself.
+                    int stripTop = view.getHeight() - padding;
                     android.view.ViewGroup group = (android.view.ViewGroup) view;
                     for (int i = 0; i < group.getChildCount(); i++) {
                         View child = group.getChildAt(i);
                         if (child.getVisibility() == View.VISIBLE && child.getHeight() > 0
-                                && child.getBottom() > view.getHeight() - padding) {
+                                && child.getTop() >= stripTop
+                                && child.getBottom() > stripTop) {
                             rejectReason = "child in nav padding: " + child.getClass().getName()
-                                    + " bottom=" + child.getBottom();
+                                    + " top=" + child.getTop() + " bottom=" + child.getBottom();
                             return null;
                         }
                     }
