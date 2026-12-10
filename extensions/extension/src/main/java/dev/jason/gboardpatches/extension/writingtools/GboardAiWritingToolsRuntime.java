@@ -62,6 +62,8 @@ public final class GboardAiWritingToolsRuntime {
     private static final AtomicInteger SIGNAL_LOG_COUNT = new AtomicInteger(0);
     private static final AtomicInteger SIGNAL_FAILURE_LOG_COUNT = new AtomicInteger(0);
     private static final AtomicInteger SETTINGS_REMOVAL_LOG_COUNT = new AtomicInteger(0);
+    private static final AtomicInteger ENTRANCE_LOG_COUNT = new AtomicInteger(0);
+    private static final AtomicInteger ENTRANCE_FAILURE_LOG_COUNT = new AtomicInteger(0);
     private static final ThreadLocal<Integer> SETTINGS_CONTROLLER_SCOPE_DEPTH =
             new ThreadLocal<Integer>();
 
@@ -100,6 +102,37 @@ public final class GboardAiWritingToolsRuntime {
             logLimited(FLAG_FAILURE_LOG_COUNT,
                     "failed to apply flag override", throwable);
             return originalResult;
+        }
+    }
+
+    /**
+     * Result of the GenAI handler-type reader. Maps "no handler started" to the proofread
+     * handler only while AI Writing Tools is enabled with the Gboard server backend, so the
+     * toolbar entrance can load; every other result is returned unchanged.
+     */
+    public static int applyEntranceHandlerType(int stockType) {
+        if (stockType != GboardAiWritingToolsEntrancePolicy.HANDLER_TYPE_NONE) {
+            return stockType;
+        }
+        try {
+            Context context = resolveContext();
+            if (context == null) {
+                return stockType;
+            }
+            GboardAiWritingToolsSettings.Snapshot settings =
+                    GboardAiWritingToolsSettings.snapshot(context);
+            int mapped = GboardAiWritingToolsEntrancePolicy.entranceHandlerType(
+                    stockType, settings.featureEnabled, settings.backendType);
+            if (mapped != stockType) {
+                logLimited(ENTRANCE_LOG_COUNT,
+                        "handler type " + stockType + " -> " + mapped
+                                + " (server backend, proofread entrance)");
+            }
+            return mapped;
+        } catch (Throwable throwable) {
+            logLimited(ENTRANCE_FAILURE_LOG_COUNT,
+                    "failed to apply entrance handler type", throwable);
+            return stockType;
         }
     }
 
