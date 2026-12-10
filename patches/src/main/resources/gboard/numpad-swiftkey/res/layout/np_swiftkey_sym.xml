@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.libraries.inputmethod.widgets.SoftKeyboardView style="@style/style_0x7f1501dc"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout style="@style/style_0x7f1504c5">
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="?attr/attr_0x7f040023" android:layout_weight="?attr/attr_0x7f0401e3" android:baselineAligned="false">
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r1c1" android:layout_weight="125.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r1c2" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r1c3" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r1c4" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r1c5" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r1c6" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r1c7" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r1c8" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r1c9" android:layout_weight="125.0" style="@style/style_0x7f1506e5" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="?attr/attr_0x7f040023" android:layout_weight="?attr/attr_0x7f0401e3" android:baselineAligned="false">
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r2c1" android:layout_weight="125.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r2c2" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r2c3" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r2c4" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r2c5" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r2c6" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r2c7" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r2c8" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r2c9" android:layout_weight="125.0" style="@style/style_0x7f1506e5" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="?attr/attr_0x7f040023" android:layout_weight="?attr/attr_0x7f0401e3" android:baselineAligned="false">
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r3c1" android:layout_weight="125.0" style="@style/style_0x7f1506e5" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r3c2" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r3c3" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r3c4" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r3c5" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r3c6" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r3c7" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r3c8" android:layout_weight="108.0" style="@style/style_0x7f150722" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r3c9" android:layout_weight="125.0" style="@style/style_0x7f1506e5" />
+        </LinearLayout>
+        <LinearLayout style="@style/style_0x7f1501f3">
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/key_pos_back_to_prime" android:layout_weight="125.0" style="@style/style_0x7f1506e6" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r4c3" android:layout_weight="324.0" style="@style/style_0x7f1506e4" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r4c4" android:layout_weight="108.0" style="@style/style_0x7f1506e4" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r4c5" android:layout_weight="108.0" style="@style/style_0x7f1506e4" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r4c6" android:layout_weight="108.0" style="@style/style_0x7f1506e4" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/npv_r4c7" android:layout_weight="108.0" style="@style/style_0x7f1506e4" />
+            <com.google.android.libraries.inputmethod.widgets.SoftKeyView android:id="@id/key_pos_ime_action" android:layout_weight="125.0" style="@style/style_0x7f1506ec" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.libraries.inputmethod.widgets.SoftKeyboardView>

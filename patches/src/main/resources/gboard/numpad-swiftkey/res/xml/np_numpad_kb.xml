@@ -38,7 +38,7 @@
         <mapping key_id="@id/id_0x7f0b0f48" view_id="@id/npv_r2c7" />
         <mapping key_id="@id/id_0x7f0b0f49" view_id="@id/npv_r2c8" />
         <mapping key_id="@id/npk_excl" view_id="@id/npv_r2c9" />
-        <mapping key_id="@id/id_0x7f0b2199" view_id="@id/npv_r3c1" />
+        <mapping key_id="@id/npk_to_sym" view_id="@id/npv_r3c1" />
         <mapping key_id="@id/npk_apos" view_id="@id/npv_r3c2" />
         <mapping key_id="@id/npk_colon" view_id="@id/npv_r3c3" />
         <mapping key_id="@id/id_0x7f0b22db" view_id="@id/npv_r3c4" />

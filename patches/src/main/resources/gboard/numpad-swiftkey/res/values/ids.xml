@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- New id resources to merge into res/values/ids.xml -->
 <resources>
+    <item type="id" name="npk_amp" />
+    <item type="id" name="npk_apos" />
+    <item type="id" name="npk_at" />
+    <item type="id" name="npk_colon" />
+    <item type="id" name="npk_dong" />
+    <item type="id" name="npk_excl" />
+    <item type="id" name="npk_hash" />
+    <item type="id" name="npk_quest" />
+    <item type="id" name="npk_quote" />
+    <item type="id" name="npk_template" />
+    <item type="id" name="npk_under" />
     <item type="id" name="npv_r1c1" />
     <item type="id" name="npv_r1c2" />
     <item type="id" name="npv_r1c3" />
@@ -34,15 +45,35 @@
     <item type="id" name="npv_r4c5" />
     <item type="id" name="npv_r4c6" />
     <item type="id" name="npv_r4c7" />
-    <item type="id" name="npk_hash" />
-    <item type="id" name="npk_dong" />
-    <item type="id" name="npk_amp" />
-    <item type="id" name="npk_under" />
-    <item type="id" name="npk_at" />
-    <item type="id" name="npk_apos" />
-    <item type="id" name="npk_colon" />
-    <item type="id" name="npk_quote" />
-    <item type="id" name="npk_quest" />
-    <item type="id" name="npk_excl" />
-    <item type="id" name="npk_template" />
+    <item type="id" name="npk_dollar" />
+    <item type="id" name="npk_euro" />
+    <item type="id" name="npk_yen" />
+    <item type="id" name="npk_cent" />
+    <item type="id" name="npk_copyright" />
+    <item type="id" name="npk_registered" />
+    <item type="id" name="npk_trademark" />
+    <item type="id" name="npk_tilde" />
+    <item type="id" name="npk_iquest" />
+    <item type="id" name="npk_lbracket" />
+    <item type="id" name="npk_rbracket" />
+    <item type="id" name="npk_lbrace" />
+    <item type="id" name="npk_rbrace" />
+    <item type="id" name="npk_less" />
+    <item type="id" name="npk_greater" />
+    <item type="id" name="npk_caret" />
+    <item type="id" name="npk_iexcl" />
+    <item type="id" name="npk_grave" />
+    <item type="id" name="npk_semicolon" />
+    <item type="id" name="npk_divide" />
+    <item type="id" name="npk_backslash" />
+    <item type="id" name="npk_pipe" />
+    <item type="id" name="npk_brokenbar" />
+    <item type="id" name="npk_not" />
+    <item type="id" name="npk_times" />
+    <item type="id" name="npk_section" />
+    <item type="id" name="npk_pilcrow" />
+    <item type="id" name="npk_degree" />
+    <item type="id" name="npk_to_sym" />
+    <item type="id" name="npk_to_numpad" />
+    <item type="id" name="npk_tab" />
 </resources>

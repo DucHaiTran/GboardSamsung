@@ -16,6 +16,51 @@
             <softkey id="@id/npk_quote" param_data="\&quot;" />
             <softkey id="@id/npk_quest" param_data="\?" />
             <softkey id="@id/npk_excl" param_data="!" />
+            <softkey id="@id/npk_euro" param_data="€" />
+            <softkey id="@id/npk_yen" param_data="¥" />
+            <softkey id="@id/npk_cent" param_data="¢" />
+            <softkey id="@id/npk_copyright" param_data="©" />
+            <softkey id="@id/npk_registered" param_data="®" />
+            <softkey id="@id/npk_trademark" param_data="™" />
+            <softkey id="@id/npk_tilde" param_data="~" />
+            <softkey id="@id/npk_iquest" param_data="¿" />
+            <softkey id="@id/npk_lbracket" param_data="[" />
+            <softkey id="@id/npk_rbracket" param_data="]" />
+            <softkey id="@id/npk_lbrace" param_data="{" />
+            <softkey id="@id/npk_rbrace" param_data="}" />
+            <softkey id="@id/npk_less" param_data="&lt;" />
+            <softkey id="@id/npk_greater" param_data=">" />
+            <softkey id="@id/npk_caret" param_data="^" />
+            <softkey id="@id/npk_iexcl" param_data="¡" />
+            <softkey id="@id/npk_grave" param_data="`" />
+            <softkey id="@id/npk_semicolon" param_data=";" />
+            <softkey id="@id/npk_divide" param_data="÷" />
+            <softkey id="@id/npk_backslash" param_data="\\" />
+            <softkey id="@id/npk_pipe" param_data="|" />
+            <softkey id="@id/npk_brokenbar" param_data="¦" />
+            <softkey id="@id/npk_not" param_data="¬" />
+            <softkey id="@id/npk_times" param_data="×" />
+            <softkey id="@id/npk_section" param_data="§" />
+            <softkey id="@id/npk_pilcrow" param_data="¶" />
+            <softkey id="@id/npk_degree" param_data="°" />
         </softkey_list>
+        <softkey id="@id/npk_dollar" layout="@layout/layout_0x7f0e06de" popup_timing="ON_TOUCH">
+            <action data="U+0024" intention="COMMIT" keycode="PLAIN_TEXT" type="PRESS" />
+            <label location="@id/id_0x7f0b05f5" value="U+0024" />
+        </softkey>
+        <!-- Tap: second SwiftKey-style page. Long press: Gboard's own symbols page. -->
+        <softkey alpha="@attr/attr_0x7f040175" content_description="@string/string_0x7f1410b6" disable_lift_to_tap="true" id="@id/npk_to_sym" layout="@layout/layout_0x7f0e0756">
+            <action data="numpad_swiftkey_sym" keycode="SWITCH_KEYBOARD" type="PRESS" />
+            <action data="symbol" keycode="SWITCH_KEYBOARD" popup_icon="@drawable/drawable_0x7f0805bc" popup_layout="@attr/attr_0x7f040271" type="LONG_PRESS" />
+            <icon location="@id/id_0x7f0b03c2" value="@drawable/drawable_0x7f0805bc" />
+        </softkey>
+        <softkey content_description="@string/string_0x7f14084b" disable_lift_to_tap="true" id="@id/npk_to_numpad" layout="@layout/layout_0x7f0e0701">
+            <action data="numpad_swiftkey" keycode="SWITCH_KEYBOARD" type="PRESS" />
+            <label location="@id/id_0x7f0b05f5" value="123" />
+        </softkey>
+        <softkey alpha="@attr/attr_0x7f040175" content_description="@string/string_0x7f1410d6" id="@id/npk_tab" layout="@layout/layout_0x7f0e06fd" multi_touch="false">
+            <action data="\u0009" intention="COMMIT" keycode="TAB" type="PRESS" />
+            <icon location="@id/id_0x7f0b03c2" value="@drawable/drawable_0x7f0806cf" />
+        </softkey>
     </softkeys>
 </framework>
