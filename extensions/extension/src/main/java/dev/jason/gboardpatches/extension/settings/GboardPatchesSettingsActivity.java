@@ -5423,17 +5423,24 @@ public final class GboardPatchesSettingsActivity extends Activity
     }
 
     private void tintDialogButtons(AlertDialog dialog) {
-        TextView positiveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
-        if (positiveButton != null) {
-            positiveButton.setTextColor(palette.accent);
+        // The dialog theme's own primary text colour (white on dark, black on light): the
+        // palette accent follows the system night mode, which the dialog theme may not.
+        int color = Color.BLACK;
+        android.content.res.TypedArray values = dialog.getContext().obtainStyledAttributes(
+                new int[] { android.R.attr.textColorPrimary });
+        try {
+            color = values.getColor(0, Color.BLACK) | 0xFF000000;
+        } finally {
+            values.recycle();
         }
-        TextView negativeButton = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
-        if (negativeButton != null) {
-            negativeButton.setTextColor(palette.accent);
-        }
-        TextView neutralButton = dialog.getButton(AlertDialog.BUTTON_NEUTRAL);
-        if (neutralButton != null) {
-            neutralButton.setTextColor(palette.accent);
+        int[] buttons = { AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE,
+                AlertDialog.BUTTON_NEUTRAL };
+        for (int which : buttons) {
+            TextView button = dialog.getButton(which);
+            if (button != null) {
+                button.setTextColor(color);
+                button.setTypeface(button.getTypeface(), android.graphics.Typeface.BOLD);
+            }
         }
     }
 

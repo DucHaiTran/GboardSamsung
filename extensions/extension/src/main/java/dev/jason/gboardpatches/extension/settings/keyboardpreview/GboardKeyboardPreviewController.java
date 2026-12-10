@@ -141,6 +141,17 @@ public final class GboardKeyboardPreviewController {
         return new KeyboardIconDrawable(iconColor);
     }
 
+    /** The dialog theme's own primary text colour, so "Close" contrasts on light and dark. */
+    private static int themePrimaryTextColor(Context context) {
+        android.content.res.TypedArray values = context.obtainStyledAttributes(
+                new int[] { android.R.attr.textColorPrimary });
+        try {
+            return values.getColor(0, android.graphics.Color.BLACK) | 0xFF000000;
+        } finally {
+            values.recycle();
+        }
+    }
+
     private void showPreviewDialog() {
         LinearLayout container = new LinearLayout(activity);
         container.setOrientation(LinearLayout.VERTICAL);
@@ -162,7 +173,10 @@ public final class GboardKeyboardPreviewController {
         dialog.setOnShowListener(ignored -> {
             runSafely("initialize keyboard preview dialog", () -> {
                 TextView positiveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
-                if (positiveButton != null) positiveButton.setTextColor(accentColor);
+                if (positiveButton != null) {
+                    positiveButton.setTextColor(themePrimaryTextColor(dialog.getContext()));
+                    positiveButton.setTypeface(positiveButton.getTypeface(), android.graphics.Typeface.BOLD);
+                }
                 Window window = dialog.getWindow();
                 if (window != null) {
                     window.setSoftInputMode(

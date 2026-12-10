@@ -37,3 +37,9 @@ Chưa có: chủ đề, chiều cao bàn phím, từ điển cá nhân (không n
 
 `java/np/Cursor.java` (cũng nằm trong `classes9.dex`): con trỏ vẽ bằng màu chữ hiện tại của ô nhập, nên luôn tương phản với nền theo theme.
 Gọi `invoke-static {vX}, Lnp/Cursor;->fix(Landroid/widget/EditText;)V` ngay sau mỗi `new EditText(ctx)` trong `smali_classes6/dev/jason/…` (8 chỗ).
+
+## Màu chữ nút trong hộp thoại Bản vá Gboard
+
+`java/np/Dlg.java` (cũng nằm trong `classes9.dex`): tô các nút Đóng/Hủy/Lưu bằng màu chữ chính của theme hộp thoại (trắng trên nền tối, đen trên nền sáng), in đậm.
+Trong APK đã vá, thân hàm `GboardPatchesSettingsActivity->tintDialogButtons(AlertDialog)` được thay bằng `invoke-static {p1}, Lnp/Dlg;->tint(Landroid/app/AlertDialog;)V`.
+Mã nguồn extension cũng đã sửa theo cách tương tự (`tintDialogButtons` và hộp thoại xem trước bàn phím), nên khi build lại bằng Morphe thì không cần móc smali này nữa.
