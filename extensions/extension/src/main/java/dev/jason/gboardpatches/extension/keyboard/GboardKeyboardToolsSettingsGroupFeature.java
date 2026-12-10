@@ -13,6 +13,7 @@ import dev.jason.gboardpatches.extension.calculator.GboardCalculatorSettingsFeat
 import dev.jason.gboardpatches.extension.longpressquickactions.GboardLongPressQuickActionsSettingsFeature;
 import dev.jason.gboardpatches.extension.longpressquickactions.GboardWhatsAppEnterSettingsFeature;
 import dev.jason.gboardpatches.extension.manualincognito.GboardManualIncognitoSettingsFeature;
+import dev.jason.gboardpatches.extension.numpad.GboardNumpadSettingsFeature;
 import dev.jason.gboardpatches.extension.quickinsert.GboardQuickInsertSettingsFeature;
 import dev.jason.gboardpatches.extension.settings.GboardFeatureGroup;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesIcons;
@@ -50,6 +51,7 @@ public final class GboardKeyboardToolsSettingsGroupFeature
                         new GboardKeypressHapticsSettingsFeature(context),
                         new GboardTextShortcutsSettingsFeature(context),
                         new GboardWhatsAppEnterSettingsFeature(context),
+                        new GboardNumpadSettingsFeature(context),
                         new GboardAutofillSettingsFeature(context)));
     }
 

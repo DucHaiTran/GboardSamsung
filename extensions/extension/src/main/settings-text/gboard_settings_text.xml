@@ -20194,4 +20194,48 @@ Tercihler &gt; Tuş basımında titreşim gücü.</translation>
         <translation locale="nl">Eerdere indelingen</translation>
         <translation locale="sw">Miundo ya awali</translation>
     </string>
+    <string name="gboard_patches_numpad_title">
+        <translation locale="en">3×3 number pad on ?123</translation>
+        <translation locale="ru">Цифровой блок 3×3 на ?123</translation>
+        <translation locale="uk">Цифровий блок 3×3 на ?123</translation>
+        <translation locale="es">Teclado numérico 3×3 en ?123</translation>
+        <translation locale="pt">Teclado numérico 3×3 no ?123</translation>
+        <translation locale="de">3×3-Ziffernblock auf ?123</translation>
+        <translation locale="fr">Pavé numérique 3×3 sur ?123</translation>
+        <translation locale="it">Tastierino numerico 3×3 su ?123</translation>
+        <translation locale="pl">Klawiatura numeryczna 3×3 pod ?123</translation>
+        <translation locale="tr">?123 tuşunda 3×3 sayı tuş takımı</translation>
+        <translation locale="ar">لوحة أرقام 3×3 على ?123</translation>
+        <translation locale="fa">صفحه‌کلید عددی ۳×۳ روی ?123</translation>
+        <translation locale="hi">?123 पर 3×3 नंबर पैड</translation>
+        <translation locale="zh">?123 键打开 3×3 数字键盘</translation>
+        <translation locale="ja">?123キーで3×3テンキー</translation>
+        <translation locale="ko">?123 키에 3×3 숫자 패드</translation>
+        <translation locale="id">Papan angka 3×3 pada ?123</translation>
+        <translation locale="vi">Bàn phím số 3×3 trên phím ?123</translation>
+        <translation locale="nl">3×3-numeriek toetsenblok op ?123</translation>
+        <translation locale="sw">Kibodi ya nambari 3×3 kwenye ?123</translation>
+    </string>
+    <string name="gboard_patches_numpad_summary">
+        <translation locale="en">The ?123 key opens a SwiftKey-style number pad (1–9 in a 3×3 grid with operators beside it) instead of the symbols page.</translation>
+        <translation locale="ru">Клавиша ?123 открывает цифровой блок в стиле SwiftKey (1–9 в сетке 3×3 и знаки операций рядом) вместо страницы символов.</translation>
+        <translation locale="uk">Клавіша ?123 відкриває цифровий блок у стилі SwiftKey (1–9 у сітці 3×3 і знаки операцій поруч) замість сторінки символів.</translation>
+        <translation locale="es">La tecla ?123 abre un teclado numérico estilo SwiftKey (1–9 en cuadrícula 3×3 con operadores al lado) en lugar de los símbolos.</translation>
+        <translation locale="pt">A tecla ?123 abre um teclado numérico estilo SwiftKey (1–9 em grade 3×3 com operadores ao lado) em vez dos símbolos.</translation>
+        <translation locale="de">Die Taste ?123 öffnet einen Ziffernblock im SwiftKey-Stil (1–9 im 3×3-Raster mit Rechenzeichen daneben) statt der Symbolseite.</translation>
+        <translation locale="fr">La touche ?123 ouvre un pavé numérique façon SwiftKey (1–9 en grille 3×3 avec opérateurs à côté) au lieu des symboles.</translation>
+        <translation locale="it">Il tasto ?123 apre un tastierino numerico stile SwiftKey (1–9 in griglia 3×3 con operatori accanto) invece dei simboli.</translation>
+        <translation locale="pl">Klawisz ?123 otwiera klawiaturę numeryczną w stylu SwiftKey (1–9 w siatce 3×3 z operatorami obok) zamiast symboli.</translation>
+        <translation locale="tr">?123 tuşu semboller yerine SwiftKey tarzı sayı tuş takımını açar (3×3 ızgarada 1–9, yanında işlem tuşları).</translation>
+        <translation locale="ar">يفتح مفتاح ?123 لوحة أرقام بنمط SwiftKey (الأرقام 1–9 في شبكة 3×3 مع العمليات بجانبها) بدلاً من صفحة الرموز.</translation>
+        <translation locale="fa">کلید ?123 به‌جای صفحه نمادها، صفحه‌کلید عددی به سبک SwiftKey را باز می‌کند (۱ تا ۹ در شبکه ۳×۳ با عملگرها در کنار).</translation>
+        <translation locale="hi">?123 कुंजी प्रतीक पेज के बजाय SwiftKey जैसा नंबर पैड खोलती है (3×3 ग्रिड में 1–9, साथ में गणित चिह्न)।</translation>
+        <translation locale="zh">?123 键改为打开 SwiftKey 风格的数字键盘（1–9 呈 3×3 排列，旁边为运算符），而不是符号页。</translation>
+        <translation locale="ja">?123キーで記号ページの代わりにSwiftKey風のテンキー（1〜9を3×3に配置、横に演算子）を開きます。</translation>
+        <translation locale="ko">?123 키가 기호 페이지 대신 SwiftKey 스타일 숫자 패드(3×3 격자의 1–9와 옆의 연산자)를 엽니다.</translation>
+        <translation locale="id">Tombol ?123 membuka papan angka gaya SwiftKey (1–9 dalam kisi 3×3 dengan operator di sampingnya) alih-alih halaman simbol.</translation>
+        <translation locale="vi">Phím ?123 mở bàn phím số kiểu SwiftKey (số 1–9 xếp lưới 3×3, phép tính ở bên cạnh) thay cho trang ký hiệu.</translation>
+        <translation locale="nl">De ?123-toets opent een numeriek toetsenblok in SwiftKey-stijl (1–9 in een 3×3-raster met operatoren ernaast) in plaats van de symbolen.</translation>
+        <translation locale="sw">Kitufe cha ?123 hufungua kibodi ya nambari ya mtindo wa SwiftKey (1–9 kwenye gridi ya 3×3 pamoja na alama za hesabu) badala ya ukurasa wa alama.</translation>
+    </string>
 </settings-text>

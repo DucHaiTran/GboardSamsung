@@ -6,6 +6,8 @@ import android.util.Log;
 import android.view.View;
 import android.view.inputmethod.InputConnection;
 import dev.jason.gboardpatches.extension.core.input.GboardEditorActions;
+import dev.jason.gboardpatches.extension.numpad.GboardNumpadRuntime;
+import dev.jason.gboardpatches.extension.settings.GboardStockKeyDefaults;
 import dev.jason.gboardpatches.extension.textshortcuts.GboardTextShortcutsRuntime;
 
 import java.lang.ref.WeakReference;
@@ -112,6 +114,8 @@ public final class GboardLongPressQuickActionsRuntime {
         if (service == null || event == null) {
             return false;
         }
+        GboardStockKeyDefaults.applyOnce(service);
+        GboardNumpadRuntime.maybeRedirect(service, event);
         if (GboardGlobeDragRuntime.maybeHandleInputEvent(service, event)) {
             return true;
         }

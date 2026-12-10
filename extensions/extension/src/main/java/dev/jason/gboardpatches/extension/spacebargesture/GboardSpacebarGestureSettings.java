@@ -29,7 +29,7 @@ public final class GboardSpacebarGestureSettings {
 
     public static final String PREF_KEY_HIDE_LANGUAGE_SWITCH_KEY =
             "pref_hide_language_switch_key";
-    public static final boolean DEFAULT_HIDE_LANGUAGE_SWITCH_KEY = false;
+    public static final boolean DEFAULT_HIDE_LANGUAGE_SWITCH_KEY = true;
 
     private static final long CACHE_TTL_MS = 1000L;
 

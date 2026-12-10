@@ -48,6 +48,6 @@ public final class GboardSpacebarGlobeKeyRuntimeTest {
                 GboardSpacebarGestureSettings.PREF_KEY_SPACEBAR_LANGUAGE_SWIPE_ENABLED,
                 GboardSpacebarGestureSettings.PREF_KEY_HIDE_LANGUAGE_SWITCH_KEY);
         Assert.assertTrue(GboardSpacebarGestureSettings.DEFAULT_SPACEBAR_LANGUAGE_SWIPE_ENABLED);
-        Assert.assertFalse(GboardSpacebarGestureSettings.DEFAULT_HIDE_LANGUAGE_SWITCH_KEY);
+        Assert.assertTrue(GboardSpacebarGestureSettings.DEFAULT_HIDE_LANGUAGE_SWITCH_KEY);
     }
 }
