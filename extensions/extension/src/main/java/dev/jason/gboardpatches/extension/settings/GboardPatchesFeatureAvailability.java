@@ -82,6 +82,8 @@ public final class GboardPatchesFeatureAvailability {
 
     public static final String FEATURE_LANGUAGE_MODELS = "dev.jason.gboardpatches.feature.language_models";
 
+    public static final String FEATURE_OCR_SCAN_TEXT =
+            "dev.jason.gboardpatches.feature.ocr_scan_text";
     private static final String TAG = "GboardPatches";
 
     private GboardPatchesFeatureAvailability() {

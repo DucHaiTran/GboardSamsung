@@ -2,6 +2,8 @@ package dev.jason.gboardpatches.patches.gboard.registry
 
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.ResourcePatchBuilder
+import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrRuntimePatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsEntrancePatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsPreferenceObserverPatch
@@ -88,6 +90,14 @@ internal object GboardContributionWiring {
             },
             unit("long_press_editing_shortcuts.gesture") {
                 arrayOf(gboardLongPressQuickActionsGesturePatch)
+            },
+        ),
+        "enable_ocr_scan_text" to listOf(
+            unit("enable_ocr_scan_text.flag") {
+                arrayOf(gboardOcrFlagValuePatch)
+            },
+            unit("enable_ocr_scan_text.bytecode") {
+                arrayOf(gboardOcrRuntimePatch)
             },
         ),
         "rounded_keyboard_panel" to listOf(
