@@ -206,6 +206,18 @@
       "options": []
     },
     {
+      "name": "Enable OCR / Scan Text",
+      "description": "啟用 OCR / 掃描文字功能，支援 拉丁、中文、日文、韓文 與 天城文 辨識後端\nEnable the OCR / Scan Text feature with Latin, Chinese, Japanese, Korean, and Devanagari recognition backends.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Enable split keyboard",
       "description": "Enable the split keyboard layout.\nВключает разделённую раскладку клавиатуры.",
       "use": true,

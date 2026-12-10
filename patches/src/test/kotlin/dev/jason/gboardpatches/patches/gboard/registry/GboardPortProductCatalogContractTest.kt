@@ -15,6 +15,7 @@ import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardInline
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardKeyShapeSelectionFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.languagemodels.gboardLanguageModelFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardLongPressQuickActionsSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardToolbarRoundChipsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFlagValuePatch
@@ -155,7 +156,7 @@ class GboardPortProductCatalogContractTest {
                 }
         }.toSet()
 
-        assertEquals(212, authoritativeKeys.size)
+        assertEquals(221, authoritativeKeys.size)
         assertEquals(authoritativeKeys, requiredKeys)
         assertEquals(
             authoritativeKinds,
@@ -174,18 +175,18 @@ class GboardPortProductCatalogContractTest {
                 .map { contribution -> feature["feature_id"].asString to contribution }
         }.sortedBy { (_, contribution) -> contribution["order"].asInt }
 
-        assertEquals(12, flagContributions.size)
+        assertEquals(13, flagContributions.size)
         assertEquals(
             listOf(
                 5, 10, 20, 30, 40, 200, 300,
-                500, 900, 1000, 1300, 1400,
+                500, 800, 900, 1000, 1300, 1400,
             ),
             flagContributions.map { (_, contribution) -> contribution["order"].asInt },
         )
         val runtimeCalls = flagContributions.map { (_, contribution) ->
             contribution.getAsJsonArray("runtime_calls").first().asString
         }
-        assertEquals(12, runtimeCalls.distinct().size)
+        assertEquals(13, runtimeCalls.distinct().size)
         assertFalse("FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE" in runtimeCalls)
         flagContributions.forEach { (featureId, contribution) ->
             assertEquals(
@@ -587,6 +588,7 @@ class GboardPortProductCatalogContractTest {
             "editing_access_points" to "version-sensitive",
             "emojis_stickers_gifs_tab_order" to "version-sensitive",
             "enable_inline_autofill_suggestions" to "version-sensitive",
+            "enable_ocr_scan_text" to "version-sensitive",
             "enable_split_keyboard" to "version-sensitive",
             "floating_web_search" to "version-sensitive",
             "frosted_glass" to "version-sensitive",
@@ -702,6 +704,14 @@ class GboardPortProductCatalogContractTest {
                 "gboardKeyShapeSelectionFlagValuePatch",
                 FEATURE_ROOT + "featureflags/GboardFeatureFlagsBytecodePatch.kt",
                 FEATURE_ROOT + "featureflags/GboardKeyShapeSelectionFeatureMarkerPatch.kt",
+            ),
+            FlagFeatureContract(
+                "enable_ocr_scan_text",
+                GboardFlagFamilyFeature.ENABLE_OCR_SCAN_TEXT,
+                gboardOcrFlagValuePatch,
+                "gboardOcrFlagValuePatch",
+                FEATURE_ROOT + "ocr/GboardOcrFlagValuePatch.kt",
+                FEATURE_ROOT + "ocr/GboardOcrFeatureMarkerPatch.kt",
             ),
             FlagFeatureContract(
                 "use_bluetooth_microphone",
