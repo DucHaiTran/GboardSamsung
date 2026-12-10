@@ -738,7 +738,6 @@ val gboardAiWritingToolsPatch = gboardPublicResourcePatch(
 }
 
 @Suppress("unused")
-@Suppress("unused")
 val gboardOcrScanTextPatch = gboardPublicResourcePatch(
     featureId = "enable_ocr_scan_text",
     name = "Enable OCR / Scan Text",
