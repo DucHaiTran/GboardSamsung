@@ -25,7 +25,7 @@ public final class GboardNumpadRuntime {
     public static final int KEYCODE_SWITCH_TO_NON_PRIME_KEYBOARD = -10030;
     public static final int KEYCODE_SWITCH_KEYBOARD = -10004;
     public static final String SYMBOL_KEYBOARD = "symbol";
-    public static final String DIGIT_KEYBOARD = "digit";
+    public static final String DIGIT_KEYBOARD = "numpad_swiftkey";
     private static final String PRESS = "PRESS";
 
     private static final String EVENT_CLASS = "ohe";
