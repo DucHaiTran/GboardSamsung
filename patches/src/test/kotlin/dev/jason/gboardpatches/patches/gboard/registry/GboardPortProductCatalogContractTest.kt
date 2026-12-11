@@ -176,18 +176,18 @@ class GboardPortProductCatalogContractTest {
                 .map { contribution -> feature["feature_id"].asString to contribution }
         }.sortedBy { (_, contribution) -> contribution["order"].asInt }
 
-        assertEquals(13, flagContributions.size)
+        assertEquals(14, flagContributions.size)
         assertEquals(
             listOf(
                 5, 10, 20, 30, 40, 200, 300,
-                500, 800, 900, 1000, 1300, 1400,
+                500, 800, 900, 1000, 1300, 1400, 1700,
             ),
             flagContributions.map { (_, contribution) -> contribution["order"].asInt },
         )
         val runtimeCalls = flagContributions.map { (_, contribution) ->
             contribution.getAsJsonArray("runtime_calls").first().asString
         }
-        assertEquals(13, runtimeCalls.distinct().size)
+        assertEquals(14, runtimeCalls.distinct().size)
         assertFalse("FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE" in runtimeCalls)
         flagContributions.forEach { (featureId, contribution) ->
             assertEquals(
