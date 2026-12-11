@@ -1,4 +1,6 @@
 import java.nio.charset.StandardCharsets
+import java.security.MessageDigest
+import java.util.Base64
 import javax.xml.parsers.DocumentBuilderFactory
 import groovy.json.JsonSlurper
 import org.w3c.dom.Element
@@ -555,7 +557,7 @@ val generateSpacebarImage = tasks.register("generateSpacebarImage") {
     outputs.file(outputFile)
     doLast {
         val bytes = imageFile.asFile.readBytes()
-        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+        val digest = MessageDigest.getInstance("SHA-256").digest(bytes)
             .joinToString("") { "%02x".format(it) }
         check(digest == "cfd1b005ed53dc782bf7de9696a057529343ba62eb17cc7ad9fc1266732f03da") {
             "Unexpected Google color image content"
@@ -566,7 +568,7 @@ val generateSpacebarImage = tasks.register("generateSpacebarImage") {
             package dev.jason.gboardpatches.extension.spacebarlogo;
             public final class GboardSpacebarLogoImageData {
                 private GboardSpacebarLogoImageData() { }
-                public static String base64() { return "${java.util.Base64.getEncoder().encodeToString(bytes)}"; }
+                public static String base64() { return "${Base64.getEncoder().encodeToString(bytes)}"; }
             }
         """.trimIndent())
     }
