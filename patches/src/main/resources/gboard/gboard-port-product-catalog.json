@@ -1668,6 +1668,60 @@
       ]
     },
     {
+      "feature_id": "second_toolbar_row",
+      "public_patch_name": "Second Toolbar Row",
+      "feature_marker": "dev.jason.gboardpatches.feature.second_toolbar",
+      "target_family_ids": [
+        "accesspoint.1803",
+        "editingaccesspoints",
+        "secondtoolbar"
+      ],
+      "migration_scope": "version-sensitive",
+      "consumer_files": [
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/editingaccesspoints/GboardEditingAccessPointsTargets.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/secondtoolbar/GboardSecondToolbarFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/secondtoolbar/GboardSecondToolbarLifecyclePatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/shared/accesspoint/GboardAccessPointContributionsPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/shared/accesspoint/GboardAccessPointContributionsTargets.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "second_toolbar_row.runtime",
+          "anchor_family_id": "dedicated_bytecode",
+          "phase": "dedicated",
+          "order": 1280,
+          "required_bindings": [
+            "ap_catalog_copy",
+            "ap_controller_order_field",
+            "ap_descriptor_action",
+            "ap_descriptor_actions",
+            "ap_descriptor_build",
+            "ap_descriptor_factory",
+            "ap_descriptor_icon",
+            "ap_descriptor_label",
+            "ap_descriptor_register",
+            "ap_descriptor_token",
+            "ap_master_catalog_set",
+            "editing_access_points_ap_controller",
+            "editing_access_points_ap_order_factory",
+            "editing_ap_ondestroy",
+            "editing_ap_onfinishinput",
+            "editing_ap_onfinishinputview",
+            "editing_ap_onstartinput",
+            "editing_ap_onstartinputview",
+            "editing_ap_onwindowhidden"
+          ],
+          "runtime_calls": [
+            "ACCESS_POINT_CONTRIBUTIONS_AFTER_CONTROLLER_CREATED",
+            "ACCESS_POINT_CONTRIBUTIONS_INCLUDE_ORDER_CATALOG",
+            "SECOND_TOOLBAR_START",
+            "SECOND_TOOLBAR_END"
+          ]
+        }
+      ]
+    },
+    {
       "feature_id": "settings_homepage_override",
       "public_patch_name": "Settings Homepage Override",
       "feature_marker": "dev.jason.gboardpatches.feature.settings_homepage",

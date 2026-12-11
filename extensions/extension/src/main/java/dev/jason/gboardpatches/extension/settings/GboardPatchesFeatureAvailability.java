@@ -86,6 +86,8 @@ public final class GboardPatchesFeatureAvailability {
             "dev.jason.gboardpatches.feature.spacebar_logo";
     public static final String FEATURE_OCR_SCAN_TEXT =
             "dev.jason.gboardpatches.feature.ocr_scan_text";
+    public static final String FEATURE_SECOND_TOOLBAR =
+            "dev.jason.gboardpatches.feature.second_toolbar";
     private static final String TAG = "GboardPatches";
 
     private GboardPatchesFeatureAvailability() {

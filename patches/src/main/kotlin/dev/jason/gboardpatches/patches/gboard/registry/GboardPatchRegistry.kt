@@ -755,6 +755,24 @@ val gboardAiWritingToolsPatch = gboardPublicResourcePatch(
 }
 
 @Suppress("unused")
+val gboardSecondToolbarRowPatch = gboardPublicResourcePatch(
+    featureId = "second_toolbar_row",
+    name = "Second Toolbar Row",
+    description = "Keep a persistent second row of Gboard toolbar buttons visible even while typing.\n" +
+        "Постоянная вторая строка кнопок панели Gboard, не исчезающая при вводе текста.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSecondToolbarFeatureMarkerPatch,
+        gboardSecondToolbarLifecyclePatch,
+        gboardAccessPointContributionsPatch,
+    )
+}
+
+@Suppress("unused")
 val gboardOcrScanTextPatch = gboardPublicResourcePatch(
     featureId = "enable_ocr_scan_text",
     name = "Enable OCR / Scan Text",
@@ -906,6 +924,7 @@ object GboardPublishedPatchCatalog {
         gboardSplitKeyboardPatch,
         gboardRoundedKeyboardPanelPatch,
         gboardFrostedGlassPatch,
+        gboardSecondToolbarRowPatch,
         gboardAccessPointCountPatch,
         gboardCloseProactiveSuggestionsPatch,
         gboardCustomThemePatch,

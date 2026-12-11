@@ -611,6 +611,7 @@ class GboardPortProductCatalogContractTest {
             "typing_stats" to "version-neutral-extension",
             "autofill_toolbar_button" to "version-neutral-extension",
             "whatsapp_enter_key" to "version-neutral-extension",
+            "second_toolbar_row" to "version-sensitive",
             "settings_homepage_override" to "version-sensitive",
             "simple_calculator" to "version-sensitive",
             "swipe_down_to_dismiss_keyboard" to "version-sensitive",
