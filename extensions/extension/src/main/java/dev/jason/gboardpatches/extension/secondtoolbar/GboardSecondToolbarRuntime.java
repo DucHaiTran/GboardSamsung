@@ -41,6 +41,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import dev.jason.gboardpatches.extension.toolbarroundchips.GboardToolbarRoundChipsRuntime;
+
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -1779,16 +1781,11 @@ public final class GboardSecondToolbarRuntime {
             return;
         }
         int rippleColor = (tintColor & 0x00FFFFFF) | 0x26000000;
-        ColorStateList rippleColors = ColorStateList.valueOf(rippleColor);
         int rippleRadius = dp(toolbarView.getContext(), 18);
         for (int index = 0; index < buttonsRow.getChildCount(); index++) {
             View item = buttonsRow.getChildAt(index);
-            Drawable bg = item.getBackground();
-            if (bg instanceof RippleDrawable ripple) {
-                ripple.setColor(rippleColors);
-            } else {
-                item.setBackground(circleRipple(rippleColor, rippleRadius));
-            }
+            item.setBackground(buttonBackground(
+                    toolbarView.getContext(), tintColor, rippleColor, rippleRadius));
             if (item instanceof ViewGroup itemGroup && itemGroup.getChildCount() > 0) {
                 View content = itemGroup.getChildAt(0);
                 if (content instanceof ImageView iconView) {
@@ -2006,7 +2003,7 @@ public final class GboardSecondToolbarRuntime {
         container.setEnabled(!button.disabled);
         container.setFocusable(false);
         container.setAlpha(button.disabled ? 0.38f : 1f);
-        container.setBackground(circleRipple(palette.ripple, rippleRadiusPx));
+        container.setBackground(buttonBackground(context, palette.iconTint, palette.ripple, rippleRadiusPx));
 
         if (button.icon != null) {
             ImageView iconView = new ImageView(context);
@@ -2187,12 +2184,17 @@ public final class GboardSecondToolbarRuntime {
                 context.getResources().getDisplayMetrics()));
     }
 
-    private static Drawable circleRipple(int rippleColor, int radiusPx) {
+    private static Drawable buttonBackground(
+            Context context, int iconColor, int rippleColor, int radiusPx) {
         GradientDrawable mask = new GradientDrawable();
         mask.setShape(GradientDrawable.RECTANGLE);
         mask.setColor(Color.WHITE);
         mask.setCornerRadius(radiusPx);
-        return new RippleDrawable(ColorStateList.valueOf(rippleColor), null, mask);
+        Drawable content = GboardToolbarRoundChipsRuntime.isToolbarChipsEnabled(context)
+                ? GboardToolbarRoundChipsRuntime.createSecondToolbarChipDrawable(
+                        context, iconColor)
+                : null;
+        return new RippleDrawable(ColorStateList.valueOf(rippleColor), content, mask);
     }
 
     static final class HeaderMetrics {
