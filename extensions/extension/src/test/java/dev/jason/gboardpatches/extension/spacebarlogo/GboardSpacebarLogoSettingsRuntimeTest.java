@@ -16,7 +16,7 @@ import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract;
 import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = {26, 35})
+@Config(sdk = {33, 35})
 public class GboardSpacebarLogoSettingsRuntimeTest {
     private Context context;
     private SharedPreferences preferences;

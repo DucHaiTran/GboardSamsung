@@ -30,7 +30,7 @@ import org.robolectric.annotation.GraphicsMode;
 import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = {26, 35})
+@Config(sdk = {33, 35})
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class GboardSpacebarLogoImagesTest {
     private final Context context = RuntimeEnvironment.getApplication();
