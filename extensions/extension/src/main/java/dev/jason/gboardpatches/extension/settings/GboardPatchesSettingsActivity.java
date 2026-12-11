@@ -3784,8 +3784,24 @@ public final class GboardPatchesSettingsActivity extends Activity
             return;
         }
         String localeTag = currentLocaleTag();
-        for (GboardPatchesSettingsContract.Section section : screen.getSections()) {
-            for (GboardPatchesSettingsContract.Row row : section.getItems()) {
+        GboardPatchesSettingsContract.Feature currentFeature =
+                settingsOrchestrator != null && settingsOrchestrator.snapshot() != null
+                        ? settingsOrchestrator.snapshot().getCurrent()
+                        : null;
+        String featureKey = currentFeature != null
+                ? currentFeature.getClass().getName()
+                : String.valueOf(screen.getToolbarTitle());
+        boolean skipAuto = currentFeature instanceof GboardMoreSettingsGroupFeature
+                || (currentFeature != null && currentFeature.getClass().getName().endsWith(
+                        ".GboardTypingStatsSettingsFeature"));
+        List<GboardPatchesSettingsContract.Section> sections = screen.getSections();
+        for (int sIdx = 0; sIdx < sections.size(); sIdx++) {
+            List<GboardPatchesSettingsContract.Row> items = sections.get(sIdx).getItems();
+            for (int rIdx = 0; rIdx < items.size(); rIdx++) {
+                GboardPatchesSettingsContract.Row row = items.get(rIdx);
+                if (!skipAuto && !row.isRestartRequired() && isAutoRestartTrackable(row)) {
+                    row.setRestartRequired("auto:" + featureKey + ":s" + sIdx + ":r" + rIdx);
+                }
                 observeRestartRequiredRow(row, localeTag);
                 GboardPatchesSettingsContract.RowDecoration decoration = row.getDecoration();
                 if (decoration != null) {
@@ -3793,6 +3809,19 @@ public final class GboardPatchesSettingsActivity extends Activity
                 }
             }
         }
+    }
+
+    private static boolean isAutoRestartTrackable(GboardPatchesSettingsContract.Row row) {
+        if (row instanceof GboardPatchesSettingsContract.ToggleRow
+                || row instanceof GboardPatchesSettingsContract.SwitchRow
+                || row instanceof GboardPatchesSettingsContract.SelectorRow
+                || row instanceof GboardPatchesSettingsContract.SliderRow) {
+            return true;
+        }
+        if (row instanceof GboardPatchesSettingsContract.ActionRow actionRow) {
+            return actionRow.getSummary() != null && !actionRow.getSummary().isEmpty();
+        }
+        return false;
     }
 
     private static void observeRestartRequiredRow(GboardPatchesSettingsContract.Row row,
@@ -3815,6 +3844,9 @@ public final class GboardPatchesSettingsActivity extends Activity
         }
         if (row instanceof GboardPatchesSettingsContract.SliderRow sliderRow) {
             return Integer.toString(sliderRow.getValue());
+        }
+        if (row instanceof GboardPatchesSettingsContract.ActionRow actionRow) {
+            return actionRow.getSummary() == null ? "" : actionRow.getSummary();
         }
         return null;
     }

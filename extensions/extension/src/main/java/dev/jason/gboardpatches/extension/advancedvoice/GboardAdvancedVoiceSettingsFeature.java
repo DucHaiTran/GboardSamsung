@@ -277,12 +277,24 @@ public final class GboardAdvancedVoiceSettingsFeature
                 disableVoiceBeepRow.setDecoration(new GboardPatchesSettingsContract.RowDecoration().highlightDot(true));
             }
             behaviorRows.add(disableVoiceBeepRow);
-            behaviorRows.add(new GboardPatchesSettingsContract.SelectorRow(
-                    ramblerAutoStopTitle,
-                    ramblerAutoStopSummary,
-                    ramblerAutoStopLabel(ramblerAutoStopSeconds),
-                    true,
-                    () -> showRamblerAutoStopDialog(host, preferences, ramblerAutoStopSeconds)));
+            GboardPatchesSettingsContract.SelectorRow ramblerAutoStopRow =
+                    new GboardPatchesSettingsContract.SelectorRow(
+                            ramblerAutoStopTitle,
+                            ramblerAutoStopSummary,
+                            ramblerAutoStopLabel(ramblerAutoStopSeconds),
+                            true,
+                            () -> {
+                                GboardNewSettingsHighlight.markItemViewed(
+                                        context,
+                                        GboardNewSettingsHighlight.ITEM_RAMBLER_AUTO_STOP);
+                                showRamblerAutoStopDialog(host, preferences, ramblerAutoStopSeconds);
+                            });
+            if (GboardNewSettingsHighlight.isItemHighlighted(
+                    context, GboardNewSettingsHighlight.ITEM_RAMBLER_AUTO_STOP)) {
+                ramblerAutoStopRow.setDecoration(
+                        new GboardPatchesSettingsContract.RowDecoration().highlightDot(true));
+            }
+            behaviorRows.add(ramblerAutoStopRow);
 
             List<GboardPatchesSettingsContract.Row> informationRows =
                     new ArrayList<GboardPatchesSettingsContract.Row>();
