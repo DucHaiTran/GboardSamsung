@@ -35,7 +35,8 @@ internal enum class GboardFlagFamilyFeature(
     ),
     DEVICE_INTELLIGENCE(
         10,
-        RuntimeCallId.DEVICE_INTELLIGENCE_RUNTIME_APPLY_FLAG_VALUE,
+        RuntimeCallId.EDGE_TO_EDGE_KEYBOARD_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.DEVICE_INTELLIGENCE_RUNTIME_APPLY_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
     GRAMMAR_CHECKER(
@@ -46,7 +47,7 @@ internal enum class GboardFlagFamilyFeature(
     INLINE_SUGGESTIONS(
         30,
         RuntimeCallId.INLINE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE,
-        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+        GboardFlagFamilyArgumentShape.RECEIVER_AND_RESULT,
     ),
     KEY_SHAPE_SELECTION(
         40,
@@ -91,6 +92,11 @@ internal enum class GboardFlagFamilyFeature(
     KEYPRESS_HAPTICS(
         1400,
         RuntimeCallId.KEYPRESS_HAPTICS_RUNTIME_APPLY_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    EDGE_TO_EDGE_KEYBOARD(
+        1700,
+        RuntimeCallId.EDGE_TO_EDGE_KEYBOARD_RUNTIME_APPLY_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
     ;
@@ -154,11 +160,13 @@ private val gboardFlagFamilyComposerPatch = bytecodePatch(
 internal fun gboardFlagFamilyFeaturePatch(
     description: String,
     feature: GboardFlagFamilyFeature,
+    verifyTarget: BytecodePatchContext.() -> Unit = {},
 ) = bytecodePatch(description = description) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(gboardFlagFamilyComposerPatch)
 
     execute {
+        verifyTarget()
         GboardFlagFamilyFeatureSelections.add(this, feature.spec)
     }
 }
@@ -578,6 +586,10 @@ private fun emitFlagFamilyRuntimeCall(call: RuntimeCallId, registers: String): S
             RuntimeCallId.CLOSE_PROACTIVE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE,
             registers,
         )
+    RuntimeCallId.EDGE_TO_EDGE_KEYBOARD_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
+        RuntimeCallId.EDGE_TO_EDGE_KEYBOARD_RUNTIME_APPLY_FLAG_VALUE,
+        registers,
+    )
     RuntimeCallId.DEVICE_INTELLIGENCE_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
         RuntimeCallId.DEVICE_INTELLIGENCE_RUNTIME_APPLY_FLAG_VALUE,
         registers,
