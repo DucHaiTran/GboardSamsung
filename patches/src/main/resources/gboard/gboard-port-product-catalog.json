@@ -833,6 +833,59 @@
       ]
     },
     {
+      "feature_id": "disable_gifs_stickers",
+      "public_patch_name": "Disable GIFs & Stickers",
+      "feature_marker": "dev.jason.gboardpatches.feature.disable_gifs_stickers",
+      "target_family_ids": [
+        "accesspoint.1803",
+        "flag.reader",
+        "symbolfooter"
+      ],
+      "migration_scope": "version-sensitive",
+      "consumer_files": [
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/disablegifsstickers/GboardDisableGifsStickersFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/disablegifsstickers/GboardDisableGifsStickersFlagValuePatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/symbolfooter/GboardSymbolFooterOrderBytecodePatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/shared/accesspoint/GboardAccessPointContributionsPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/shared/accesspoint/GboardAccessPointContributionsTargets.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "disable_gifs_stickers.flag",
+          "anchor_family_id": "flag_bool_getter",
+          "phase": "flag_bool_getter",
+          "order": 1050,
+          "required_bindings": [
+            "flag_bool_getter",
+            "flag_name_field"
+          ],
+          "runtime_calls": [
+            "DISABLE_GIFS_STICKERS_RUNTIME_APPLY_FLAG_VALUE"
+          ]
+        },
+        {
+          "contribution_id": "disable_gifs_stickers.runtime",
+          "anchor_family_id": "dedicated_bytecode",
+          "phase": "dedicated",
+          "order": 1055,
+          "required_bindings": [
+            "ap_catalog_copy",
+            "ap_controller_order_field",
+            "ap_master_catalog_set",
+            "editing_access_points_ap_controller",
+            "editing_access_points_ap_order_factory",
+            "symbol_footer_corpus"
+          ],
+          "runtime_calls": [
+            "ACCESS_POINT_CONTRIBUTIONS_AFTER_CONTROLLER_CREATED",
+            "ACCESS_POINT_CONTRIBUTIONS_INCLUDE_ORDER_CATALOG",
+            "SYMBOL_FOOTER_ORDER_RUNTIME_REORDER_EXPRESSION_CORPUS_LIST"
+          ]
+        }
+      ]
+    },
+    {
       "feature_id": "disable_play_store_updates",
       "public_patch_name": "Disable Play Store updates",
       "feature_marker": null,

@@ -29,6 +29,7 @@ import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboard
 import dev.jason.gboardpatches.patches.gboard.features.clipboardcontentlimit.gboardClipboardContentLimitFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboardcontentlimit.gboardClipboardContentLimitFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.closeproactivesuggestions.gboardCloseProactiveSuggestionsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.disablegifsstickers.gboardDisableGifsStickersFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.closeproactivesuggestions.gboardCloseProactiveSuggestionsFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.developeroptions.gboardDeveloperOptionsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeAssetsPatch
@@ -530,6 +531,22 @@ val gboardAccessPointCountPatch = gboardPublicResourcePatch(
 }
 
 @Suppress("unused")
+val gboardDisableGifsStickersPatch = gboardPublicResourcePatch(
+    featureId = "disable_gifs_stickers",
+    name = "Disable GIFs & Stickers",
+    description = "Hide GIF and sticker buttons, tabs, and suggestions, and block them from loading.\n" +
+        "Скрывает кнопки, вкладки и подсказки GIF и стикеров и запрещает их загрузку.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardDisableGifsStickersFeatureMarkerPatch,
+    )
+}
+
+@Suppress("unused")
 val gboardCloseProactiveSuggestionsPatch = gboardPublicResourcePatch(
     featureId = "close_proactive_suggestions",
     name = "Close Proactive Suggestions",
@@ -925,6 +942,7 @@ object GboardPublishedPatchCatalog {
         gboardSecondToolbarRowPatch,
         gboardAccessPointCountPatch,
         gboardCloseProactiveSuggestionsPatch,
+        gboardDisableGifsStickersPatch,
         gboardCustomThemePatch,
         gboardCustomSymbolsPatch,
         gboardBackupRestorePatch,

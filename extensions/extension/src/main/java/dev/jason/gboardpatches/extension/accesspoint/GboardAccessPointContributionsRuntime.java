@@ -15,6 +15,7 @@ import java.util.WeakHashMap;
 import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
 import dev.jason.gboardpatches.extension.spacebargesture.GboardSpacebarLanguageNavigator;
 
+import dev.jason.gboardpatches.extension.disablegifsstickers.GboardDisableGifsStickersRuntime;
 import dev.jason.gboardpatches.extension.manualincognito.GboardManualIncognitoRuntime;
 import dev.jason.gboardpatches.extension.secondtoolbar.GboardSecondToolbarToggleAccessPointContribution;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailability;
@@ -96,6 +97,13 @@ public final class GboardAccessPointContributionsRuntime {
             }
         } catch (Throwable failure) {
             logFailure("Second Toolbar catalog contribution failed", failure);
+        }
+        try {
+            if (hasFeature(context, GboardPatchesFeatureAvailability.FEATURE_DISABLE_GIFS_STICKERS)) {
+                result = GboardDisableGifsStickersRuntime.filterOrderCatalog(context, result);
+            }
+        } catch (Throwable failure) {
+            logFailure("Disable GIFs & Stickers catalog filter failed", failure);
         }
         return result;
     }

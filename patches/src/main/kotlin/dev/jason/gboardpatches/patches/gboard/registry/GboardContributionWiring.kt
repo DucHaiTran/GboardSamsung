@@ -32,7 +32,10 @@ import dev.jason.gboardpatches.patches.gboard.features.languagemodels.gboardLang
 import dev.jason.gboardpatches.patches.gboard.features.languagemodels.gboardLanguageModelDecoderPatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.disablegifsstickers.gboardDisableGifsStickersFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbolFooterOrderBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.shared.accesspoint.gboardAccessPointContributionsPatch
 
 internal class GboardContributionWiringUnit(
     val contributionIds: Set<String>,
@@ -43,6 +46,17 @@ internal class GboardContributionWiringUnit(
 
 internal object GboardContributionWiring {
     private val unitsByFeature = mapOf(
+        "disable_gifs_stickers" to listOf(
+            unit("disable_gifs_stickers.flag") {
+                arrayOf(gboardDisableGifsStickersFlagValuePatch)
+            },
+            unit("disable_gifs_stickers.runtime") {
+                arrayOf(
+                    gboardAccessPointContributionsPatch,
+                    gboardSymbolFooterOrderBytecodePatch,
+                )
+            },
+        ),
         "language_model_versions" to listOf(
             unit("language_model_versions.flag") { arrayOf(gboardLanguageModelFlagValuePatch) },
             unit("language_model_versions.cache") { arrayOf(gboardLanguageModelCachePatch) },

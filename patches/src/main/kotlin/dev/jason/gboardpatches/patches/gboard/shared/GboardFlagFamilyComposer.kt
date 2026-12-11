@@ -81,6 +81,12 @@ internal enum class GboardFlagFamilyFeature(
     CLOSE_PROACTIVE_SUGGESTIONS(
         1000,
         RuntimeCallId.CLOSE_PROACTIVE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.DISABLE_GIFS_STICKERS_RUNTIME_APPLY_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    DISABLE_GIFS_STICKERS(
+        1050,
+        RuntimeCallId.DISABLE_GIFS_STICKERS_RUNTIME_APPLY_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
     ACCESS_POINT_COUNT(
@@ -583,6 +589,11 @@ private fun emitFlagFamilyRuntimeCall(call: RuntimeCallId, registers: String): S
     RuntimeCallId.CLOSE_PROACTIVE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE ->
         RuntimeCallEmitter.invoke(
             RuntimeCallId.CLOSE_PROACTIVE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE,
+            registers,
+        )
+    RuntimeCallId.DISABLE_GIFS_STICKERS_RUNTIME_APPLY_FLAG_VALUE ->
+        RuntimeCallEmitter.invoke(
+            RuntimeCallId.DISABLE_GIFS_STICKERS_RUNTIME_APPLY_FLAG_VALUE,
             registers,
         )
     RuntimeCallId.EDGE_TO_EDGE_KEYBOARD_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(

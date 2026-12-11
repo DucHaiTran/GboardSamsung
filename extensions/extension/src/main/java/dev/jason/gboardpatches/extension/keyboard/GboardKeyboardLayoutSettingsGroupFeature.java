@@ -12,6 +12,7 @@ import dev.jason.gboardpatches.extension.keyeffects.GboardKeyEffectsSettingsFeat
 import dev.jason.gboardpatches.extension.toolbarroundchips.GboardSmoothSuggestionsSettingsFeature;
 import dev.jason.gboardpatches.extension.toolbarroundchips.GboardToolbarRoundChipsSettingsFeature;
 import dev.jason.gboardpatches.extension.closeproactivesuggestions.GboardCloseProactiveSuggestionsSettingsFeature;
+import dev.jason.gboardpatches.extension.disablegifsstickers.GboardDisableGifsStickersSettingsFeature;
 import dev.jason.gboardpatches.extension.customtheme.GboardCustomThemeSettingsFeature;
 import dev.jason.gboardpatches.extension.frostedglass.GboardFrostedGlassSettingsFeature;
 import dev.jason.gboardpatches.extension.roundedkeyboard.GboardRoundedKeyboardSettingsFeature;
@@ -54,7 +55,8 @@ public final class GboardKeyboardLayoutSettingsGroupFeature
                         new GboardSecondToolbarSettingsFeature(context),
                         new GboardSmoothSuggestionsSettingsFeature(context),
                         new GboardKeyEffectsSettingsFeature(context),
-                        new GboardCustomSoundsSettingsFeature(context)));
+                        new GboardCustomSoundsSettingsFeature(context),
+                        new GboardDisableGifsStickersSettingsFeature(context)));
     }
 
     @Override

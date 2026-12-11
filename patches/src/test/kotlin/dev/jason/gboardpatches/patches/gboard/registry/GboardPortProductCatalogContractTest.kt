@@ -9,6 +9,7 @@ import dev.jason.gboardpatches.patches.gboard.features.advancedvoice.gboardAdvan
 import dev.jason.gboardpatches.patches.gboard.features.bluetoothmicrophone.gboardBluetoothMicrophoneFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboardcontentlimit.gboardClipboardContentLimitFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.closeproactivesuggestions.gboardCloseProactiveSuggestionsFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.disablegifsstickers.gboardDisableGifsStickersFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardDeviceIntelligenceFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardGrammarCheckerFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardInlineSuggestionsFlagValuePatch
@@ -585,6 +586,7 @@ class GboardPortProductCatalogContractTest {
             "custom_theme" to "version-sensitive",
             "custom_symbols" to "version-sensitive",
             "developer_options" to "version-sensitive",
+            "disable_gifs_stickers" to "version-sensitive",
             "disable_play_store_updates" to "generic",
             "editing_access_points" to "version-sensitive",
             "emojis_stickers_gifs_tab_order" to "version-sensitive",
@@ -675,6 +677,16 @@ class GboardPortProductCatalogContractTest {
                     "GboardCloseProactiveSuggestionsFlagValuePatch.kt",
                 FEATURE_ROOT + "closeproactivesuggestions/" +
                     "GboardCloseProactiveSuggestionsFeatureMarkerPatch.kt",
+            ),
+            FlagFeatureContract(
+                "disable_gifs_stickers",
+                GboardFlagFamilyFeature.DISABLE_GIFS_STICKERS,
+                gboardDisableGifsStickersFlagValuePatch,
+                "gboardDisableGifsStickersFlagValuePatch",
+                FEATURE_ROOT + "disablegifsstickers/" +
+                    "GboardDisableGifsStickersFlagValuePatch.kt",
+                FEATURE_ROOT + "disablegifsstickers/" +
+                    "GboardDisableGifsStickersFeatureMarkerPatch.kt",
             ),
             FlagFeatureContract(
                 "enable_inline_autofill_suggestions",
