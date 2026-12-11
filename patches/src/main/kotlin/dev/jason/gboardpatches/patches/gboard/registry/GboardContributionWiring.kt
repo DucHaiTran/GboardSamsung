@@ -23,6 +23,8 @@ import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gbo
 import dev.jason.gboardpatches.patches.gboard.features.rambler.gboardRamblerOfficialSelectorPatch
 import dev.jason.gboardpatches.patches.gboard.features.rambler.gboardRamblerAutoStopPatch
 import dev.jason.gboardpatches.patches.gboard.features.roundedkeyboard.gboardRoundedKeyboardBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.signaturebypass.gboardEdgeToEdgeKeyboardFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.signaturebypass.gboardSignatureBypassBytecodePatch
 
 import dev.jason.gboardpatches.patches.gboard.features.languagemodels.gboardLanguageModelFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.languagemodels.gboardLanguageModelCachePatch
@@ -46,6 +48,14 @@ internal object GboardContributionWiring {
             unit("language_model_versions.cache") { arrayOf(gboardLanguageModelCachePatch) },
             unit("language_model_versions.hmm") { arrayOf(gboardLanguageModelHmmPatch) },
             unit("language_model_versions.decoder") { arrayOf(gboardLanguageModelDecoderPatch) },
+        ),
+        "add_gboard_signature_bypass" to listOf(
+            unit("add_gboard_signature_bypass.bytecode") {
+                arrayOf(gboardSignatureBypassBytecodePatch)
+            },
+            unit("add_gboard_signature_bypass.edge_to_edge_flag") {
+                arrayOf(gboardEdgeToEdgeKeyboardFlagValuePatch)
+            },
         ),
         "ai_writing_tools" to listOf(
             unit("ai_writing_tools.flag") { arrayOf(gboardAiWritingToolsFlagValuePatch) },
