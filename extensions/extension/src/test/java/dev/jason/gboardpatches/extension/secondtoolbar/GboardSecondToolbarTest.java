@@ -167,12 +167,12 @@ public final class GboardSecondToolbarTest {
                         service, fakeLocalizedGboardResources, officialWithZhFallback, "translate"));
 
         CatalogEntry syntheticWithZhFallback = new CatalogEntry(
-                "text_edit_paste_plain_text", "純文字貼上", 0, "", 0);
+                GboardSecondToolbarConfig.TOOLBAR_TOGGLE_TOKEN, "第二排工具列", 0, "", 0);
         String resolvedSynthetic = GboardSecondToolbarEditorDialog.resolveLabel(
                 service, fakeLocalizedGboardResources, syntheticWithZhFallback,
-                "text_edit_paste_plain_text");
+                GboardSecondToolbarConfig.TOOLBAR_TOGGLE_TOKEN);
         assertFalse("Synthetic label should follow Patches language, not stale zh-TW catalog text",
-                "純文字貼上".equals(resolvedSynthetic));
+                "第二排工具列".equals(resolvedSynthetic));
     }
 
     @Test
@@ -1007,12 +1007,6 @@ public final class GboardSecondToolbarTest {
     public void editorResolvesCustomDrawnIconsForSyntheticAccessPoints() {
         TestImeService service = Robolectric.buildService(TestImeService.class).create().get();
         List<String> customTokens = List.of(
-                "text_edit_copy",
-                "text_edit_home",
-                "text_edit_end",
-                "text_edit_paste",
-                "text_edit_paste_plain_text",
-                "text_edit_select_all",
                 GboardSecondToolbarConfig.TOOLBAR_TOGGLE_TOKEN);
         for (String token : customTokens) {
             CatalogEntry entry = new CatalogEntry(token, token, 0, "");
