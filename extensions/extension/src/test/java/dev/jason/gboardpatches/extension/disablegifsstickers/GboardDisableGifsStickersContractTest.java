@@ -56,7 +56,8 @@ public final class GboardDisableGifsStickersContractTest {
         Context context = RuntimeEnvironment.getApplication();
         GboardDisableGifsStickersSettingsFeature feature =
                 new GboardDisableGifsStickersSettingsFeature(context);
-        GboardPatchesSettingsContract.Screen screen = feature.buildScreen(() -> context);
+        GboardPatchesSettingsContract.Screen screen =
+                feature.buildScreenForState(true, enabled -> { });
         Assert.assertFalse(screen.getSections().isEmpty());
         GboardPatchesSettingsContract.ToggleRow row =
                 (GboardPatchesSettingsContract.ToggleRow) screen.getSections().get(0).getItems().get(0);
