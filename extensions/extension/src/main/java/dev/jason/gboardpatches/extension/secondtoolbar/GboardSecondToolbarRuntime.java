@@ -1093,22 +1093,82 @@ public final class GboardSecondToolbarRuntime {
             return;
         }
         Resources resources = toolbarView.getResources();
-        Drawable holderBackground = cloneDrawable(headerHolder.getBackground(), resources);
-        toolbarView.setBackground(holderBackground);
+        applySampledBackground(toolbarView, headerHolder.getBackground(), resources);
 
         View surfaceView = toolbarView.findViewWithTag(SURFACE_TAG);
         if (surfaceView != null) {
             Drawable headerAreaSource = findHeaderAreaBackground(headerHolder);
-            Drawable headerAreaBackground = cloneDrawable(headerAreaSource, resources);
-            if (headerAreaBackground == null && headerAreaSource != null) {
-                Integer fallbackColor = extractSolidColor(headerAreaSource);
-                if (fallbackColor != null) {
-                    ColorDrawable solid = new ColorDrawable(fallbackColor.intValue());
-                    solid.setAlpha(headerAreaSource.getAlpha());
-                    headerAreaBackground = solid;
+            applySampledBackground(surfaceView, headerAreaSource, resources);
+        }
+    }
+
+    private static void applySampledBackground(View target, Drawable source, Resources resources) {
+        if (target == null) {
+            return;
+        }
+        if (source == null) {
+            target.setBackground(null);
+            return;
+        }
+        Integer sampled = sampleRenderedColor(source);
+        if (sampled != null) {
+            Drawable currentBg = target.getBackground();
+            if (currentBg instanceof ColorDrawable existing) {
+                existing.setColor(sampled.intValue());
+                target.invalidate();
+            } else {
+                target.setBackground(new ColorDrawable(sampled.intValue()));
+            }
+            return;
+        }
+        Drawable cloned = cloneDrawable(source, resources);
+        if (cloned == null) {
+            Integer fallbackColor = extractSolidColor(source);
+            if (fallbackColor != null) {
+                ColorDrawable solid = new ColorDrawable(fallbackColor.intValue());
+                solid.setAlpha(source.getAlpha());
+                cloned = solid;
+            }
+        }
+        target.setBackground(cloned);
+    }
+
+    private static Integer sampleRenderedColor(Drawable source) {
+        if (source == null) {
+            return null;
+        }
+        Bitmap bitmap = null;
+        Rect oldBounds = new Rect(source.getBounds());
+        boolean changedBounds = false;
+        try {
+            bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            int w = oldBounds.width();
+            int h = oldBounds.height();
+            if (w <= 0 || h <= 0) {
+                source.setBounds(0, 0, 24, 24);
+                changedBounds = true;
+                canvas.translate(-12f, -12f);
+            } else {
+                canvas.translate(-oldBounds.centerX(), -oldBounds.centerY());
+            }
+            source.draw(canvas);
+            return Integer.valueOf(bitmap.getPixel(0, 0));
+        } catch (Throwable ignored) {
+            return null;
+        } finally {
+            if (changedBounds) {
+                try {
+                    source.setBounds(oldBounds);
+                } catch (Throwable ignored) {
                 }
             }
-            surfaceView.setBackground(headerAreaBackground);
+            if (bitmap != null) {
+                try {
+                    bitmap.recycle();
+                } catch (Throwable ignored) {
+                }
+            }
         }
     }
 
