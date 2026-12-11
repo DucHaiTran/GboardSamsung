@@ -83,6 +83,9 @@ val generatedSettingsTextJavaDir = layout.buildDirectory.dir(
 val generatedCustomThemeBindingsJavaDir = layout.buildDirectory.dir(
     "generated/source/customThemeBindings/java"
 )
+val generatedSpacebarImageDir = layout.buildDirectory.dir(
+    "generated/source/spacebarImage/java"
+)
 val customThemeBindingsOverride = providers.gradleProperty("gboardReviewedBindingsFile")
 val customThemeBindingsAuthority = objects.fileProperty().apply {
     set(rootProject.layout.projectDirectory.file(
@@ -117,6 +120,7 @@ android {
     sourceSets.named("main") {
         java.directories.add(generatedSettingsTextJavaDir.get().asFile.absolutePath)
         java.directories.add(generatedCustomThemeBindingsJavaDir.get().asFile.absolutePath)
+        java.directories.add(generatedSpacebarImageDir.get().asFile.absolutePath)
         res.directories.add(generatedSettingsTextResDir.get().asFile.absolutePath)
     }
 
@@ -541,9 +545,37 @@ val generateCustomThemeVersionBindings = tasks.register("generateCustomThemeVers
     }
 }
 
+
+val generateSpacebarImage = tasks.register("generateSpacebarImage") {
+    val imageFile = layout.projectDirectory.file("image-payload/google-g-color.png")
+    val outputFile = generatedSpacebarImageDir.map {
+        it.file("dev/jason/gboardpatches/extension/spacebarlogo/GboardSpacebarLogoImageData.java")
+    }
+    inputs.file(imageFile)
+    outputs.file(outputFile)
+    doLast {
+        val bytes = imageFile.asFile.readBytes()
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+            .joinToString("") { "%02x".format(it) }
+        check(digest == "cfd1b005ed53dc782bf7de9696a057529343ba62eb17cc7ad9fc1266732f03da") {
+            "Unexpected Google color image content"
+        }
+        val output = outputFile.get().asFile
+        output.parentFile.mkdirs()
+        output.writeText("""
+            package dev.jason.gboardpatches.extension.spacebarlogo;
+            public final class GboardSpacebarLogoImageData {
+                private GboardSpacebarLogoImageData() { }
+                public static String base64() { return "${java.util.Base64.getEncoder().encodeToString(bytes)}"; }
+            }
+        """.trimIndent())
+    }
+}
+
 tasks.named("preBuild") {
     dependsOn(generateSettingsText)
     dependsOn(generateCustomThemeVersionBindings)
+    dependsOn(generateSpacebarImage)
 }
 
 tasks.named("syncExtension") {

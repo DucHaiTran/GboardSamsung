@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <settings-text locales="en ru uk es pt de fr it pl tr ar fa hi zh ja ko id vi nl sw">
     <string name="gboard_patches_frosted_glass_title">
         <translation locale="en">Frosted Glass</translation>
@@ -749,26 +749,26 @@
         <translation locale="sw">Mipangilio ya viraka</translation>
     </string>
     <string name="gboard_patches_header_summary">
-        <translation locale="en"></translation>
-        <translation locale="ru"></translation>
-        <translation locale="uk"></translation>
-        <translation locale="es"></translation>
-        <translation locale="pt"></translation>
-        <translation locale="de"></translation>
-        <translation locale="fr"></translation>
-        <translation locale="it"></translation>
-        <translation locale="pl"></translation>
-        <translation locale="tr"></translation>
-        <translation locale="ar"></translation>
-        <translation locale="fa"></translation>
-        <translation locale="hi"></translation>
-        <translation locale="zh"></translation>
-        <translation locale="ja"></translation>
-        <translation locale="ko"></translation>
-        <translation locale="id"></translation>
-        <translation locale="vi"></translation>
-        <translation locale="nl"></translation>
-        <translation locale="sw"></translation>
+        <translation locale="en" />
+        <translation locale="ru" />
+        <translation locale="uk" />
+        <translation locale="es" />
+        <translation locale="pt" />
+        <translation locale="de" />
+        <translation locale="fr" />
+        <translation locale="it" />
+        <translation locale="pl" />
+        <translation locale="tr" />
+        <translation locale="ar" />
+        <translation locale="fa" />
+        <translation locale="hi" />
+        <translation locale="zh" />
+        <translation locale="ja" />
+        <translation locale="ko" />
+        <translation locale="id" />
+        <translation locale="vi" />
+        <translation locale="nl" />
+        <translation locale="sw" />
     </string>
     <string name="gboard_patches_preview_label">
         <translation locale="en">Preview</translation>
@@ -1585,26 +1585,26 @@
         <translation locale="sw">Lugha</translation>
     </string>
     <string name="gboard_patches_language_summary">
-        <translation locale="en"></translation>
-        <translation locale="ru"></translation>
-        <translation locale="uk"></translation>
-        <translation locale="es"></translation>
-        <translation locale="pt"></translation>
-        <translation locale="de"></translation>
-        <translation locale="fr"></translation>
-        <translation locale="it"></translation>
-        <translation locale="pl"></translation>
-        <translation locale="tr"></translation>
-        <translation locale="ar"></translation>
-        <translation locale="fa"></translation>
-        <translation locale="hi"></translation>
-        <translation locale="zh"></translation>
-        <translation locale="ja"></translation>
-        <translation locale="ko"></translation>
-        <translation locale="id"></translation>
-        <translation locale="vi"></translation>
-        <translation locale="nl"></translation>
-        <translation locale="sw"></translation>
+        <translation locale="en" />
+        <translation locale="ru" />
+        <translation locale="uk" />
+        <translation locale="es" />
+        <translation locale="pt" />
+        <translation locale="de" />
+        <translation locale="fr" />
+        <translation locale="it" />
+        <translation locale="pl" />
+        <translation locale="tr" />
+        <translation locale="ar" />
+        <translation locale="fa" />
+        <translation locale="hi" />
+        <translation locale="zh" />
+        <translation locale="ja" />
+        <translation locale="ko" />
+        <translation locale="id" />
+        <translation locale="vi" />
+        <translation locale="nl" />
+        <translation locale="sw" />
     </string>
     <string name="gboard_patches_language_system_label">
         <translation locale="en">System default</translation>
@@ -2267,26 +2267,26 @@
         <translation locale="sw">Mpangilio wa vichupo vya hisia, ukubwa wa emoji, menyu ya Ufikiaji wa Haraka, kibodi iliyogawanywa, pembe za mviringo, mandhari maalum na kioo chenye ukungu.</translation>
     </string>
     <string name="gboard_patches_group_keyboard_header_summary">
-        <translation locale="en"></translation>
-        <translation locale="ru"></translation>
-        <translation locale="uk"></translation>
-        <translation locale="es"></translation>
-        <translation locale="pt"></translation>
-        <translation locale="de"></translation>
-        <translation locale="fr"></translation>
-        <translation locale="it"></translation>
-        <translation locale="pl"></translation>
-        <translation locale="tr"></translation>
-        <translation locale="ar"></translation>
-        <translation locale="fa"></translation>
-        <translation locale="hi"></translation>
-        <translation locale="zh"></translation>
-        <translation locale="ja"></translation>
-        <translation locale="ko"></translation>
-        <translation locale="id"></translation>
-        <translation locale="vi"></translation>
-        <translation locale="nl"></translation>
-        <translation locale="sw"></translation>
+        <translation locale="en" />
+        <translation locale="ru" />
+        <translation locale="uk" />
+        <translation locale="es" />
+        <translation locale="pt" />
+        <translation locale="de" />
+        <translation locale="fr" />
+        <translation locale="it" />
+        <translation locale="pl" />
+        <translation locale="tr" />
+        <translation locale="ar" />
+        <translation locale="fa" />
+        <translation locale="hi" />
+        <translation locale="zh" />
+        <translation locale="ja" />
+        <translation locale="ko" />
+        <translation locale="id" />
+        <translation locale="vi" />
+        <translation locale="nl" />
+        <translation locale="sw" />
     </string>
     <string name="gboard_patches_group_keyboard_empty_title">
         <translation locale="en">No keyboard settings available</translation>
@@ -2531,26 +2531,26 @@
         <translation locale="sw">Idadi ya Vipengee vya Upau wa Juu</translation>
     </string>
     <string name="gboard_patches_access_point_count_summary">
-        <translation locale="en"></translation>
-        <translation locale="ru"></translation>
-        <translation locale="uk"></translation>
-        <translation locale="es"></translation>
-        <translation locale="pt"></translation>
-        <translation locale="de"></translation>
-        <translation locale="fr"></translation>
-        <translation locale="it"></translation>
-        <translation locale="pl"></translation>
-        <translation locale="tr"></translation>
-        <translation locale="ar"></translation>
-        <translation locale="fa"></translation>
-        <translation locale="hi"></translation>
-        <translation locale="zh"></translation>
-        <translation locale="ja"></translation>
-        <translation locale="ko"></translation>
-        <translation locale="id"></translation>
-        <translation locale="vi"></translation>
-        <translation locale="nl"></translation>
-        <translation locale="sw"></translation>
+        <translation locale="en" />
+        <translation locale="ru" />
+        <translation locale="uk" />
+        <translation locale="es" />
+        <translation locale="pt" />
+        <translation locale="de" />
+        <translation locale="fr" />
+        <translation locale="it" />
+        <translation locale="pl" />
+        <translation locale="tr" />
+        <translation locale="ar" />
+        <translation locale="fa" />
+        <translation locale="hi" />
+        <translation locale="zh" />
+        <translation locale="ja" />
+        <translation locale="ko" />
+        <translation locale="id" />
+        <translation locale="vi" />
+        <translation locale="nl" />
+        <translation locale="sw" />
     </string>
     <string name="gboard_patches_access_point_count_error_title">
         <translation locale="en">Top toolbar item count unavailable</translation>
@@ -3081,26 +3081,26 @@
         <translation locale="sw">Hudhibiti upatikanaji wa Zana za Uandishi za AI za Gboard, usaidizi wa kibodi na uelekezaji wa huduma.</translation>
     </string>
     <string name="gboard_patches_ai_writing_tools_header_summary">
-        <translation locale="en"></translation>
-        <translation locale="ru"></translation>
-        <translation locale="uk"></translation>
-        <translation locale="es"></translation>
-        <translation locale="pt"></translation>
-        <translation locale="de"></translation>
-        <translation locale="fr"></translation>
-        <translation locale="it"></translation>
-        <translation locale="pl"></translation>
-        <translation locale="tr"></translation>
-        <translation locale="ar"></translation>
-        <translation locale="fa"></translation>
-        <translation locale="hi"></translation>
-        <translation locale="zh"></translation>
-        <translation locale="ja"></translation>
-        <translation locale="ko"></translation>
-        <translation locale="id"></translation>
-        <translation locale="vi"></translation>
-        <translation locale="nl"></translation>
-        <translation locale="sw"></translation>
+        <translation locale="en" />
+        <translation locale="ru" />
+        <translation locale="uk" />
+        <translation locale="es" />
+        <translation locale="pt" />
+        <translation locale="de" />
+        <translation locale="fr" />
+        <translation locale="it" />
+        <translation locale="pl" />
+        <translation locale="tr" />
+        <translation locale="ar" />
+        <translation locale="fa" />
+        <translation locale="hi" />
+        <translation locale="zh" />
+        <translation locale="ja" />
+        <translation locale="ko" />
+        <translation locale="id" />
+        <translation locale="vi" />
+        <translation locale="nl" />
+        <translation locale="sw" />
     </string>
     <string name="gboard_patches_ai_writing_tools_error_title">
         <translation locale="en">AI Writing Tools unavailable</translation>
@@ -5743,26 +5743,26 @@
         <translation locale="sw">Rejesha mpangilio chaguomsingi</translation>
     </string>
     <string name="gboard_patches_symbol_footer_reset_summary">
-        <translation locale="en"></translation>
-        <translation locale="ru"></translation>
-        <translation locale="uk"></translation>
-        <translation locale="es"></translation>
-        <translation locale="pt"></translation>
-        <translation locale="de"></translation>
-        <translation locale="fr"></translation>
-        <translation locale="it"></translation>
-        <translation locale="pl"></translation>
-        <translation locale="tr"></translation>
-        <translation locale="ar"></translation>
-        <translation locale="fa"></translation>
-        <translation locale="hi"></translation>
-        <translation locale="zh"></translation>
-        <translation locale="ja"></translation>
-        <translation locale="ko"></translation>
-        <translation locale="id"></translation>
-        <translation locale="vi"></translation>
-        <translation locale="nl"></translation>
-        <translation locale="sw"></translation>
+        <translation locale="en" />
+        <translation locale="ru" />
+        <translation locale="uk" />
+        <translation locale="es" />
+        <translation locale="pt" />
+        <translation locale="de" />
+        <translation locale="fr" />
+        <translation locale="it" />
+        <translation locale="pl" />
+        <translation locale="tr" />
+        <translation locale="ar" />
+        <translation locale="fa" />
+        <translation locale="hi" />
+        <translation locale="zh" />
+        <translation locale="ja" />
+        <translation locale="ko" />
+        <translation locale="id" />
+        <translation locale="vi" />
+        <translation locale="nl" />
+        <translation locale="sw" />
     </string>
     <string name="gboard_patches_symbol_footer_empty_summary">
         <translation locale="en">No tabs available in this build.</translation>
@@ -19205,26 +19205,66 @@ Tercihler &gt; Tuş basımında titreşim gücü.</translation>
         <translation locale="sw">Vifurushi vya sauti za vitufe</translation>
     </string>
     <string name="gboard_patches_whats_new_v423_item_1">
-        <translation locale="en">Gboard 18.8.3 Support: Ported all 41 active patches to Gboard 18.8.3.1022711984-release-arm64-v8a, including spacebar gestures, quick long-press actions, rounded toolbar chips, smooth suggestions, and the clipboard Clear All button.&#10;&#10;Note: For Advanced Voice Typing, download the .apkm bundle manually from APKMirror (Morphe Helper's APKPure fallback uses a single APK without libdictation_jni.so).</translation>
-        <translation locale="ru">Поддержка Gboard 18.8.3: Все 41 рабочий патч перенесены на Gboard 18.8.3.1022711984-release-arm64-v8a, включая жесты пробела, быстрые действия по долгому нажатию, скругление панели, плавные подсказки и кнопку «Очистить всё» в буфере обмена.&#10;&#10;Важно: для расширенного голосового ввода скачивайте .apkm бандл вручную с APKMirror (автопоиск Morphe Helper через APKPure даёт обычный APK без libdictation_jni.so).</translation>
-        <translation locale="uk">Підтримка Gboard 18.8.3: Усі 41 робочий патч перенесено на Gboard 18.8.3.1022711984-release-arm64-v8a, включно з жестами пробілу, швидкими діями, заокругленням панелі, плавними підказками та кнопкою очищення буфера.&#10;&#10;Важливо: для розширеного голосового введення завантажуйте .apkm з APKMirror вручну (APKPure дає APK без libdictation_jni.so).</translation>
-        <translation locale="es">Soporte para Gboard 18.8.3: Se portaron los 41 parches activos a Gboard 18.8.3.1022711984-release-arm64-v8a, incluidos gestos en la barra espaciadora, acciones rápidas, barra redondeada, sugerencias fluidas y el botón para limpiar el portapapeles.&#10;&#10;Nota: Para el dictado avanzado, descarga manualmente el paquete .apkm desde APKMirror.</translation>
-        <translation locale="pt">Suporte ao Gboard 18.8.3: Todos os 41 patches ativos portados para Gboard 18.8.3.1022711984-release-arm64-v8a, incluindo gestos na barra de espaço, ações rápidas, barra arredondada, sugestões suaves e o botão Limpar tudo na área de transferência.&#10;&#10;Nota: Para digitação por voz avançada, baixe o pacote .apkm manualmente do APKMirror.</translation>
-        <translation locale="de">Unterstützung für Gboard 18.8.3: Alle 41 aktiven Patches wurden auf Gboard 18.8.3.1022711984-release-arm64-v8a portiert, inklusive Leertasten-Gesten, Schnellaktionen, abgerundeten Chips, sanften Vorschlägen und Zwischenablage-Löschbutton.&#10;&#10;Hinweis: Für erweiterte Spracheingabe bitte das .apkm-Bundle manuell von APKMirror laden.</translation>
-        <translation locale="fr">Prise en charge de Gboard 18.8.3: Tous les 41 patchs actifs portés vers Gboard 18.8.3.1022711984-release-arm64-v8a, incluant gestes de barre d'espace, actions rapides, barre arrondie, suggestions fluides et bouton Tout effacer du presse-papiers.&#10;&#10;Note: Pour la saisie vocale avancée, téléchargez manuellement le bundle .apkm depuis APKMirror.</translation>
-        <translation locale="it">Supporto a Gboard 18.8.3: Tutte le 41 patch attive portate su Gboard 18.8.3.1022711984-release-arm64-v8a, inclusi gesti barra spaziatrice, azioni rapide, barra arrotondata, suggerimenti fluidi e pulsante Cancella tutto negli appunti.&#10;&#10;Nota: Per la digitazione vocale avanzata, scarica manualmente il pacchetto .apkm da APKMirror.</translation>
-        <translation locale="pl">Wsparcie dla Gboard 18.8.3: Wszystkie 41 aktywnych patchy przeniesiono na Gboard 18.8.3.1022711984-release-arm64-v8a, w tym gesty spacji, szybkie akcje, zaokrąglony pasek, płynne podpowiedzi i przycisk czyszczenia schowka.&#10;&#10;Uwaga: Do zaawansowanego pisania głosowego pobierz ręcznie pakiet .apkm z APKMirror.</translation>
-        <translation locale="tr">Gboard 18.8.3 Desteği: Etkin 41 yamanın tamamı Gboard 18.8.3.1022711984-release-arm64-v8a sürümüne taşındı; boşluk hareketleri, hızlı eylemler, yuvarlatılmış çubuk, akıcı öneriler ve pano temizleme düğmesi dahil.&#10;&#10;Not: Gelişmiş sesle yazma için .apkm paketini APKMirror üzerinden manuel indirin.</translation>
-        <translation locale="ar">دعم Gboard 18.8.3: نقل جميع التعديلات النشطة الـ 41 إلى Gboard 18.8.3.1022711984-release-arm64-v8a، بما في ذلك إيماءات المسافة، الإجراءات السريعة، الشريط الدائري، الاقتراحات السلسة، وزر مسح الحافظة.&#10;&#10;ملاحظة: للإملاء الصوتي المتقدم، حمّل حزمة .apkm يدويا من APKMirror.</translation>
-        <translation locale="fa">پشتیبانی از Gboard 18.8.3: انتقال هر ۴۱ پچ فعال به Gboard 18.8.3.1022711984-release-arm64-v8a، شامل ژست‌های فاصله، اقدامات سریع، نوار گرد، پیشنهادهای روان و دکمه پاک‌کردن کلیپ‌بورد.&#10;&#10;نکته: برای تایپ صوتی پیشرفته، بسته .apkm را دستی از APKMirror دانلود کنید.</translation>
-        <translation locale="hi">Gboard 18.8.3 समर्थन: सभी 41 सक्रिय पैच Gboard 18.8.3.1022711984-release-arm64-v8a पर पोर्ट किए गए हैं, जिसमें स्पेसबार जेस्चर, त्वरित क्रियाएं, गोल टूलबार चिप्स, स्मूथ सुझाव और क्लिपबोर्ड साफ़ करें बटन शामिल हैं।&#10;&#10;नोट: उन्नत वॉयस टाइपिंग के लिए APKMirror से .apkm बंडल मैन्युअल डाउनलोड करें।</translation>
-        <translation locale="zh">支持 Gboard 18.8.3: 全部 41 项可用补丁已适配 Gboard 18.8.3.1022711984-release-arm64-v8a，包含空格手势、长按快捷操作、圆角工具栏、平滑候选词与剪贴板一键清空按钮。&#10;&#10;提示: 如需高级语音输入，请从 APKMirror 手动下载 .apkm 安装包。</translation>
-        <translation locale="ja">Gboard 18.8.3 対応: 有効な全41パッチを Gboard 18.8.3.1022711984-release-arm64-v8a に移植しました。スペースジェスチャー、長押しクイック操作、ツールバー丸角、滑らかな変換候補、クリップボード全消去ボタンに対応しています。&#10;&#10;注意: 高度な音声入力を使うには APKMirror から .apkm を手動で取得してください。</translation>
-        <translation locale="ko">Gboard 18.8.3 지원: 활성화된 41개 패치를 모두 Gboard 18.8.3.1022711984-release-arm64-v8a로 포팅했습니다. 스페이스바 제스처, 빠른 길게 누르기, 둥근 툴바 칩, 부드러운 추천어, 클립보드 전체 삭제 버튼이 포함됩니다.&#10;&#10;참고: 고급 음성 입력을 사용하려면 APKMirror에서 .apkm 번들을 수동으로 다운로드하세요.</translation>
-        <translation locale="id">Dukungan Gboard 18.8.3: Seluruh 41 patch aktif telah diporting ke Gboard 18.8.3.1022711984-release-arm64-v8a, termasuk gestur spasi, aksi cepat, bilah membulat, saran halus, dan tombol Hapus Semua papan klip.&#10;&#10;Catatan: Untuk Pengetikan Suara Lanjutan, unduh bundel .apkm secara manual dari APKMirror.</translation>
-        <translation locale="vi">Hỗ trợ Gboard 18.8.3: Toàn bộ 41 bản vá đang hoạt động đã được chuyển sang Gboard 18.8.3.1022711984-release-arm64-v8a, gồm cử chỉ phím cách, thao tác nhanh, thanh công cụ bo tròn, gợi ý mượt và nút Xóa tất cả bảng nhớ tạm.&#10;&#10;Lưu ý: Để dùng Nhập liệu giọng nói nâng cao, hãy tải thủ công gói .apkm từ APKMirror.</translation>
-        <translation locale="nl">Ondersteuning voor Gboard 18.8.3: Alle 41 actieve patches geport naar Gboard 18.8.3.1022711984-release-arm64-v8a, inclusief spatiebalkgebaren, snelle acties, afgeronde werkbalkchips, vloeiende suggesties en klembord-wis-knop.&#10;&#10;Let op: download voor geavanceerd spraaktypen handmatig de .apkm-bundel van APKMirror.</translation>
-        <translation locale="sw">Usaidizi wa Gboard 18.8.3: Viraka vyote 41 vinavyofanya kazi vimehamishiwa Gboard 18.8.3.1022711984-release-arm64-v8a, ikiwemo ishara za nafasi, vitendo vya haraka, upau wa mviringo, mapendekezo laini na kitufe cha kufuta ubao wa kunakili.&#10;&#10;Kumbuka: Kwa Kuandika kwa Sauti kwa Kina, pakua kifurushi cha .apkm mwenyewe kutoka APKMirror.</translation>
+        <translation locale="en">Gboard 18.8.3 Support: Ported all 41 active patches to Gboard 18.8.3.1022711984-release-arm64-v8a, including spacebar gestures, quick long-press actions, rounded toolbar chips, smooth suggestions, and the clipboard Clear All button.
+
+Note: For Advanced Voice Typing, download the .apkm bundle manually from APKMirror (Morphe Helper's APKPure fallback uses a single APK without libdictation_jni.so).</translation>
+        <translation locale="ru">Поддержка Gboard 18.8.3: Все 41 рабочий патч перенесены на Gboard 18.8.3.1022711984-release-arm64-v8a, включая жесты пробела, быстрые действия по долгому нажатию, скругление панели, плавные подсказки и кнопку «Очистить всё» в буфере обмена.
+
+Важно: для расширенного голосового ввода скачивайте .apkm бандл вручную с APKMirror (автопоиск Morphe Helper через APKPure даёт обычный APK без libdictation_jni.so).</translation>
+        <translation locale="uk">Підтримка Gboard 18.8.3: Усі 41 робочий патч перенесено на Gboard 18.8.3.1022711984-release-arm64-v8a, включно з жестами пробілу, швидкими діями, заокругленням панелі, плавними підказками та кнопкою очищення буфера.
+
+Важливо: для розширеного голосового введення завантажуйте .apkm з APKMirror вручну (APKPure дає APK без libdictation_jni.so).</translation>
+        <translation locale="es">Soporte para Gboard 18.8.3: Se portaron los 41 parches activos a Gboard 18.8.3.1022711984-release-arm64-v8a, incluidos gestos en la barra espaciadora, acciones rápidas, barra redondeada, sugerencias fluidas y el botón para limpiar el portapapeles.
+
+Nota: Para el dictado avanzado, descarga manualmente el paquete .apkm desde APKMirror.</translation>
+        <translation locale="pt">Suporte ao Gboard 18.8.3: Todos os 41 patches ativos portados para Gboard 18.8.3.1022711984-release-arm64-v8a, incluindo gestos na barra de espaço, ações rápidas, barra arredondada, sugestões suaves e o botão Limpar tudo na área de transferência.
+
+Nota: Para digitação por voz avançada, baixe o pacote .apkm manualmente do APKMirror.</translation>
+        <translation locale="de">Unterstützung für Gboard 18.8.3: Alle 41 aktiven Patches wurden auf Gboard 18.8.3.1022711984-release-arm64-v8a portiert, inklusive Leertasten-Gesten, Schnellaktionen, abgerundeten Chips, sanften Vorschlägen und Zwischenablage-Löschbutton.
+
+Hinweis: Für erweiterte Spracheingabe bitte das .apkm-Bundle manuell von APKMirror laden.</translation>
+        <translation locale="fr">Prise en charge de Gboard 18.8.3: Tous les 41 patchs actifs portés vers Gboard 18.8.3.1022711984-release-arm64-v8a, incluant gestes de barre d'espace, actions rapides, barre arrondie, suggestions fluides et bouton Tout effacer du presse-papiers.
+
+Note: Pour la saisie vocale avancée, téléchargez manuellement le bundle .apkm depuis APKMirror.</translation>
+        <translation locale="it">Supporto a Gboard 18.8.3: Tutte le 41 patch attive portate su Gboard 18.8.3.1022711984-release-arm64-v8a, inclusi gesti barra spaziatrice, azioni rapide, barra arrotondata, suggerimenti fluidi e pulsante Cancella tutto negli appunti.
+
+Nota: Per la digitazione vocale avanzata, scarica manualmente il pacchetto .apkm da APKMirror.</translation>
+        <translation locale="pl">Wsparcie dla Gboard 18.8.3: Wszystkie 41 aktywnych patchy przeniesiono na Gboard 18.8.3.1022711984-release-arm64-v8a, w tym gesty spacji, szybkie akcje, zaokrąglony pasek, płynne podpowiedzi i przycisk czyszczenia schowka.
+
+Uwaga: Do zaawansowanego pisania głosowego pobierz ręcznie pakiet .apkm z APKMirror.</translation>
+        <translation locale="tr">Gboard 18.8.3 Desteği: Etkin 41 yamanın tamamı Gboard 18.8.3.1022711984-release-arm64-v8a sürümüne taşındı; boşluk hareketleri, hızlı eylemler, yuvarlatılmış çubuk, akıcı öneriler ve pano temizleme düğmesi dahil.
+
+Not: Gelişmiş sesle yazma için .apkm paketini APKMirror üzerinden manuel indirin.</translation>
+        <translation locale="ar">دعم Gboard 18.8.3: نقل جميع التعديلات النشطة الـ 41 إلى Gboard 18.8.3.1022711984-release-arm64-v8a، بما في ذلك إيماءات المسافة، الإجراءات السريعة، الشريط الدائري، الاقتراحات السلسة، وزر مسح الحافظة.
+
+ملاحظة: للإملاء الصوتي المتقدم، حمّل حزمة .apkm يدويا من APKMirror.</translation>
+        <translation locale="fa">پشتیبانی از Gboard 18.8.3: انتقال هر ۴۱ پچ فعال به Gboard 18.8.3.1022711984-release-arm64-v8a، شامل ژست‌های فاصله، اقدامات سریع، نوار گرد، پیشنهادهای روان و دکمه پاک‌کردن کلیپ‌بورد.
+
+نکته: برای تایپ صوتی پیشرفته، بسته .apkm را دستی از APKMirror دانلود کنید.</translation>
+        <translation locale="hi">Gboard 18.8.3 समर्थन: सभी 41 सक्रिय पैच Gboard 18.8.3.1022711984-release-arm64-v8a पर पोर्ट किए गए हैं, जिसमें स्पेसबार जेस्चर, त्वरित क्रियाएं, गोल टूलबार चिप्स, स्मूथ सुझाव और क्लिपबोर्ड साफ़ करें बटन शामिल हैं।
+
+नोट: उन्नत वॉयस टाइपिंग के लिए APKMirror से .apkm बंडल मैन्युअल डाउनलोड करें।</translation>
+        <translation locale="zh">支持 Gboard 18.8.3: 全部 41 项可用补丁已适配 Gboard 18.8.3.1022711984-release-arm64-v8a，包含空格手势、长按快捷操作、圆角工具栏、平滑候选词与剪贴板一键清空按钮。
+
+提示: 如需高级语音输入，请从 APKMirror 手动下载 .apkm 安装包。</translation>
+        <translation locale="ja">Gboard 18.8.3 対応: 有効な全41パッチを Gboard 18.8.3.1022711984-release-arm64-v8a に移植しました。スペースジェスチャー、長押しクイック操作、ツールバー丸角、滑らかな変換候補、クリップボード全消去ボタンに対応しています。
+
+注意: 高度な音声入力を使うには APKMirror から .apkm を手動で取得してください。</translation>
+        <translation locale="ko">Gboard 18.8.3 지원: 활성화된 41개 패치를 모두 Gboard 18.8.3.1022711984-release-arm64-v8a로 포팅했습니다. 스페이스바 제스처, 빠른 길게 누르기, 둥근 툴바 칩, 부드러운 추천어, 클립보드 전체 삭제 버튼이 포함됩니다.
+
+참고: 고급 음성 입력을 사용하려면 APKMirror에서 .apkm 번들을 수동으로 다운로드하세요.</translation>
+        <translation locale="id">Dukungan Gboard 18.8.3: Seluruh 41 patch aktif telah diporting ke Gboard 18.8.3.1022711984-release-arm64-v8a, termasuk gestur spasi, aksi cepat, bilah membulat, saran halus, dan tombol Hapus Semua papan klip.
+
+Catatan: Untuk Pengetikan Suara Lanjutan, unduh bundel .apkm secara manual dari APKMirror.</translation>
+        <translation locale="vi">Hỗ trợ Gboard 18.8.3: Toàn bộ 41 bản vá đang hoạt động đã được chuyển sang Gboard 18.8.3.1022711984-release-arm64-v8a, gồm cử chỉ phím cách, thao tác nhanh, thanh công cụ bo tròn, gợi ý mượt và nút Xóa tất cả bảng nhớ tạm.
+
+Lưu ý: Để dùng Nhập liệu giọng nói nâng cao, hãy tải thủ công gói .apkm từ APKMirror.</translation>
+        <translation locale="nl">Ondersteuning voor Gboard 18.8.3: Alle 41 actieve patches geport naar Gboard 18.8.3.1022711984-release-arm64-v8a, inclusief spatiebalkgebaren, snelle acties, afgeronde werkbalkchips, vloeiende suggesties en klembord-wis-knop.
+
+Let op: download voor geavanceerd spraaktypen handmatig de .apkm-bundel van APKMirror.</translation>
+        <translation locale="sw">Usaidizi wa Gboard 18.8.3: Viraka vyote 41 vinavyofanya kazi vimehamishiwa Gboard 18.8.3.1022711984-release-arm64-v8a, ikiwemo ishara za nafasi, vitendo vya haraka, upau wa mviringo, mapendekezo laini na kitufe cha kufuta ubao wa kunakili.
+
+Kumbuka: Kwa Kuandika kwa Sauti kwa Kina, pakua kifurushi cha .apkm mwenyewe kutoka APKMirror.</translation>
     </string>
     <string name="gboard_patches_whats_new_v423_item_2">
         <translation locale="en">Gboard 18.8.3 Upstream Changes: Due to internal changes by Google in Gboard 18.8.3, three legacy patches (Change emoji size, Access Points menu style, and Quick Insert) were removed, and the APKMirror link in Advanced Voice settings was updated for 18.8.3.</translation>
@@ -19271,92 +19311,252 @@ Tercihler &gt; Tuş basımında titreşim gücü.</translation>
         <translation locale="sw">Kitufe cha kujaza, pazia la kishale, vitufe vya pembeni na beji</translation>
     </string>
     <string name="gboard_patches_whats_new_v422_item_1">
-        <translation locale="en">Autofill Key on Toolbar: Adds a key button directly to the keyboard toolbar so you can call your saved passwords, logins, and passkeys (Bitwarden, Google Password Manager, Samsung Pass, and others) in one tap, even in apps where the system autofill prompt does not appear automatically.&#10;&#10;Disabled by default: turn it on in Patch settings (look for the teal dot) and drag the key onto the toolbar.</translation>
-        <translation locale="ru">Кнопка автозаполнения на панели: Добавляет значок ключика прямо на верхнюю панель клавиатуры. Он позволяет в одно нажатие вызывать ваши сохранённые пароли, логины и ключи доступа из Bitwarden, Google Менеджера паролей, Samsung Pass и других менеджеров, даже в тех приложениях и полях, где системное окно автозаполнения не появляется само.&#10;&#10;По умолчанию кнопка отключена: включите её в настройках патчей (ориентируйтесь на бирюзовую точку) и перетащите значок на панель.</translation>
-        <translation locale="uk">Кнопка автозаповнення на панелі: Додає значок ключика прямо на верхню панель клавіатури, щоб в один дотик викликати збережені паролі, логіни та ключі доступу з Bitwarden, Google Менеджера паролів, Samsung Pass тощо, навіть там, де системне автозаповнення не з'являється саме.&#10;&#10;За замовчуванням кнопка вимкнена: увімкніть її в налаштуваннях патчів (орієнтуйтесь на бірюзову крапку) і перетягніть значок на панель.</translation>
-        <translation locale="es">Botón de autocompletado en la barra: Añade un icono de llave en la barra superior del teclado para abrir tus contraseñas, inicios de sesión y llaves de acceso guardadas (Bitwarden, Google, Samsung Pass, etc.) con un toque, incluso cuando el aviso del sistema no aparece solo.&#10;&#10;Está desactivado por defecto: actívalo en los ajustes de parches (busca el punto turquesa) y arrastra el icono a la barra.</translation>
-        <translation locale="pt">Botão de preenchimento automático: Adiciona um ícone de chave na barra do teclado para chamar suas senhas, logins e chaves de acesso salvas (Bitwarden, Google, Samsung Pass, etc.) com um toque, mesmo em apps onde o preenchimento do sistema não aparece sozinho.&#10;&#10;Vem desativado por padrão: ative nos ajustes dos patches (procure o ponto turquesa) e arraste o ícone para a barra.</translation>
-        <translation locale="de">Autofill-Taste in der Symbolleiste: Fügt ein Schlüsselsymbol direkt in die Tastaturleiste ein, um gespeicherte Passwörter, Logins und Passkeys (Bitwarden, Google, Samsung Pass usw.) mit einem Tipp abzurufen, selbst wenn das System-Autofill nicht von selbst erscheint.&#10;&#10;Standardmäßig deaktiviert: In den Patch-Einstellungen aktivieren (türkiser Punkt) und das Symbol auf die Leiste ziehen.</translation>
-        <translation locale="fr">Touche de saisie automatique: Ajoute une icône de clé sur la barre du clavier pour appeler vos mots de passe, identifiants et clés d'accès enregistrés (Bitwarden, Google, Samsung Pass, etc.) en un geste, même quand la saisie automatique système ne s'affiche pas.&#10;&#10;Désactivée par défaut: activez-la dans les paramètres des patchs (repérez le point turquoise) et placez l'icône sur la barre.</translation>
-        <translation locale="it">Tasto di compilazione automatica: Aggiunge l'icona di una chiave nella barra della tastiera per richiamare password, accessi e passkey salvati (Bitwarden, Google, Samsung Pass e altri) con un tocco, anche dove il sistema non li propone da solo.&#10;&#10;Disattivato per impostazione predefinita: attivalo nelle impostazioni delle patch (cerca il punto turchese) e trascina l'icona sulla barra.</translation>
-        <translation locale="pl">Przycisk autouzupełniania na pasku: Dodaje ikonę klucza do paska klawiatury, aby jednym dotknięciem wywołać zapisane hasła, loginy i klucze dostępu (Bitwarden, Google, Samsung Pass itp.), nawet tam, gdzie systemowe okno nie pojawia się samo.&#10;&#10;Domyślnie wyłączone: włącz w ustawieniach patchy (szukaj turkusowej kropki) i przeciągnij ikonę na pasek.</translation>
-        <translation locale="tr">Araç çubuğunda otomatik doldurma: Kayıtlı parolalarınızı, oturum bilgilerinizi ve geçiş anahtarlarınızı (Bitwarden, Google, Samsung Pass vb.) tek dokunuşla çağırmak için klavye çubuğuna bir anahtar simgesi ekler; sistem penceresi otomatik açılmadığında bile çalışır.&#10;&#10;Varsayılan olarak kapalıdır: yama ayarlarından açın (turkuaz noktaya bakın) ve simgeyi çubuğa sürükleyin.</translation>
-        <translation locale="ar">زر الملء التلقائي على الشريط: يضيف أيقونة مفتاح في شريط لوحة المفاتيح لاستدعاء كلمات المرور وبيانات الدخول ومفاتيح المرور المحفوظة بلمسة واحدة، حتى في التطبيقات التي لا يظهر فيها الملء التلقائي تلقائيا.&#10;&#10;معطل افتراضيا: قم بتفعيله من إعدادات التعديلات (ابحث عن النقطة الفيروزية) واسحب الأيقونة إلى الشريط.</translation>
-        <translation locale="fa">کلید تکمیل خودکار در نوار ابزار: یک آیکون کلید به نوار کیبورد اضافه می‌کند تا رمزها و کلیدهای عبور ذخیره‌شده خود را با یک لمس فراخوانی کنید، حتی زمانی که پنجره سیستم خودکار باز نمی‌شود.&#10;&#10;به‌طور پیش‌فرض غیرفعال است: آن را در تنظیمات پچ‌ها روشن کنید (نقطه فیروزه‌ای را ببینید) و آیکون را به نوار بکشید.</translation>
-        <translation locale="hi">टूलबार पर ऑटोफ़िल कुंजी: कीबोर्ड टूलबार में एक चाबी का बटन जोड़ता है जिससे आप एक टैप में अपने सहेजे गए पासवर्ड और पासकी बुला सकते हैं, भले ही सिस्टम प्रॉम्प्ट अपने आप न खुले।&#10;&#10;यह डिफ़ॉल्ट रूप से बंद है: इसे पैच सेटिंग्स में चालू करें (फ़िरोज़ी बिंदु देखें) और आइकन को टूलबार पर खींचें।</translation>
-        <translation locale="zh">工具栏自动填充键: 在键盘工具栏添加钥匙图标，无论系统自动填充弹窗是否自动出现，都能一键调出已保存的密码、账号和通行密钥（支持 Bitwarden、Google 密码管理器、Samsung Pass 等）。&#10;&#10;默认处于关闭状态：可在补丁设置中开启（留意青色圆点标记），并将图标拖到工具栏使用。</translation>
-        <translation locale="ja">ツールバーの自動入力キー: キーボードのツールバーに鍵アイコンを追加し、システムの自動入力が自動で出ない画面でも、保存済みのパスワードやパスキーをワンタップで呼び出せます。&#10;&#10;初期設定ではオフになっています。パッチ設定から有効にして（水色の目印が目印です）、アイコンをツールバーへドラッグしてください。</translation>
-        <translation locale="ko">툴바 자동 완성 키: 키보드 툴바에 열쇠 아이콘을 추가해 시스템 자동 완성 창이 자동으로 뜨지 않는 앱에서도 저장된 비밀번호와 패스키를 한 번에 불러올 수 있습니다.&#10;&#10;기본값은 꺼짐입니다. 패치 설정에서 켜고(청록색 점을 확인하세요) 아이콘을 툴바에 배치하세요.</translation>
-        <translation locale="id">Tombol isi otomatis di bilah alat: Menambahkan ikon kunci di bilah keyboard untuk memanggil sandi, login, dan kunci sandi tersimpan dalam satu ketukan, bahkan saat jendela otomatis sistem tidak muncul.&#10;&#10;Nonaktif secara default: aktifkan di pengaturan patch (lihat titik biru kehijauan) lalu seret ikon ke bilah alat.</translation>
-        <translation locale="vi">Nút tự động điền trên thanh công cụ: Thêm biểu tượng chìa khóa vào thanh bàn phím để gọi mật khẩu, tài khoản và khóa đăng nhập đã lưu chỉ với một chạm, ngay cả khi hệ thống không tự bật gợi ý.&#10;&#10;Mặc định đang tắt: hãy bật trong cài đặt bản vá (tìm chấm màu ngọc) rồi kéo biểu tượng lên thanh công cụ.</translation>
-        <translation locale="nl">Automatisch invullen op werkbalk: Voegt een sleutelknop toe aan de toetsenbordbalk waarmee je opgeslagen wachtwoorden, logins en passkeys met één tik oproept, ook als het systeemvenster niet vanzelf verschijnt.&#10;&#10;Standaard uitgeschakeld: zet het aan in de patch-instellingen (let op de turquoise stip) en sleep het pictogram naar de balk.</translation>
-        <translation locale="sw">Kitufe cha kujaza kiotomatiki: Huongeza alama ya ufunguo kwenye upau wa kibodi ili kuita nywila na funguo zako zilizohifadhiwa kwa mguso mmoja, hata pale ambapo mfumo haujitokezi wenyewe.&#10;&#10;Imezimwa kwa chaguo-msingi: iwashe kwenye mipangilio ya viraka (angalia nukta ya samawati) kisha buruta alama hadi kwenye upau.</translation>
+        <translation locale="en">Autofill Key on Toolbar: Adds a key button directly to the keyboard toolbar so you can call your saved passwords, logins, and passkeys (Bitwarden, Google Password Manager, Samsung Pass, and others) in one tap, even in apps where the system autofill prompt does not appear automatically.
+
+Disabled by default: turn it on in Patch settings (look for the teal dot) and drag the key onto the toolbar.</translation>
+        <translation locale="ru">Кнопка автозаполнения на панели: Добавляет значок ключика прямо на верхнюю панель клавиатуры. Он позволяет в одно нажатие вызывать ваши сохранённые пароли, логины и ключи доступа из Bitwarden, Google Менеджера паролей, Samsung Pass и других менеджеров, даже в тех приложениях и полях, где системное окно автозаполнения не появляется само.
+
+По умолчанию кнопка отключена: включите её в настройках патчей (ориентируйтесь на бирюзовую точку) и перетащите значок на панель.</translation>
+        <translation locale="uk">Кнопка автозаповнення на панелі: Додає значок ключика прямо на верхню панель клавіатури, щоб в один дотик викликати збережені паролі, логіни та ключі доступу з Bitwarden, Google Менеджера паролів, Samsung Pass тощо, навіть там, де системне автозаповнення не з'являється саме.
+
+За замовчуванням кнопка вимкнена: увімкніть її в налаштуваннях патчів (орієнтуйтесь на бірюзову крапку) і перетягніть значок на панель.</translation>
+        <translation locale="es">Botón de autocompletado en la barra: Añade un icono de llave en la barra superior del teclado para abrir tus contraseñas, inicios de sesión y llaves de acceso guardadas (Bitwarden, Google, Samsung Pass, etc.) con un toque, incluso cuando el aviso del sistema no aparece solo.
+
+Está desactivado por defecto: actívalo en los ajustes de parches (busca el punto turquesa) y arrastra el icono a la barra.</translation>
+        <translation locale="pt">Botão de preenchimento automático: Adiciona um ícone de chave na barra do teclado para chamar suas senhas, logins e chaves de acesso salvas (Bitwarden, Google, Samsung Pass, etc.) com um toque, mesmo em apps onde o preenchimento do sistema não aparece sozinho.
+
+Vem desativado por padrão: ative nos ajustes dos patches (procure o ponto turquesa) e arraste o ícone para a barra.</translation>
+        <translation locale="de">Autofill-Taste in der Symbolleiste: Fügt ein Schlüsselsymbol direkt in die Tastaturleiste ein, um gespeicherte Passwörter, Logins und Passkeys (Bitwarden, Google, Samsung Pass usw.) mit einem Tipp abzurufen, selbst wenn das System-Autofill nicht von selbst erscheint.
+
+Standardmäßig deaktiviert: In den Patch-Einstellungen aktivieren (türkiser Punkt) und das Symbol auf die Leiste ziehen.</translation>
+        <translation locale="fr">Touche de saisie automatique: Ajoute une icône de clé sur la barre du clavier pour appeler vos mots de passe, identifiants et clés d'accès enregistrés (Bitwarden, Google, Samsung Pass, etc.) en un geste, même quand la saisie automatique système ne s'affiche pas.
+
+Désactivée par défaut: activez-la dans les paramètres des patchs (repérez le point turquoise) et placez l'icône sur la barre.</translation>
+        <translation locale="it">Tasto di compilazione automatica: Aggiunge l'icona di una chiave nella barra della tastiera per richiamare password, accessi e passkey salvati (Bitwarden, Google, Samsung Pass e altri) con un tocco, anche dove il sistema non li propone da solo.
+
+Disattivato per impostazione predefinita: attivalo nelle impostazioni delle patch (cerca il punto turchese) e trascina l'icona sulla barra.</translation>
+        <translation locale="pl">Przycisk autouzupełniania na pasku: Dodaje ikonę klucza do paska klawiatury, aby jednym dotknięciem wywołać zapisane hasła, loginy i klucze dostępu (Bitwarden, Google, Samsung Pass itp.), nawet tam, gdzie systemowe okno nie pojawia się samo.
+
+Domyślnie wyłączone: włącz w ustawieniach patchy (szukaj turkusowej kropki) i przeciągnij ikonę na pasek.</translation>
+        <translation locale="tr">Araç çubuğunda otomatik doldurma: Kayıtlı parolalarınızı, oturum bilgilerinizi ve geçiş anahtarlarınızı (Bitwarden, Google, Samsung Pass vb.) tek dokunuşla çağırmak için klavye çubuğuna bir anahtar simgesi ekler; sistem penceresi otomatik açılmadığında bile çalışır.
+
+Varsayılan olarak kapalıdır: yama ayarlarından açın (turkuaz noktaya bakın) ve simgeyi çubuğa sürükleyin.</translation>
+        <translation locale="ar">زر الملء التلقائي على الشريط: يضيف أيقونة مفتاح في شريط لوحة المفاتيح لاستدعاء كلمات المرور وبيانات الدخول ومفاتيح المرور المحفوظة بلمسة واحدة، حتى في التطبيقات التي لا يظهر فيها الملء التلقائي تلقائيا.
+
+معطل افتراضيا: قم بتفعيله من إعدادات التعديلات (ابحث عن النقطة الفيروزية) واسحب الأيقونة إلى الشريط.</translation>
+        <translation locale="fa">کلید تکمیل خودکار در نوار ابزار: یک آیکون کلید به نوار کیبورد اضافه می‌کند تا رمزها و کلیدهای عبور ذخیره‌شده خود را با یک لمس فراخوانی کنید، حتی زمانی که پنجره سیستم خودکار باز نمی‌شود.
+
+به‌طور پیش‌فرض غیرفعال است: آن را در تنظیمات پچ‌ها روشن کنید (نقطه فیروزه‌ای را ببینید) و آیکون را به نوار بکشید.</translation>
+        <translation locale="hi">टूलबार पर ऑटोफ़िल कुंजी: कीबोर्ड टूलबार में एक चाबी का बटन जोड़ता है जिससे आप एक टैप में अपने सहेजे गए पासवर्ड और पासकी बुला सकते हैं, भले ही सिस्टम प्रॉम्प्ट अपने आप न खुले।
+
+यह डिफ़ॉल्ट रूप से बंद है: इसे पैच सेटिंग्स में चालू करें (फ़िरोज़ी बिंदु देखें) और आइकन को टूलबार पर खींचें।</translation>
+        <translation locale="zh">工具栏自动填充键: 在键盘工具栏添加钥匙图标，无论系统自动填充弹窗是否自动出现，都能一键调出已保存的密码、账号和通行密钥（支持 Bitwarden、Google 密码管理器、Samsung Pass 等）。
+
+默认处于关闭状态：可在补丁设置中开启（留意青色圆点标记），并将图标拖到工具栏使用。</translation>
+        <translation locale="ja">ツールバーの自動入力キー: キーボードのツールバーに鍵アイコンを追加し、システムの自動入力が自動で出ない画面でも、保存済みのパスワードやパスキーをワンタップで呼び出せます。
+
+初期設定ではオフになっています。パッチ設定から有効にして（水色の目印が目印です）、アイコンをツールバーへドラッグしてください。</translation>
+        <translation locale="ko">툴바 자동 완성 키: 키보드 툴바에 열쇠 아이콘을 추가해 시스템 자동 완성 창이 자동으로 뜨지 않는 앱에서도 저장된 비밀번호와 패스키를 한 번에 불러올 수 있습니다.
+
+기본값은 꺼짐입니다. 패치 설정에서 켜고(청록색 점을 확인하세요) 아이콘을 툴바에 배치하세요.</translation>
+        <translation locale="id">Tombol isi otomatis di bilah alat: Menambahkan ikon kunci di bilah keyboard untuk memanggil sandi, login, dan kunci sandi tersimpan dalam satu ketukan, bahkan saat jendela otomatis sistem tidak muncul.
+
+Nonaktif secara default: aktifkan di pengaturan patch (lihat titik biru kehijauan) lalu seret ikon ke bilah alat.</translation>
+        <translation locale="vi">Nút tự động điền trên thanh công cụ: Thêm biểu tượng chìa khóa vào thanh bàn phím để gọi mật khẩu, tài khoản và khóa đăng nhập đã lưu chỉ với một chạm, ngay cả khi hệ thống không tự bật gợi ý.
+
+Mặc định đang tắt: hãy bật trong cài đặt bản vá (tìm chấm màu ngọc) rồi kéo biểu tượng lên thanh công cụ.</translation>
+        <translation locale="nl">Automatisch invullen op werkbalk: Voegt een sleutelknop toe aan de toetsenbordbalk waarmee je opgeslagen wachtwoorden, logins en passkeys met één tik oproept, ook als het systeemvenster niet vanzelf verschijnt.
+
+Standaard uitgeschakeld: zet het aan in de patch-instellingen (let op de turquoise stip) en sleep het pictogram naar de balk.</translation>
+        <translation locale="sw">Kitufe cha kujaza kiotomatiki: Huongeza alama ya ufunguo kwenye upau wa kibodi ili kuita nywila na funguo zako zilizohifadhiwa kwa mguso mmoja, hata pale ambapo mfumo haujitokezi wenyewe.
+
+Imezimwa kwa chaguo-msingi: iwashe kwenye mipangilio ya viraka (angalia nukta ya samawati) kisha buruta alama hadi kwenye upau.</translation>
     </string>
     <string name="gboard_patches_whats_new_v422_item_2">
-        <translation locale="en">Cursor Control Veil &amp; Translate Input Fix: When sliding on the spacebar to move the cursor during normal typing, the dimming veil now extends smoothly all the way to the very bottom under the system navigation buttons.&#10;&#10;Inside Gboard's built-in Translate panel, spacebar cursor movement now accurately moves the cursor in the translation text box without dimming the screen.</translation>
-        <translation locale="ru">Вуаль управления курсором и ввод в переводчике: При удержании пробела в обычном наборе затемняющая вуаль теперь аккуратно доходит до самого низа экрана, закрывая и область под кнопками навигации.&#10;&#10;Во встроенном переводчике Gboard движение курсора пробелом теперь точно перемещает курсор в поле переводимого текста, не перекрывая экран затемнением.</translation>
-        <translation locale="uk">Вуаль керування курсором і перекладач: Під час утримання пробілу у звичайному вводі темна вуаль тепер плавно доходить до самого низу екрана, включно з зоною під кнопками навігації.&#10;&#10;У вбудованому перекладачі Gboard рух курсора пробілом тепер точно пересуває курсор у полі тексту без затемнення екрана.</translation>
-        <translation locale="es">Velo del cursor y arreglo en el traductor: Al deslizar la barra espaciadora para mover el cursor al escribir normalmente, el velo oscuro ahora llega suavemente hasta el borde inferior bajo los botones de navegación.&#10;&#10;Dentro del traductor integrado de Gboard, el cursor por espacio ahora se mueve con precisión en el cuadro de texto sin oscurecer la pantalla.</translation>
-        <translation locale="pt">Véu do cursor e correção no tradutor: Ao deslizar na barra de espaço para mover o cursor na digitação normal, o véu escuro agora se estende até a parte inferior sob os botões de navegação.&#10;&#10;No tradutor integrado do Gboard, o controle do cursor pela barra de espaço agora funciona com precisão no campo de texto sem escurecer a tela.</translation>
-        <translation locale="de">Cursor-Schleier &amp; Übersetzer-Korrektur: Beim Verschieben des Cursors über die Leertaste reicht der dunkle Schleier nun sauber bis ganz nach unten unter die Navigationsleiste.&#10;&#10;Im integrierten Gboard-Übersetzer bewegt die Leertaste den Cursor jetzt präzise im Übersetzungsfeld, ohne den Bildschirm abzudunkeln.</translation>
-        <translation locale="fr">Voile du curseur et correctif du traducteur: En glissant sur la barre d'espace en saisie normale, le voile sombre s'étend désormais jusqu'en bas sous les boutons de navigation.&#10;&#10;Dans le traducteur intégré de Gboard, le curseur par barre d'espace se déplace avec précision dans le champ de texte sans assombrir l'écran.</translation>
-        <translation locale="it">Velo del cursore e fix nel traduttore: Scorrendo sulla barra spaziatrice durante la scrittura normale, il velo scuro ora si estende fino al bordo inferiore sotto i tasti di navigazione.&#10;&#10;Nel traduttore integrato di Gboard, il cursore sulla barra spaziatrice ora si muove con precisione nel campo di testo senza scurire lo schermo.</translation>
-        <translation locale="pl">Zasłona kursora i poprawka tłumacza: Podczas przesuwania spacji przy zwykłym pisaniu przyciemnienie sięga teraz płynnie do samego dołu ekranu pod przyciskami nawigacji.&#10;&#10;We wbudowanym tłumaczu Gboard sterowanie kursorem spacją działa teraz dokładnie w polu tłumaczenia bez przyciemniania ekranu.</translation>
-        <translation locale="tr">İmleç perdesi ve Çeviri düzeltmesi: Normal yazarken boşluk tuşuyla imleci kaydırırken karartma perdesi artık gezinme tuşlarının altına kadar kesintisiz uzanıyor.&#10;&#10;Yerleşik Gboard Çeviri panelinde boşluk tuşuyla imleç hareketi artık ekranı karartmadan çeviri kutusunda doğru çalışıyor.</translation>
-        <translation locale="ar">تعتيم مؤشر المسافة وإصلاح المترجم: عند سحب المسافة لتحريك المؤشر أثناء الكتابة العادية، يمتد التعتيم الآن بسلاسة حتى أسفل الشاشة تحت أزرار التنقل.&#10;&#10;داخل مترجم Gboard المدمج، يعمل تحريك المؤشر بالمسافة بدقة داخل مربع النص دون تعتيم الشاشة.</translation>
-        <translation locale="fa">سایه کنترل مکان‌نما و رفع خطای مترجم: هنگام کشیدن فاصله در تایپ عادی، سایه تیره اکنون تا پایین‌ترین بخش صفحه زیر دکمه‌های ناوبری ادامه می‌یابد.&#10;&#10;در مترجم داخلی Gboard، حرکت مکان‌نما با فاصله اکنون دقیقاً داخل کادر متن کار می‌کند و صفحه را تیره نمی‌کند.</translation>
-        <translation locale="hi">कर्सर नियंत्रण पर्दा और अनुवाद सुधार: सामान्य टाइपिंग में स्पेसबार से कर्सर चलाते समय, धुंधला पर्दा अब नेविगेशन बटन के नीचे तक पूरा फैलता है।&#10;&#10;Gboard के अंतर्निर्मित अनुवाद पैनल में, स्पेसबार कर्सर अब स्क्रीन को धुंधला किए बिना अनुवाद बॉक्स में सटीक रूप से काम करता है।</translation>
-        <translation locale="zh">光标控制遮罩与翻译框修复: 普通输入时滑动空格键移动光标，变暗遮罩现已平滑延伸至屏幕最底部的系统导航栏下方。&#10;&#10;在 Gboard 内置翻译面板中，空格键现可精准移动翻译输入框内的光标，且不再遮暗屏幕。</translation>
-        <translation locale="ja">カーソル操作の暗転と翻訳入力の修正: 通常入力時にスペースキーでカーソルを動かす際、画面の暗転がナビゲーションボタンの下まで自然に広がるようになりました。&#10;&#10;Gboard内蔵の翻訳パネルでは、画面を暗くせず翻訳入力欄のカーソルを正確に動かせます。</translation>
-        <translation locale="ko">커서 제어 음영 및 번역기 수정: 일반 입력 중 스페이스바로 커서를 이동할 때 어두운 음영이 시스템 내비게이션 버튼 아래 끝까지 자연스럽게 이어집니다.&#10;&#10;Gboard 내장 번역 창에서는 화면을 어둡게 하지 않고 번역 입력창의 커서를 정확히 이동합니다.</translation>
-        <translation locale="id">Tirai kontrol kursor &amp; perbaikan Terjemahan: Saat menggeser spasi untuk menggerakkan kursor di mode ketik biasa, tirai gelap kini memanjang rapi hingga ke bawah tombol navigasi.&#10;&#10;Di panel Terjemahan bawaan Gboard, kontrol kursor spasi kini bekerja akurat di kotak teks tanpa menggelapkan layar.</translation>
-        <translation locale="vi">Màn mờ con trỏ &amp; sửa lỗi Dịch: Khi trượt phím cách để di chuyển con trỏ lúc gõ bình thường, lớp làm mờ nay phủ mượt xuống tận đáy màn hình dưới các nút điều hướng.&#10;&#10;Trong khung Dịch tích hợp của Gboard, việc di chuyển con trỏ bằng phím cách nay hoạt động chính xác trong ô nhập mà không làm tối màn hình.</translation>
-        <translation locale="nl">Cursorsluier en vertaler-fix: Bij het schuiven over de spatiebalk tijdens normaal typen loopt de donkere sluier nu vloeiend door tot helemaal onderaan achter de navigatieknoppen.&#10;&#10;In de ingebouwde Gboard-vertaler verplaatst de spatiebalk de cursor nu nauwkeurig in het tekstvak zonder het scherm te dimmen.</translation>
-        <translation locale="sw">Pazia la kishale na marekebisho ya Tafsiri: Unapoteleza kwenye nafasi kusogeza kishale kawaida, pazia la giza sasa linafika hadi chini kabisa chini ya vitufe vya usogezaji.&#10;&#10;Ndani ya Tafsiri ya Gboard, kishale cha nafasi sasa hufanya kazi kwa usahihi kwenye kisanduku cha maandishi bila kufifisha skrini.</translation>
+        <translation locale="en">Cursor Control Veil &amp; Translate Input Fix: When sliding on the spacebar to move the cursor during normal typing, the dimming veil now extends smoothly all the way to the very bottom under the system navigation buttons.
+
+Inside Gboard's built-in Translate panel, spacebar cursor movement now accurately moves the cursor in the translation text box without dimming the screen.</translation>
+        <translation locale="ru">Вуаль управления курсором и ввод в переводчике: При удержании пробела в обычном наборе затемняющая вуаль теперь аккуратно доходит до самого низа экрана, закрывая и область под кнопками навигации.
+
+Во встроенном переводчике Gboard движение курсора пробелом теперь точно перемещает курсор в поле переводимого текста, не перекрывая экран затемнением.</translation>
+        <translation locale="uk">Вуаль керування курсором і перекладач: Під час утримання пробілу у звичайному вводі темна вуаль тепер плавно доходить до самого низу екрана, включно з зоною під кнопками навігації.
+
+У вбудованому перекладачі Gboard рух курсора пробілом тепер точно пересуває курсор у полі тексту без затемнення екрана.</translation>
+        <translation locale="es">Velo del cursor y arreglo en el traductor: Al deslizar la barra espaciadora para mover el cursor al escribir normalmente, el velo oscuro ahora llega suavemente hasta el borde inferior bajo los botones de navegación.
+
+Dentro del traductor integrado de Gboard, el cursor por espacio ahora se mueve con precisión en el cuadro de texto sin oscurecer la pantalla.</translation>
+        <translation locale="pt">Véu do cursor e correção no tradutor: Ao deslizar na barra de espaço para mover o cursor na digitação normal, o véu escuro agora se estende até a parte inferior sob os botões de navegação.
+
+No tradutor integrado do Gboard, o controle do cursor pela barra de espaço agora funciona com precisão no campo de texto sem escurecer a tela.</translation>
+        <translation locale="de">Cursor-Schleier &amp; Übersetzer-Korrektur: Beim Verschieben des Cursors über die Leertaste reicht der dunkle Schleier nun sauber bis ganz nach unten unter die Navigationsleiste.
+
+Im integrierten Gboard-Übersetzer bewegt die Leertaste den Cursor jetzt präzise im Übersetzungsfeld, ohne den Bildschirm abzudunkeln.</translation>
+        <translation locale="fr">Voile du curseur et correctif du traducteur: En glissant sur la barre d'espace en saisie normale, le voile sombre s'étend désormais jusqu'en bas sous les boutons de navigation.
+
+Dans le traducteur intégré de Gboard, le curseur par barre d'espace se déplace avec précision dans le champ de texte sans assombrir l'écran.</translation>
+        <translation locale="it">Velo del cursore e fix nel traduttore: Scorrendo sulla barra spaziatrice durante la scrittura normale, il velo scuro ora si estende fino al bordo inferiore sotto i tasti di navigazione.
+
+Nel traduttore integrato di Gboard, il cursore sulla barra spaziatrice ora si muove con precisione nel campo di testo senza scurire lo schermo.</translation>
+        <translation locale="pl">Zasłona kursora i poprawka tłumacza: Podczas przesuwania spacji przy zwykłym pisaniu przyciemnienie sięga teraz płynnie do samego dołu ekranu pod przyciskami nawigacji.
+
+We wbudowanym tłumaczu Gboard sterowanie kursorem spacją działa teraz dokładnie w polu tłumaczenia bez przyciemniania ekranu.</translation>
+        <translation locale="tr">İmleç perdesi ve Çeviri düzeltmesi: Normal yazarken boşluk tuşuyla imleci kaydırırken karartma perdesi artık gezinme tuşlarının altına kadar kesintisiz uzanıyor.
+
+Yerleşik Gboard Çeviri panelinde boşluk tuşuyla imleç hareketi artık ekranı karartmadan çeviri kutusunda doğru çalışıyor.</translation>
+        <translation locale="ar">تعتيم مؤشر المسافة وإصلاح المترجم: عند سحب المسافة لتحريك المؤشر أثناء الكتابة العادية، يمتد التعتيم الآن بسلاسة حتى أسفل الشاشة تحت أزرار التنقل.
+
+داخل مترجم Gboard المدمج، يعمل تحريك المؤشر بالمسافة بدقة داخل مربع النص دون تعتيم الشاشة.</translation>
+        <translation locale="fa">سایه کنترل مکان‌نما و رفع خطای مترجم: هنگام کشیدن فاصله در تایپ عادی، سایه تیره اکنون تا پایین‌ترین بخش صفحه زیر دکمه‌های ناوبری ادامه می‌یابد.
+
+در مترجم داخلی Gboard، حرکت مکان‌نما با فاصله اکنون دقیقاً داخل کادر متن کار می‌کند و صفحه را تیره نمی‌کند.</translation>
+        <translation locale="hi">कर्सर नियंत्रण पर्दा और अनुवाद सुधार: सामान्य टाइपिंग में स्पेसबार से कर्सर चलाते समय, धुंधला पर्दा अब नेविगेशन बटन के नीचे तक पूरा फैलता है।
+
+Gboard के अंतर्निर्मित अनुवाद पैनल में, स्पेसबार कर्सर अब स्क्रीन को धुंधला किए बिना अनुवाद बॉक्स में सटीक रूप से काम करता है।</translation>
+        <translation locale="zh">光标控制遮罩与翻译框修复: 普通输入时滑动空格键移动光标，变暗遮罩现已平滑延伸至屏幕最底部的系统导航栏下方。
+
+在 Gboard 内置翻译面板中，空格键现可精准移动翻译输入框内的光标，且不再遮暗屏幕。</translation>
+        <translation locale="ja">カーソル操作の暗転と翻訳入力の修正: 通常入力時にスペースキーでカーソルを動かす際、画面の暗転がナビゲーションボタンの下まで自然に広がるようになりました。
+
+Gboard内蔵の翻訳パネルでは、画面を暗くせず翻訳入力欄のカーソルを正確に動かせます。</translation>
+        <translation locale="ko">커서 제어 음영 및 번역기 수정: 일반 입력 중 스페이스바로 커서를 이동할 때 어두운 음영이 시스템 내비게이션 버튼 아래 끝까지 자연스럽게 이어집니다.
+
+Gboard 내장 번역 창에서는 화면을 어둡게 하지 않고 번역 입력창의 커서를 정확히 이동합니다.</translation>
+        <translation locale="id">Tirai kontrol kursor &amp; perbaikan Terjemahan: Saat menggeser spasi untuk menggerakkan kursor di mode ketik biasa, tirai gelap kini memanjang rapi hingga ke bawah tombol navigasi.
+
+Di panel Terjemahan bawaan Gboard, kontrol kursor spasi kini bekerja akurat di kotak teks tanpa menggelapkan layar.</translation>
+        <translation locale="vi">Màn mờ con trỏ &amp; sửa lỗi Dịch: Khi trượt phím cách để di chuyển con trỏ lúc gõ bình thường, lớp làm mờ nay phủ mượt xuống tận đáy màn hình dưới các nút điều hướng.
+
+Trong khung Dịch tích hợp của Gboard, việc di chuyển con trỏ bằng phím cách nay hoạt động chính xác trong ô nhập mà không làm tối màn hình.</translation>
+        <translation locale="nl">Cursorsluier en vertaler-fix: Bij het schuiven over de spatiebalk tijdens normaal typen loopt de donkere sluier nu vloeiend door tot helemaal onderaan achter de navigatieknoppen.
+
+In de ingebouwde Gboard-vertaler verplaatst de spatiebalk de cursor nu nauwkeurig in het tekstvak zonder het scherm te dimmen.</translation>
+        <translation locale="sw">Pazia la kishale na marekebisho ya Tafsiri: Unapoteleza kwenye nafasi kusogeza kishale kawaida, pazia la giza sasa linafika hadi chini kabisa chini ya vitufe vya usogezaji.
+
+Ndani ya Tafsiri ya Gboard, kishale cha nafasi sasa hufanya kazi kwa usahihi kwenye kisanduku cha maandishi bila kufifisha skrini.</translation>
     </string>
     <string name="gboard_patches_whats_new_v422_item_3">
-        <translation locale="en">Keys Cafe Edge Keys &amp; Live Tile Labels: Glowing Border and key press effects now align accurately on outer keys (such as A and L), matching the exact shape and height of the row.&#10;&#10;The new toolbar tiles (Autofill, Text Shortcuts, and Typing Statistics) now switch their titles automatically to match your active keyboard layout language.</translation>
-        <translation locale="ru">Эффекты крайних клавиш и локализация значков: Эффект светящейся рамки и подсветка нажатий в Keys Cafe теперь точно совпадают с формой и высотой крайних букв вроде A и L.&#10;&#10;Новые значки на панели (Автозаполнение, Текстовые ярлыки, Статистика набора) теперь мгновенно меняют названия под язык текущей раскладки клавиатуры.</translation>
-        <translation locale="uk">Ефекти крайніх клавіш і локалізація значків: Світна рамка та ефекти натискання в Keys Cafe тепер точно збігаються з формою та висотою крайніх літер на кшталт A і L.&#10;&#10;Нові значки на панелі (Автозаповнення, Текстові ярлики, Статистика набору) тепер автоматично змінюють назви відповідно до мови поточної розкладки.</translation>
-        <translation locale="es">Teclas laterales en Keys Cafe y etiquetas vivas: El borde luminoso y los efectos de pulsación ahora se alinean con precisión en las teclas laterales (como A y L) respetando su forma y altura.&#10;&#10;Los nuevos botones de la barra (Autocompletado, Atajos de texto y Estadísticas) cambian su título automáticamente según el idioma del teclado activo.</translation>
-        <translation locale="pt">Teclas laterais no Keys Cafe e rótulos dinâmicos: A borda brilhante e os efeitos de toque agora se alinham com precisão nas teclas das bordas (como A e L), mantendo a forma e altura da linha.&#10;&#10;Os novos botões da barra (Preenchimento, Atalhos de texto e Estatísticas) agora atualizam seus títulos conforme o idioma ativo do teclado.</translation>
-        <translation locale="de">Keys Cafe Randtasten &amp; dynamische Kacheln: Der leuchtende Rahmen und Tasteneffekte passen sich nun exakt an Form und Höhe äußerer Tasten (wie A und L) an.&#10;&#10;Die neuen Leistenkacheln (Autofill, Textkürzel, Tippstatistik) wechseln ihre Beschriftung jetzt automatisch passend zur aktiven Tastatursprache.</translation>
-        <translation locale="fr">Touches latérales Keys Cafe et libellés dynamiques: La bordure lumineuse et les effets de frappe s'alignent désormais exactement sur la forme et la hauteur des touches externes (comme A et L).&#10;&#10;Les nouvelles tuiles de la barre (Saisie auto, Raccourcis texte, Statistiques) adaptent automatiquement leur titre à la langue du clavier actif.</translation>
-        <translation locale="it">Tasti laterali Keys Cafe ed etichette dinamiche: Il bordo luminoso e gli effetti di pressione ora si allineano con precisione ai tasti esterni (come A e L), rispettando forma e altezza.&#10;&#10;I nuovi riquadri della barra (Compilazione, Scorciatoie, Statistiche) ora aggiornano automaticamente il titolo in base alla lingua della tastiera attiva.</translation>
-        <translation locale="pl">Krawędziowe klawisze Keys Cafe i etykiety kafelków: Świecąca ramka i efekty naciśnięcia idealnie dopasowują się teraz do kształtu i wysokości skrajnych klawiszy (np. A i L).&#10;&#10;Nowe kafelki paska (Autouzupełnianie, Skróty tekstu, Statystyki) automatycznie zmieniają nazwy zgodnie z językiem aktywnego układu.</translation>
-        <translation locale="tr">Keys Cafe kenar tuşları ve canlı etiketler: Parlayan kenarlık ve tuş efektleri artık A ve L gibi kenar tuşların şekil ve yüksekliğine tam oturuyor.&#10;&#10;Yeni araç çubuğu kutucukları (Otomatik doldurma, Metin kısayolları, Yazma istatistikleri) başlıklarını etkin klavye diline göre otomatik güncelliyor.</translation>
-        <translation locale="ar">تأثيرات الحواف في Keys Cafe وتسميات الشريط: تتطابق الحدود المتوهجة وتأثيرات الضغط الآن بدقة مع شكل وارتفاع المفاتيح الجانبية مثل A وL.&#10;&#10;تقوم أزرار الشريط الجديدة (الملء التلقائي، اختصارات النص، إحصائيات الكتابة) بتحديث أسمائها تلقائيا حسب لغة لوحة المفاتيح النشطة.</translation>
-        <translation locale="fa">افکت کلیدهای کناری و برچسب‌های پویا: حاشیه درخشان و افکت‌های لمس در Keys Cafe اکنون دقیقاً با شکل و ارتفاع کلیدهای کناری مانند A و L هماهنگ هستند.&#10;&#10;کاشی‌های جدید نوار (تکمیل خودکار، میانبرهای متنی و آمار تایپ) اکنون عنوان خود را خودکار با زبان چیدمان فعال هماهنگ می‌کنند.</translation>
-        <translation locale="hi">Keys Cafe किनारे की कुंजियाँ और लाइव लेबल: ग्लोइंग बॉर्डर और कुंजी प्रभाव अब A और L जैसी बाहरी कुंजियों के आकार और ऊँचाई से सटीक मेल खाते हैं।&#10;&#10;नए टूलबार टाइल (ऑटोफ़िल, टेक्स्ट शॉर्टकट, टाइपिंग आंकड़े) अब सक्रिय कीबोर्ड भाषा के अनुसार अपने नाम अपने आप बदलते हैं।</translation>
-        <translation locale="zh">Keys Cafe 边缘按键与动态图标名称: 发光边框与按键特效现已精准贴合 A、L 等最外侧按键的形状与行高。&#10;&#10;工具栏新增磁贴（自动填充、文本快捷方式、打字统计）现已支持随当前键盘输入语言自动切换名称。</translation>
-        <translation locale="ja">Keys Cafe端キーと動的タイル名: 発光ボーダーやキーエフェクトが、AやLなど端のキーの形状・高さにも正確に揃うようになりました。&#10;&#10;新しいツールバータイル（自動入力、テキストショートカット、タイピング統計）のラベルが、使用中のキーボード言語に合わせて自動で切り替わります。</translation>
-        <translation locale="ko">Keys Cafe 가장자리 키 및 동적 라벨: 빛나는 테두리와 키 효과가 A, L 같은 양 끝 키의 모양과 높이에 정확하게 맞춰집니다.&#10;&#10;새 툴바 타일(자동 완성, 텍스트 단축키, 타이핑 통계)의 이름이 현재 키보드 언어 레이아웃에 맞춰 자동으로 바뀝니다.</translation>
-        <translation locale="id">Tombol tepi Keys Cafe &amp; label dinamis: Bingkai bercahaya dan efek ketukan kini sejajar akurat pada tombol tepi (seperti A dan L) mengikuti bentuk dan tinggi baris.&#10;&#10;Ubin bilah alat baru (Isi otomatis, Pintasan teks, Statistik mengetik) kini otomatis menyesuaikan judulnya dengan bahasa tata letak keyboard aktif.</translation>
-        <translation locale="vi">Phím rìa Keys Cafe &amp; nhãn động: Viền phát sáng và hiệu ứng nhấn phím nay căn chuẩn theo hình dạng và chiều cao của các phím ngoài cùng như A và L.&#10;&#10;Các ô mới trên thanh công cụ (Tự động điền, Phím tắt văn bản, Thống kê gõ) nay tự động đổi tên theo ngôn ngữ bàn phím đang dùng.</translation>
-        <translation locale="nl">Keys Cafe randtoetsen &amp; dynamische labels: De lichtgevende rand en toetseffecten sluiten nu nauwkeurig aan op de vorm en hoogte van buitenste toetsen zoals A en L.&#10;&#10;De nieuwe werkbalktegels (Automatisch invullen, Tekstverkortingen, Typstatistieken) passen hun titel nu automatisch aan de actieve toetsenbordtaal aan.</translation>
-        <translation locale="sw">Vitufe vya pembeni na lebo hai: Mpaka unaong'aa na madoido ya kubonyeza sasa yanalingana kwa usahihi na umbo na urefu wa vitufe vya pembeni kama A na L.&#10;&#10;Vigae vipya vya upau (Kujaza kiotomatiki, Njia za mkato, Takwimu za kuandika) sasa hubadilisha majina yake kiotomatiki kulingana na lugha ya kibodi.</translation>
+        <translation locale="en">Keys Cafe Edge Keys &amp; Live Tile Labels: Glowing Border and key press effects now align accurately on outer keys (such as A and L), matching the exact shape and height of the row.
+
+The new toolbar tiles (Autofill, Text Shortcuts, and Typing Statistics) now switch their titles automatically to match your active keyboard layout language.</translation>
+        <translation locale="ru">Эффекты крайних клавиш и локализация значков: Эффект светящейся рамки и подсветка нажатий в Keys Cafe теперь точно совпадают с формой и высотой крайних букв вроде A и L.
+
+Новые значки на панели (Автозаполнение, Текстовые ярлыки, Статистика набора) теперь мгновенно меняют названия под язык текущей раскладки клавиатуры.</translation>
+        <translation locale="uk">Ефекти крайніх клавіш і локалізація значків: Світна рамка та ефекти натискання в Keys Cafe тепер точно збігаються з формою та висотою крайніх літер на кшталт A і L.
+
+Нові значки на панелі (Автозаповнення, Текстові ярлики, Статистика набору) тепер автоматично змінюють назви відповідно до мови поточної розкладки.</translation>
+        <translation locale="es">Teclas laterales en Keys Cafe y etiquetas vivas: El borde luminoso y los efectos de pulsación ahora se alinean con precisión en las teclas laterales (como A y L) respetando su forma y altura.
+
+Los nuevos botones de la barra (Autocompletado, Atajos de texto y Estadísticas) cambian su título automáticamente según el idioma del teclado activo.</translation>
+        <translation locale="pt">Teclas laterais no Keys Cafe e rótulos dinâmicos: A borda brilhante e os efeitos de toque agora se alinham com precisão nas teclas das bordas (como A e L), mantendo a forma e altura da linha.
+
+Os novos botões da barra (Preenchimento, Atalhos de texto e Estatísticas) agora atualizam seus títulos conforme o idioma ativo do teclado.</translation>
+        <translation locale="de">Keys Cafe Randtasten &amp; dynamische Kacheln: Der leuchtende Rahmen und Tasteneffekte passen sich nun exakt an Form und Höhe äußerer Tasten (wie A und L) an.
+
+Die neuen Leistenkacheln (Autofill, Textkürzel, Tippstatistik) wechseln ihre Beschriftung jetzt automatisch passend zur aktiven Tastatursprache.</translation>
+        <translation locale="fr">Touches latérales Keys Cafe et libellés dynamiques: La bordure lumineuse et les effets de frappe s'alignent désormais exactement sur la forme et la hauteur des touches externes (comme A et L).
+
+Les nouvelles tuiles de la barre (Saisie auto, Raccourcis texte, Statistiques) adaptent automatiquement leur titre à la langue du clavier actif.</translation>
+        <translation locale="it">Tasti laterali Keys Cafe ed etichette dinamiche: Il bordo luminoso e gli effetti di pressione ora si allineano con precisione ai tasti esterni (come A e L), rispettando forma e altezza.
+
+I nuovi riquadri della barra (Compilazione, Scorciatoie, Statistiche) ora aggiornano automaticamente il titolo in base alla lingua della tastiera attiva.</translation>
+        <translation locale="pl">Krawędziowe klawisze Keys Cafe i etykiety kafelków: Świecąca ramka i efekty naciśnięcia idealnie dopasowują się teraz do kształtu i wysokości skrajnych klawiszy (np. A i L).
+
+Nowe kafelki paska (Autouzupełnianie, Skróty tekstu, Statystyki) automatycznie zmieniają nazwy zgodnie z językiem aktywnego układu.</translation>
+        <translation locale="tr">Keys Cafe kenar tuşları ve canlı etiketler: Parlayan kenarlık ve tuş efektleri artık A ve L gibi kenar tuşların şekil ve yüksekliğine tam oturuyor.
+
+Yeni araç çubuğu kutucukları (Otomatik doldurma, Metin kısayolları, Yazma istatistikleri) başlıklarını etkin klavye diline göre otomatik güncelliyor.</translation>
+        <translation locale="ar">تأثيرات الحواف في Keys Cafe وتسميات الشريط: تتطابق الحدود المتوهجة وتأثيرات الضغط الآن بدقة مع شكل وارتفاع المفاتيح الجانبية مثل A وL.
+
+تقوم أزرار الشريط الجديدة (الملء التلقائي، اختصارات النص، إحصائيات الكتابة) بتحديث أسمائها تلقائيا حسب لغة لوحة المفاتيح النشطة.</translation>
+        <translation locale="fa">افکت کلیدهای کناری و برچسب‌های پویا: حاشیه درخشان و افکت‌های لمس در Keys Cafe اکنون دقیقاً با شکل و ارتفاع کلیدهای کناری مانند A و L هماهنگ هستند.
+
+کاشی‌های جدید نوار (تکمیل خودکار، میانبرهای متنی و آمار تایپ) اکنون عنوان خود را خودکار با زبان چیدمان فعال هماهنگ می‌کنند.</translation>
+        <translation locale="hi">Keys Cafe किनारे की कुंजियाँ और लाइव लेबल: ग्लोइंग बॉर्डर और कुंजी प्रभाव अब A और L जैसी बाहरी कुंजियों के आकार और ऊँचाई से सटीक मेल खाते हैं।
+
+नए टूलबार टाइल (ऑटोफ़िल, टेक्स्ट शॉर्टकट, टाइपिंग आंकड़े) अब सक्रिय कीबोर्ड भाषा के अनुसार अपने नाम अपने आप बदलते हैं।</translation>
+        <translation locale="zh">Keys Cafe 边缘按键与动态图标名称: 发光边框与按键特效现已精准贴合 A、L 等最外侧按键的形状与行高。
+
+工具栏新增磁贴（自动填充、文本快捷方式、打字统计）现已支持随当前键盘输入语言自动切换名称。</translation>
+        <translation locale="ja">Keys Cafe端キーと動的タイル名: 発光ボーダーやキーエフェクトが、AやLなど端のキーの形状・高さにも正確に揃うようになりました。
+
+新しいツールバータイル（自動入力、テキストショートカット、タイピング統計）のラベルが、使用中のキーボード言語に合わせて自動で切り替わります。</translation>
+        <translation locale="ko">Keys Cafe 가장자리 키 및 동적 라벨: 빛나는 테두리와 키 효과가 A, L 같은 양 끝 키의 모양과 높이에 정확하게 맞춰집니다.
+
+새 툴바 타일(자동 완성, 텍스트 단축키, 타이핑 통계)의 이름이 현재 키보드 언어 레이아웃에 맞춰 자동으로 바뀝니다.</translation>
+        <translation locale="id">Tombol tepi Keys Cafe &amp; label dinamis: Bingkai bercahaya dan efek ketukan kini sejajar akurat pada tombol tepi (seperti A dan L) mengikuti bentuk dan tinggi baris.
+
+Ubin bilah alat baru (Isi otomatis, Pintasan teks, Statistik mengetik) kini otomatis menyesuaikan judulnya dengan bahasa tata letak keyboard aktif.</translation>
+        <translation locale="vi">Phím rìa Keys Cafe &amp; nhãn động: Viền phát sáng và hiệu ứng nhấn phím nay căn chuẩn theo hình dạng và chiều cao của các phím ngoài cùng như A và L.
+
+Các ô mới trên thanh công cụ (Tự động điền, Phím tắt văn bản, Thống kê gõ) nay tự động đổi tên theo ngôn ngữ bàn phím đang dùng.</translation>
+        <translation locale="nl">Keys Cafe randtoetsen &amp; dynamische labels: De lichtgevende rand en toetseffecten sluiten nu nauwkeurig aan op de vorm en hoogte van buitenste toetsen zoals A en L.
+
+De nieuwe werkbalktegels (Automatisch invullen, Tekstverkortingen, Typstatistieken) passen hun titel nu automatisch aan de actieve toetsenbordtaal aan.</translation>
+        <translation locale="sw">Vitufe vya pembeni na lebo hai: Mpaka unaong'aa na madoido ya kubonyeza sasa yanalingana kwa usahihi na umbo na urefu wa vitufe vya pembeni kama A na L.
+
+Vigae vipya vya upau (Kujaza kiotomatiki, Njia za mkato, Takwimu za kuandika) sasa hubadilisha majina yake kiotomatiki kulingana na lugha ya kibodi.</translation>
     </string>
     <string name="gboard_patches_whats_new_v422_item_4">
-        <translation locale="en">Cleaner Restore Diff &amp; Project Links: The restore preview screen is now translated into all 20 languages, hides empty modules and technical clutter, and displays imported sound packs with clean file names and sizes.&#10;&#10;Added direct GitHub and Telegram badges in the About section for quick access to updates, issues, and the community channel.</translation>
-        <translation locale="ru">Чистый экран восстановления и ссылки проекта: Список различий при восстановлении бэкапа теперь переведён на все 20 языков, скрывает пустые разделы и технический шум, а звуковые паки показывает с понятным именем файла и размером.&#10;&#10;В раздел «О патчах» добавлены кликабельные бейджи GitHub и Telegram для быстрого перехода к обновлениям, issues и нашему каналу.</translation>
-        <translation locale="uk">Чистіший екран відновлення та посилання: Список відмінностей при відновленні бекапу тепер перекладено всіма 20 мовами, приховано порожні модулі та зайвий шум, а звукові пакети показують назву файлу й розмір.&#10;&#10;У розділ «Про патчі» додано клікабельні бейджі GitHub і Telegram для швидкого переходу до оновлень, issues і каналу.</translation>
-        <translation locale="es">Vista previa limpia y enlaces del proyecto: La pantalla de diferencias al restaurar ahora está traducida a los 20 idiomas, oculta módulos vacíos y ruido técnico, y muestra los paquetes de sonido con su nombre y tamaño.&#10;&#10;Se añadieron botones directos de GitHub y Telegram en la sección Acerca de para acceder rápido a actualizaciones, issues y al canal.</translation>
-        <translation locale="pt">Comparação limpa e links do projeto: A tela de diferenças da restauração agora está traduzida para os 20 idiomas, oculta módulos vazios e ruído técnico e exibe pacotes de som com nome e tamanho claros.&#10;&#10;Adicionados botões diretos do GitHub e Telegram na seção Sobre para acessar atualizações, issues e o canal.</translation>
-        <translation locale="de">Aufgeräumte Wiederherstellung &amp; Projekt-Links: Die Wiederherstellungs-Vorschau ist jetzt in alle 20 Sprachen übersetzt, blendet leere Module und technischen Ballast aus und zeigt Soundpakete mit Dateiname und Größe.&#10;&#10;Im Info-Bereich gibt es nun direkte GitHub- und Telegram-Kacheln für Updates, Issues und den Kanal.</translation>
-        <translation locale="fr">Aperçu de restauration épuré et liens: L'écran des différences lors de la restauration est désormais traduit dans les 20 langues, masque les modules vides et affiche les packs audio avec leur nom et taille.&#10;&#10;Ajout de badges GitHub et Telegram dans la section À propos pour accéder aux mises à jour, issues et au canal.</translation>
-        <translation locale="it">Anteprima ripristino pulita e link: La schermata delle differenze di ripristino è ora tradotta in tutte le 20 lingue, nasconde i moduli vuoti e mostra i pacchetti audio con nome e dimensione.&#10;&#10;Aggiunti i badge diretti GitHub e Telegram nella sezione Informazioni per aggiornamenti, issues e canale.</translation>
-        <translation locale="pl">Czytelniejszy podgląd kopii i linki projektu: Ekran różnic przy przywracaniu jest teraz przetłumaczony na wszystkie 20 języków, ukrywa puste moduły oraz szum i pokazuje pakiety dźwięków z nazwą pliku i rozmiarem.&#10;&#10;W sekcji O patchach dodano kafelki GitHub i Telegram z szybkim dostępem do aktualizacji, issues i kanału.</translation>
-        <translation locale="tr">Temiz yedek önizlemesi ve proje bağlantıları: Geri yükleme fark ekranı artık 20 dilin tamamına çevrildi, boş modülleri ve gereksiz satırları gizliyor, ses paketlerini ise temiz dosya adı ve boyutuyla gösteriyor.&#10;&#10;Hakkında bölümüne güncellemeler, issues ve kanal için doğrudan GitHub ve Telegram rozetleri eklendi.</translation>
-        <translation locale="ar">معاينة استعادة أنظف وروابط المشروع: تمت ترجمة شاشة الفروقات عند الاستعادة إلى جميع اللغات الـ 20، وإخفاء الوحدات الفارغة، وعرض حزم الصوت باسم الملف وحجمه بوضوح.&#10;&#10;تمت إضافة شارات GitHub وTelegram في قسم حول للوصول السريع إلى التحديثات وissues والقناة.</translation>
-        <translation locale="fa">نمای تمیزتر بازیابی و لینک‌های پروژه: صفحه تفاوت‌های بازیابی اکنون به هر ۲۰ زبان ترجمه شده، بخش‌های خالی را پنهان می‌کند و بسته‌های صدا را با نام فایل و حجم دقیق نشان می‌دهد.&#10;&#10;نشان‌های مستقیم GitHub و Telegram برای دسترسی سریع به به‌روزرسانی‌ها، issues و کانال به بخش درباره اضافه شد.</translation>
-        <translation locale="hi">साफ़ रीस्टोर पूर्वावलोकन और प्रोजेक्ट लिंक: रीस्टोर अंतर स्क्रीन अब सभी 20 भाषाओं में अनुवादित है, खाली मॉड्यूल और तकनीकी शोर छिपाती है, और साउंड पैक का साफ़ नाम व आकार दिखाती है।&#10;&#10;अपडेट, issues और चैनल के लिए परिचय अनुभाग में सीधे GitHub और Telegram बैज जोड़े गए हैं।</translation>
-        <translation locale="zh">更清爽的恢复对比与项目入口: 备份恢复差异界面现已完整翻译为 20 种语言，自动隐藏空模块与冗余技术项，并以清晰的文件名和大小显示音效包。&#10;&#10;在“关于”区域新增 GitHub 与 Telegram 快捷入口，方便查看更新、issues 与频道动态。</translation>
-        <translation locale="ja">見やすい復元差分とプロジェクトリンク: 復元の差分画面が20言語すべてに翻訳され、空の項目や不要な情報を非表示にし、音源パックもファイル名とサイズでわかりやすく表示します。&#10;&#10;「パッチについて」にGitHubとTelegramのバッジを追加し、更新やissues、チャンネルへすぐアクセスできるようになりました。</translation>
-        <translation locale="ko">깔끔한 복원 비교 및 프로젝트 링크: 백업 복원 차이 화면이 20개 언어로 번역되었으며 빈 항목과 불필요한 정보를 숨기고 사운드 팩을 파일 이름과 크기로 깔끔하게 표시합니다.&#10;&#10;정보 섹션에 업데이트, issues, 채널로 바로 이동하는 GitHub 및 Telegram 배지를 추가했습니다.</translation>
-        <translation locale="id">Pratinjau pemulihan rapi &amp; tautan proyek: Layar perbedaan pemulihan kini diterjemahkan ke semua 20 bahasa, menyembunyikan modul kosong, dan menampilkan paket suara dengan nama file dan ukuran yang jelas.&#10;&#10;Ditambahkan lencana GitHub dan Telegram langsung di bagian Tentang untuk akses cepat ke pembaruan, issues, dan saluran.</translation>
-        <translation locale="vi">Xem trước khôi phục gọn gàng &amp; liên kết: Màn hình đối chiếu khi khôi phục nay đã dịch đủ 20 ngôn ngữ, ẩn các mục trống và hiển thị gói âm thanh kèm tên tệp, dung lượng rõ ràng.&#10;&#10;Đã thêm thẻ GitHub và Telegram trong mục Giới thiệu để truy cập nhanh cập nhật, issues và kênh.</translation>
-        <translation locale="nl">Overzichtelijk herstel &amp; projectlinks: Het herstelverschillen-scherm is nu vertaald in alle 20 talen, verbergt lege modules en toont geluidspakketten met duidelijke bestandsnaam en grootte.&#10;&#10;Directe GitHub- en Telegram-badges toegevoegd onder Over voor snelle toegang tot updates, issues en het kanaal.</translation>
-        <translation locale="sw">Mwonekano safi wa kurejesha na viungo: Skrini ya tofauti za kurejesha sasa imetafsiriwa katika lugha zote 20, huficha sehemu tupu, na huonyesha vifurushi vya sauti kwa jina na ukubwa.&#10;&#10;Beji za GitHub na Telegram zimeongezwa kwenye sehemu ya Kuhusu kwa ufikiaji wa haraka wa masasisho, issues na chaneli.</translation>
+        <translation locale="en">Cleaner Restore Diff &amp; Project Links: The restore preview screen is now translated into all 20 languages, hides empty modules and technical clutter, and displays imported sound packs with clean file names and sizes.
+
+Added direct GitHub and Telegram badges in the About section for quick access to updates, issues, and the community channel.</translation>
+        <translation locale="ru">Чистый экран восстановления и ссылки проекта: Список различий при восстановлении бэкапа теперь переведён на все 20 языков, скрывает пустые разделы и технический шум, а звуковые паки показывает с понятным именем файла и размером.
+
+В раздел «О патчах» добавлены кликабельные бейджи GitHub и Telegram для быстрого перехода к обновлениям, issues и нашему каналу.</translation>
+        <translation locale="uk">Чистіший екран відновлення та посилання: Список відмінностей при відновленні бекапу тепер перекладено всіма 20 мовами, приховано порожні модулі та зайвий шум, а звукові пакети показують назву файлу й розмір.
+
+У розділ «Про патчі» додано клікабельні бейджі GitHub і Telegram для швидкого переходу до оновлень, issues і каналу.</translation>
+        <translation locale="es">Vista previa limpia y enlaces del proyecto: La pantalla de diferencias al restaurar ahora está traducida a los 20 idiomas, oculta módulos vacíos y ruido técnico, y muestra los paquetes de sonido con su nombre y tamaño.
+
+Se añadieron botones directos de GitHub y Telegram en la sección Acerca de para acceder rápido a actualizaciones, issues y al canal.</translation>
+        <translation locale="pt">Comparação limpa e links do projeto: A tela de diferenças da restauração agora está traduzida para os 20 idiomas, oculta módulos vazios e ruído técnico e exibe pacotes de som com nome e tamanho claros.
+
+Adicionados botões diretos do GitHub e Telegram na seção Sobre para acessar atualizações, issues e o canal.</translation>
+        <translation locale="de">Aufgeräumte Wiederherstellung &amp; Projekt-Links: Die Wiederherstellungs-Vorschau ist jetzt in alle 20 Sprachen übersetzt, blendet leere Module und technischen Ballast aus und zeigt Soundpakete mit Dateiname und Größe.
+
+Im Info-Bereich gibt es nun direkte GitHub- und Telegram-Kacheln für Updates, Issues und den Kanal.</translation>
+        <translation locale="fr">Aperçu de restauration épuré et liens: L'écran des différences lors de la restauration est désormais traduit dans les 20 langues, masque les modules vides et affiche les packs audio avec leur nom et taille.
+
+Ajout de badges GitHub et Telegram dans la section À propos pour accéder aux mises à jour, issues et au canal.</translation>
+        <translation locale="it">Anteprima ripristino pulita e link: La schermata delle differenze di ripristino è ora tradotta in tutte le 20 lingue, nasconde i moduli vuoti e mostra i pacchetti audio con nome e dimensione.
+
+Aggiunti i badge diretti GitHub e Telegram nella sezione Informazioni per aggiornamenti, issues e canale.</translation>
+        <translation locale="pl">Czytelniejszy podgląd kopii i linki projektu: Ekran różnic przy przywracaniu jest teraz przetłumaczony na wszystkie 20 języków, ukrywa puste moduły oraz szum i pokazuje pakiety dźwięków z nazwą pliku i rozmiarem.
+
+W sekcji O patchach dodano kafelki GitHub i Telegram z szybkim dostępem do aktualizacji, issues i kanału.</translation>
+        <translation locale="tr">Temiz yedek önizlemesi ve proje bağlantıları: Geri yükleme fark ekranı artık 20 dilin tamamına çevrildi, boş modülleri ve gereksiz satırları gizliyor, ses paketlerini ise temiz dosya adı ve boyutuyla gösteriyor.
+
+Hakkında bölümüne güncellemeler, issues ve kanal için doğrudan GitHub ve Telegram rozetleri eklendi.</translation>
+        <translation locale="ar">معاينة استعادة أنظف وروابط المشروع: تمت ترجمة شاشة الفروقات عند الاستعادة إلى جميع اللغات الـ 20، وإخفاء الوحدات الفارغة، وعرض حزم الصوت باسم الملف وحجمه بوضوح.
+
+تمت إضافة شارات GitHub وTelegram في قسم حول للوصول السريع إلى التحديثات وissues والقناة.</translation>
+        <translation locale="fa">نمای تمیزتر بازیابی و لینک‌های پروژه: صفحه تفاوت‌های بازیابی اکنون به هر ۲۰ زبان ترجمه شده، بخش‌های خالی را پنهان می‌کند و بسته‌های صدا را با نام فایل و حجم دقیق نشان می‌دهد.
+
+نشان‌های مستقیم GitHub و Telegram برای دسترسی سریع به به‌روزرسانی‌ها، issues و کانال به بخش درباره اضافه شد.</translation>
+        <translation locale="hi">साफ़ रीस्टोर पूर्वावलोकन और प्रोजेक्ट लिंक: रीस्टोर अंतर स्क्रीन अब सभी 20 भाषाओं में अनुवादित है, खाली मॉड्यूल और तकनीकी शोर छिपाती है, और साउंड पैक का साफ़ नाम व आकार दिखाती है।
+
+अपडेट, issues और चैनल के लिए परिचय अनुभाग में सीधे GitHub और Telegram बैज जोड़े गए हैं।</translation>
+        <translation locale="zh">更清爽的恢复对比与项目入口: 备份恢复差异界面现已完整翻译为 20 种语言，自动隐藏空模块与冗余技术项，并以清晰的文件名和大小显示音效包。
+
+在“关于”区域新增 GitHub 与 Telegram 快捷入口，方便查看更新、issues 与频道动态。</translation>
+        <translation locale="ja">見やすい復元差分とプロジェクトリンク: 復元の差分画面が20言語すべてに翻訳され、空の項目や不要な情報を非表示にし、音源パックもファイル名とサイズでわかりやすく表示します。
+
+「パッチについて」にGitHubとTelegramのバッジを追加し、更新やissues、チャンネルへすぐアクセスできるようになりました。</translation>
+        <translation locale="ko">깔끔한 복원 비교 및 프로젝트 링크: 백업 복원 차이 화면이 20개 언어로 번역되었으며 빈 항목과 불필요한 정보를 숨기고 사운드 팩을 파일 이름과 크기로 깔끔하게 표시합니다.
+
+정보 섹션에 업데이트, issues, 채널로 바로 이동하는 GitHub 및 Telegram 배지를 추가했습니다.</translation>
+        <translation locale="id">Pratinjau pemulihan rapi &amp; tautan proyek: Layar perbedaan pemulihan kini diterjemahkan ke semua 20 bahasa, menyembunyikan modul kosong, dan menampilkan paket suara dengan nama file dan ukuran yang jelas.
+
+Ditambahkan lencana GitHub dan Telegram langsung di bagian Tentang untuk akses cepat ke pembaruan, issues, dan saluran.</translation>
+        <translation locale="vi">Xem trước khôi phục gọn gàng &amp; liên kết: Màn hình đối chiếu khi khôi phục nay đã dịch đủ 20 ngôn ngữ, ẩn các mục trống và hiển thị gói âm thanh kèm tên tệp, dung lượng rõ ràng.
+
+Đã thêm thẻ GitHub và Telegram trong mục Giới thiệu để truy cập nhanh cập nhật, issues và kênh.</translation>
+        <translation locale="nl">Overzichtelijk herstel &amp; projectlinks: Het herstelverschillen-scherm is nu vertaald in alle 20 talen, verbergt lege modules en toont geluidspakketten met duidelijke bestandsnaam en grootte.
+
+Directe GitHub- en Telegram-badges toegevoegd onder Over voor snelle toegang tot updates, issues en het kanaal.</translation>
+        <translation locale="sw">Mwonekano safi wa kurejesha na viungo: Skrini ya tofauti za kurejesha sasa imetafsiriwa katika lugha zote 20, huficha sehemu tupu, na huonyesha vifurushi vya sauti kwa jina na ukubwa.
+
+Beji za GitHub na Telegram zimeongezwa kwenye sehemu ya Kuhusu kwa ufikiaji wa haraka wa masasisho, issues na chaneli.</translation>
     </string>
     <string name="gboard_patches_whats_new_v421_summary">
         <translation locale="en">Typing statistics, first-frame blur, RTL cursor and full backup</translation>
@@ -19579,26 +19779,66 @@ Tercihler &gt; Tuş basımında titreşim gücü.</translation>
         <translation locale="sw">Kutoka kwa mwandishi</translation>
     </string>
     <string name="gboard_patches_whats_new_author_body">
-        <translation locale="en">GboardSamsung is developed and maintained completely for free, on my own and in my spare time. I truly appreciate your understanding and patience.&#10;&#10;If you find a bug or want to suggest a new feature, the best place is GitHub Issues. Thank you for using GboardSamsung and helping make it better! 😊</translation>
-        <translation locale="ru">GboardSamsung разрабатывается и поддерживается полностью бесплатно, своими силами и в свободное время. Буду очень благодарен за понимание и терпение.&#10;&#10;Если вы нашли ошибку или хотите предложить новую функцию, лучше всего писать в Issues на GitHub. Спасибо, что пользуетесь GboardSamsung и помогаете делать его лучше! 😊</translation>
-        <translation locale="uk">GboardSamsung розробляється та підтримується повністю безкоштовно, власними силами та у вільний час. Буду дуже вдячний за розуміння і терпіння.&#10;&#10;Якщо ви знайшли помилку або хочете запропонувати нову функцію, найкраще писати в Issues на GitHub. Дякую, що користуєтесь GboardSamsung і допомагаєте робити його кращим! 😊</translation>
-        <translation locale="es">GboardSamsung se desarrolla y mantiene de forma totalmente gratuita, por mi cuenta y en mi tiempo libre. Agradezco mucho tu comprensión y paciencia.&#10;&#10;Si encuentras un error o quieres proponer una función, lo mejor es escribir en GitHub Issues. ¡Gracias por usar GboardSamsung y ayudar a mejorarlo! 😊</translation>
-        <translation locale="pt">GboardSamsung é desenvolvido e mantido totalmente de graça, por conta própria e no meu tempo livre. Agradeço muito pela compreensão e paciência.&#10;&#10;Se encontrar um erro ou quiser sugerir um recurso, o melhor lugar é o GitHub Issues. Obrigado por usar o GboardSamsung e ajudar a torná-lo melhor! 😊</translation>
-        <translation locale="de">GboardSamsung wird völlig kostenlos, eigenständig und in meiner Freizeit entwickelt und gepflegt. Vielen Dank für dein Verständnis und deine Geduld.&#10;&#10;Wenn du einen Fehler findest oder eine Funktion vorschlagen möchtest, nutze am besten GitHub Issues. Danke, dass du GboardSamsung nutzt! 😊</translation>
-        <translation locale="fr">GboardSamsung est développé et maintenu entièrement gratuitement, seul et sur mon temps libre. Merci beaucoup pour votre compréhension et votre patience.&#10;&#10;Si vous trouvez un bug ou souhaitez proposer une fonction, écrivez dans GitHub Issues. Merci d'utiliser GboardSamsung! 😊</translation>
-        <translation locale="it">GboardSamsung è sviluppato e mantenuto completamente gratis, da solo e nel mio tempo libero. Ti ringrazio molto per la comprensione e la pazienza.&#10;&#10;Se trovi un bug o vuoi proporre una funzione, scrivi su GitHub Issues. Grazie per usare GboardSamsung! 😊</translation>
-        <translation locale="pl">GboardSamsung jest rozwijany i utrzymywany całkowicie za darmo, samodzielnie i w wolnym czasie. Bardzo dziękuję za wyrozumiałość i cierpliwość.&#10;&#10;Jeśli znajdziesz błąd lub chcesz zaproponować nową funkcję, najlepiej napisać w GitHub Issues. Dziękuję za korzystanie z GboardSamsung! 😊</translation>
-        <translation locale="tr">GboardSamsung tamamen ücretsiz olarak, tek başıma ve boş zamanlarımda geliştirilip destekleniyor. Anlayışınız ve sabrınız için çok teşekkür ederim.&#10;&#10;Bir hata bulursanız veya yeni bir özellik önermek isterseniz GitHub Issues üzerinden yazabilirsiniz. GboardSamsung kullandığınız için teşekkürler! 😊</translation>
-        <translation locale="ar">يتم تطوير وصيانة GboardSamsung مجانا بالكامل وبجهد شخصي في وقت الفراغ. أقدر كثيرا تفهمك وصبرك.&#10;&#10;إذا وجدت خطأ أو أردت اقتراح ميزة جديدة، فأفضل مكان هو GitHub Issues. شكرا لاستخدامك GboardSamsung! 😊</translation>
-        <translation locale="fa">GboardSamsung به‌طور کامل رایگان، به‌تنهایی و در وقت آزاد توسعه و نگهداری می‌شود. از درک و شکیبایی شما بسیار سپاسگزارم.&#10;&#10;اگر خطایی پیدا کردید یا پیشنهادی دارید، بهترین جا GitHub Issues است. ممنون که از GboardSamsung استفاده می‌کنید! 😊</translation>
-        <translation locale="hi">GboardSamsung पूरी तरह से मुफ़्त, अकेले और मेरे खाली समय में विकसित व अनुरक्षित किया जाता है। आपकी समझ और धैर्य के लिए धन्यवाद।&#10;&#10;यदि आपको कोई बग मिले या कोई नई सुविधा सुझानी हो, तो GitHub Issues सबसे अच्छी जगह है। GboardSamsung उपयोग करने के लिए धन्यवाद! 😊</translation>
-        <translation locale="zh">GboardSamsung 完全免费，由我利用业余时间独立开发和维护，非常感谢你的理解与耐心。&#10;&#10;如果你发现了问题或想提出新功能建议，欢迎在 GitHub Issues 留言。感谢你使用 GboardSamsung 并帮助它变得更好！😊</translation>
-        <translation locale="ja">GboardSamsungは完全に無料で、個人の空き時間に開発・保守しています。ご理解とご協力に感謝します。&#10;&#10;不具合の報告や新機能の提案はGitHub Issuesへお寄せください。GboardSamsungをご利用いただきありがとうございます！😊</translation>
-        <translation locale="ko">GboardSamsung은 완전히 무료로, 개인 여가 시간에 혼자 개발하고 유지보수하고 있습니다. 이해와 인내에 깊이 감사드립니다.&#10;&#10;버그를 찾았거나 새 기능을 제안하고 싶다면 GitHub Issues에 남겨주세요. GboardSamsung을 사용해 주셔서 감사합니다! 😊</translation>
-        <translation locale="id">GboardSamsung dikembangkan dan dikelola sepenuhnya gratis, sendiri, dan di waktu luang saya. Terima kasih banyak atas pengertian dan kesabarannya.&#10;&#10;Jika menemukan bug atau ingin mengusulkan fitur baru, silakan tulis di GitHub Issues. Terima kasih telah menggunakan GboardSamsung! 😊</translation>
-        <translation locale="vi">GboardSamsung được phát triển và duy trì hoàn toàn miễn phí, một mình và vào thời gian rảnh. Tôi rất cảm kích sự thông cảm và kiên nhẫn của bạn.&#10;&#10;Nếu gặp lỗi hoặc muốn đề xuất tính năng mới, hãy gửi vào GitHub Issues. Cảm ơn bạn đã sử dụng GboardSamsung! 😊</translation>
-        <translation locale="nl">GboardSamsung wordt volledig gratis, zelfstandig en in mijn vrije tijd ontwikkeld en onderhouden. Heel erg bedankt voor je begrip en geduld.&#10;&#10;Als je een fout vindt of een functie wilt voorstellen, plaats die dan op GitHub Issues. Bedankt voor het gebruiken van GboardSamsung! 😊</translation>
-        <translation locale="sw">GboardSamsung hutengenezwa na kudumishwa bure kabisa, peke yangu na kwa muda wangu wa ziada. Nashukuru sana kwa uelewa na uvumilivu wako.&#10;&#10;Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Issues. Asante kwa kutumia GboardSamsung! 😊</translation>
+        <translation locale="en">GboardSamsung is developed and maintained completely for free, on my own and in my spare time. I truly appreciate your understanding and patience.
+
+If you find a bug or want to suggest a new feature, the best place is GitHub Issues. Thank you for using GboardSamsung and helping make it better! 😊</translation>
+        <translation locale="ru">GboardSamsung разрабатывается и поддерживается полностью бесплатно, своими силами и в свободное время. Буду очень благодарен за понимание и терпение.
+
+Если вы нашли ошибку или хотите предложить новую функцию, лучше всего писать в Issues на GitHub. Спасибо, что пользуетесь GboardSamsung и помогаете делать его лучше! 😊</translation>
+        <translation locale="uk">GboardSamsung розробляється та підтримується повністю безкоштовно, власними силами та у вільний час. Буду дуже вдячний за розуміння і терпіння.
+
+Якщо ви знайшли помилку або хочете запропонувати нову функцію, найкраще писати в Issues на GitHub. Дякую, що користуєтесь GboardSamsung і допомагаєте робити його кращим! 😊</translation>
+        <translation locale="es">GboardSamsung se desarrolla y mantiene de forma totalmente gratuita, por mi cuenta y en mi tiempo libre. Agradezco mucho tu comprensión y paciencia.
+
+Si encuentras un error o quieres proponer una función, lo mejor es escribir en GitHub Issues. ¡Gracias por usar GboardSamsung y ayudar a mejorarlo! 😊</translation>
+        <translation locale="pt">GboardSamsung é desenvolvido e mantido totalmente de graça, por conta própria e no meu tempo livre. Agradeço muito pela compreensão e paciência.
+
+Se encontrar um erro ou quiser sugerir um recurso, o melhor lugar é o GitHub Issues. Obrigado por usar o GboardSamsung e ajudar a torná-lo melhor! 😊</translation>
+        <translation locale="de">GboardSamsung wird völlig kostenlos, eigenständig und in meiner Freizeit entwickelt und gepflegt. Vielen Dank für dein Verständnis und deine Geduld.
+
+Wenn du einen Fehler findest oder eine Funktion vorschlagen möchtest, nutze am besten GitHub Issues. Danke, dass du GboardSamsung nutzt! 😊</translation>
+        <translation locale="fr">GboardSamsung est développé et maintenu entièrement gratuitement, seul et sur mon temps libre. Merci beaucoup pour votre compréhension et votre patience.
+
+Si vous trouvez un bug ou souhaitez proposer une fonction, écrivez dans GitHub Issues. Merci d'utiliser GboardSamsung! 😊</translation>
+        <translation locale="it">GboardSamsung è sviluppato e mantenuto completamente gratis, da solo e nel mio tempo libero. Ti ringrazio molto per la comprensione e la pazienza.
+
+Se trovi un bug o vuoi proporre una funzione, scrivi su GitHub Issues. Grazie per usare GboardSamsung! 😊</translation>
+        <translation locale="pl">GboardSamsung jest rozwijany i utrzymywany całkowicie za darmo, samodzielnie i w wolnym czasie. Bardzo dziękuję za wyrozumiałość i cierpliwość.
+
+Jeśli znajdziesz błąd lub chcesz zaproponować nową funkcję, najlepiej napisać w GitHub Issues. Dziękuję za korzystanie z GboardSamsung! 😊</translation>
+        <translation locale="tr">GboardSamsung tamamen ücretsiz olarak, tek başıma ve boş zamanlarımda geliştirilip destekleniyor. Anlayışınız ve sabrınız için çok teşekkür ederim.
+
+Bir hata bulursanız veya yeni bir özellik önermek isterseniz GitHub Issues üzerinden yazabilirsiniz. GboardSamsung kullandığınız için teşekkürler! 😊</translation>
+        <translation locale="ar">يتم تطوير وصيانة GboardSamsung مجانا بالكامل وبجهد شخصي في وقت الفراغ. أقدر كثيرا تفهمك وصبرك.
+
+إذا وجدت خطأ أو أردت اقتراح ميزة جديدة، فأفضل مكان هو GitHub Issues. شكرا لاستخدامك GboardSamsung! 😊</translation>
+        <translation locale="fa">GboardSamsung به‌طور کامل رایگان، به‌تنهایی و در وقت آزاد توسعه و نگهداری می‌شود. از درک و شکیبایی شما بسیار سپاسگزارم.
+
+اگر خطایی پیدا کردید یا پیشنهادی دارید، بهترین جا GitHub Issues است. ممنون که از GboardSamsung استفاده می‌کنید! 😊</translation>
+        <translation locale="hi">GboardSamsung पूरी तरह से मुफ़्त, अकेले और मेरे खाली समय में विकसित व अनुरक्षित किया जाता है। आपकी समझ और धैर्य के लिए धन्यवाद।
+
+यदि आपको कोई बग मिले या कोई नई सुविधा सुझानी हो, तो GitHub Issues सबसे अच्छी जगह है। GboardSamsung उपयोग करने के लिए धन्यवाद! 😊</translation>
+        <translation locale="zh">GboardSamsung 完全免费，由我利用业余时间独立开发和维护，非常感谢你的理解与耐心。
+
+如果你发现了问题或想提出新功能建议，欢迎在 GitHub Issues 留言。感谢你使用 GboardSamsung 并帮助它变得更好！😊</translation>
+        <translation locale="ja">GboardSamsungは完全に無料で、個人の空き時間に開発・保守しています。ご理解とご協力に感謝します。
+
+不具合の報告や新機能の提案はGitHub Issuesへお寄せください。GboardSamsungをご利用いただきありがとうございます！😊</translation>
+        <translation locale="ko">GboardSamsung은 완전히 무료로, 개인 여가 시간에 혼자 개발하고 유지보수하고 있습니다. 이해와 인내에 깊이 감사드립니다.
+
+버그를 찾았거나 새 기능을 제안하고 싶다면 GitHub Issues에 남겨주세요. GboardSamsung을 사용해 주셔서 감사합니다! 😊</translation>
+        <translation locale="id">GboardSamsung dikembangkan dan dikelola sepenuhnya gratis, sendiri, dan di waktu luang saya. Terima kasih banyak atas pengertian dan kesabarannya.
+
+Jika menemukan bug atau ingin mengusulkan fitur baru, silakan tulis di GitHub Issues. Terima kasih telah menggunakan GboardSamsung! 😊</translation>
+        <translation locale="vi">GboardSamsung được phát triển và duy trì hoàn toàn miễn phí, một mình và vào thời gian rảnh. Tôi rất cảm kích sự thông cảm và kiên nhẫn của bạn.
+
+Nếu gặp lỗi hoặc muốn đề xuất tính năng mới, hãy gửi vào GitHub Issues. Cảm ơn bạn đã sử dụng GboardSamsung! 😊</translation>
+        <translation locale="nl">GboardSamsung wordt volledig gratis, zelfstandig en in mijn vrije tijd ontwikkeld en onderhouden. Heel erg bedankt voor je begrip en geduld.
+
+Als je een fout vindt of een functie wilt voorstellen, plaats die dan op GitHub Issues. Bedankt voor het gebruiken van GboardSamsung! 😊</translation>
+        <translation locale="sw">GboardSamsung hutengenezwa na kudumishwa bure kabisa, peke yangu na kwa muda wangu wa ziada. Nashukuru sana kwa uelewa na uvumilivu wako.
+
+Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Issues. Asante kwa kutumia GboardSamsung! 😊</translation>
     </string>
     <string name="gboard_patches_autofill_title">
         <translation locale="en">Autofill toolbar button</translation>
@@ -20787,5 +21027,995 @@ Tercihler &gt; Tuş basımında titreşim gücü.</translation>
         <translation locale="vi">Chữ Devanagari</translation>
         <translation locale="nl">Devanagari</translation>
         <translation locale="sw">Kidevanagari</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_title">
+        <translation locale="en">G logo</translation>
+        <translation locale="ru">Логотип G</translation>
+        <translation locale="uk">Логотип G</translation>
+        <translation locale="es">Logo G</translation>
+        <translation locale="pt">Logotipo G</translation>
+        <translation locale="de">G-Logo</translation>
+        <translation locale="fr">Logo G</translation>
+        <translation locale="it">Logo G</translation>
+        <translation locale="pl">Logo G</translation>
+        <translation locale="tr">G logosu</translation>
+        <translation locale="ar">شعار G</translation>
+        <translation locale="fa">لوگوی G</translation>
+        <translation locale="hi">G लोगो</translation>
+        <translation locale="zh">G 图标</translation>
+        <translation locale="ja">G ロゴ</translation>
+        <translation locale="ko">G 로고</translation>
+        <translation locale="id">Logo G</translation>
+        <translation locale="vi">Logo chữ G</translation>
+        <translation locale="nl">G-logo</translation>
+        <translation locale="sw">Nembo ya G</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_summary">
+        <translation locale="en">Show an icon instead of the language name on the spacebar</translation>
+        <translation locale="ru">Показывать значок вместо названия языка на клавише пробела</translation>
+        <translation locale="uk">Показувати значок замість назви мови на пробілі</translation>
+        <translation locale="es">Muestra un ícono en lugar del nombre del idioma en la barra espaciadora</translation>
+        <translation locale="pt">Mostra um ícone em vez do nome do idioma na barra de espaço</translation>
+        <translation locale="de">Ein Symbol anstelle des Sprachnamens auf der Leertaste anzeigen</translation>
+        <translation locale="fr">Afficher une icône au lieu du nom de la langue sur la barre d\'espace</translation>
+        <translation locale="it">Mostra un'icona al posto del nome della lingua sulla barra spaziatrice</translation>
+        <translation locale="pl">Pokazuj ikonę zamiast nazwy języka na spacji</translation>
+        <translation locale="tr">Boşluk tuşunda dil adı yerine bir simge gösterin</translation>
+        <translation locale="ar">إظهار أيقونة بدلاً من اسم اللغة على شريط المسافة</translation>
+        <translation locale="fa">نمایش یک آیکون به جای نام زبان روی کلید فاصله</translation>
+        <translation locale="hi">स्पेसबार पर भाषा के नाम के बजाय एक आइकन दिखाएं</translation>
+        <translation locale="zh">在空格键上显示图标，替代语言名称</translation>
+        <translation locale="ja">スペースキーに言語名の代わりにアイコンを表示します</translation>
+        <translation locale="ko">스페이스바에 언어 이름 대신 아이콘을 표시합니다</translation>
+        <translation locale="id">Tampilkan ikon alih-alih nama bahasa di tombol spasi</translation>
+        <translation locale="vi">Hiển thị biểu tượng thay cho tên ngôn ngữ trên phím cách</translation>
+        <translation locale="nl">Een pictogram tonen in plaats van de taalnaam op de spatiebalk</translation>
+        <translation locale="sw">Onyesha aikoni badala ya jina la lugha kwenye kitufe cha nafasi</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_section_appearance">
+        <translation locale="en">Appearance</translation>
+        <translation locale="ru">Внешний вид</translation>
+        <translation locale="uk">Зовнішній вигляд</translation>
+        <translation locale="es">Apariencia</translation>
+        <translation locale="pt">Aparência</translation>
+        <translation locale="de">Darstellung</translation>
+        <translation locale="fr">Apparence</translation>
+        <translation locale="it">Aspetto</translation>
+        <translation locale="pl">Wygląd</translation>
+        <translation locale="tr">Görünüm</translation>
+        <translation locale="ar">المظهر</translation>
+        <translation locale="fa">ظاهر</translation>
+        <translation locale="hi">दिखावट</translation>
+        <translation locale="zh">外观</translation>
+        <translation locale="ja">外観</translation>
+        <translation locale="ko">외관</translation>
+        <translation locale="id">Tampilan</translation>
+        <translation locale="vi">Giao diện</translation>
+        <translation locale="nl">Uiterlijk</translation>
+        <translation locale="sw">Mwonekano</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_icon_title">
+        <translation locale="en">Spacebar icon</translation>
+        <translation locale="ru">Значок на пробеле</translation>
+        <translation locale="uk">Значок на пробілі</translation>
+        <translation locale="es">Ícono de la barra espaciadora</translation>
+        <translation locale="pt">Ícone da barra de espaço</translation>
+        <translation locale="de">Leertasten-Symbol</translation>
+        <translation locale="fr">Icône de la barre d\'espace</translation>
+        <translation locale="it">Icona barra spaziatrice</translation>
+        <translation locale="pl">Ikona spacji</translation>
+        <translation locale="tr">Boşluk tuşu simgesi</translation>
+        <translation locale="ar">أيقونة شريط المسافة</translation>
+        <translation locale="fa">آیکون کلید فاصله</translation>
+        <translation locale="hi">स्पेसबार आइकन</translation>
+        <translation locale="zh">空格键图标</translation>
+        <translation locale="ja">スペースキーアイコン</translation>
+        <translation locale="ko">스페이스바 아이콘</translation>
+        <translation locale="id">Ikon tombol spasi</translation>
+        <translation locale="vi">Biểu tượng phím cách</translation>
+        <translation locale="nl">Spatiebalkpictogram</translation>
+        <translation locale="sw">Aikoni ya kitufe cha nafasi</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_icon_summary">
+        <translation locale="en">Choose the icon shown on the spacebar</translation>
+        <translation locale="ru">Выберите значок, отображаемый на клавише пробела</translation>
+        <translation locale="uk">Виберіть значок для відображення на пробілі</translation>
+        <translation locale="es">Elige el ícono que se muestra en la barra espaciadora</translation>
+        <translation locale="pt">Escolha o ícone exibido na barra de espaço</translation>
+        <translation locale="de">Wähle das auf der Leertaste angezeigte Symbol</translation>
+        <translation locale="fr">Choisissez l\'icône affichée sur la barre d\'espace</translation>
+        <translation locale="it">Scegli l'icona mostrata sulla barra spaziatrice</translation>
+        <translation locale="pl">Wybierz ikonę wyświetlaną na spacji</translation>
+        <translation locale="tr">Boşluk tuşunda gösterilen simgeyi seçin</translation>
+        <translation locale="ar">اختر الأيقونة المعروضة على شريط المسافة</translation>
+        <translation locale="fa">آیکون نمایش داده شده روی کلید فاصله را انتخاب کنید</translation>
+        <translation locale="hi">स्पेसबार पर दिखने वाला आइकन चुनें</translation>
+        <translation locale="zh">选择空格键上显示的图标</translation>
+        <translation locale="ja">スペースキーに表示するアイコンを選択します</translation>
+        <translation locale="ko">스페이스바에 표시할 아이콘을 선택합니다</translation>
+        <translation locale="id">Pilih ikon yang ditampilkan di tombol spasi</translation>
+        <translation locale="vi">Chọn biểu tượng hiển thị trên phím cách</translation>
+        <translation locale="nl">Kies het pictogram dat op de spatiebalk wordt getoond</translation>
+        <translation locale="sw">Chagua aikoni inayoonyeshwa kwenye kitufe cha nafasi</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_icon_dialog_title">
+        <translation locale="en">Spacebar icon</translation>
+        <translation locale="ru">Значок на пробеле</translation>
+        <translation locale="uk">Значок на пробілі</translation>
+        <translation locale="es">Ícono de la barra espaciadora</translation>
+        <translation locale="pt">Ícone da barra de espaço</translation>
+        <translation locale="de">Leertasten-Symbol</translation>
+        <translation locale="fr">Icône de la barre d\'espace</translation>
+        <translation locale="it">Icona barra spaziatrice</translation>
+        <translation locale="pl">Ikona spacji</translation>
+        <translation locale="tr">Boşluk tuşu simgesi</translation>
+        <translation locale="ar">أيقونة شريط المسافة</translation>
+        <translation locale="fa">آیکون کلید فاصله</translation>
+        <translation locale="hi">स्पेसबार आइकन</translation>
+        <translation locale="zh">空格键图标</translation>
+        <translation locale="ja">スペースキーアイコン</translation>
+        <translation locale="ko">스페이스바 아이콘</translation>
+        <translation locale="id">Ikon tombol spasi</translation>
+        <translation locale="vi">Biểu tượng phím cách</translation>
+        <translation locale="nl">Spatiebalkpictogram</translation>
+        <translation locale="sw">Aikoni ya kitufe cha nafasi</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_icon_google_g">
+        <translation locale="en">Google G</translation>
+        <translation locale="ru">Google G</translation>
+        <translation locale="uk">Google G</translation>
+        <translation locale="es">Google G</translation>
+        <translation locale="pt">Google G</translation>
+        <translation locale="de">Google G</translation>
+        <translation locale="fr">Google G</translation>
+        <translation locale="it">Google G</translation>
+        <translation locale="pl">Google G</translation>
+        <translation locale="tr">Google G</translation>
+        <translation locale="ar">Google G</translation>
+        <translation locale="fa">Google G</translation>
+        <translation locale="hi">Google G</translation>
+        <translation locale="zh">Google G</translation>
+        <translation locale="ja">Google G</translation>
+        <translation locale="ko">Google G</translation>
+        <translation locale="id">Google G</translation>
+        <translation locale="vi">Google G</translation>
+        <translation locale="nl">Google G</translation>
+        <translation locale="sw">Google G</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_icon_heart">
+        <translation locale="en">Heart</translation>
+        <translation locale="ru">Сердце</translation>
+        <translation locale="uk">Серце</translation>
+        <translation locale="es">Corazón</translation>
+        <translation locale="pt">Coração</translation>
+        <translation locale="de">Herz</translation>
+        <translation locale="fr">Cœur</translation>
+        <translation locale="it">Cuore</translation>
+        <translation locale="pl">Serce</translation>
+        <translation locale="tr">Kalp</translation>
+        <translation locale="ar">قلب</translation>
+        <translation locale="fa">قلب</translation>
+        <translation locale="hi">दिल</translation>
+        <translation locale="zh">爱心</translation>
+        <translation locale="ja">ハート</translation>
+        <translation locale="ko">하트</translation>
+        <translation locale="id">Hati</translation>
+        <translation locale="vi">Trái tim</translation>
+        <translation locale="nl">Hart</translation>
+        <translation locale="sw">Moyo</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_icon_emoji">
+        <translation locale="en">Emoji</translation>
+        <translation locale="ru">Эмодзи</translation>
+        <translation locale="uk">Емодзі</translation>
+        <translation locale="es">Emoji</translation>
+        <translation locale="pt">Emoji</translation>
+        <translation locale="de">Emoji</translation>
+        <translation locale="fr">Émoji</translation>
+        <translation locale="it">Emoji</translation>
+        <translation locale="pl">Emoji</translation>
+        <translation locale="tr">Emoji</translation>
+        <translation locale="ar">إيموجي</translation>
+        <translation locale="fa">ایموجی</translation>
+        <translation locale="hi">इमोजी</translation>
+        <translation locale="zh">表情符号</translation>
+        <translation locale="ja">絵文字</translation>
+        <translation locale="ko">이모티콘</translation>
+        <translation locale="id">Emoji</translation>
+        <translation locale="vi">Biểu tượng cảm xúc</translation>
+        <translation locale="nl">Emoji</translation>
+        <translation locale="sw">Emoji</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_title">
+        <translation locale="en">Logo color</translation>
+        <translation locale="ru">Цвет логотипа</translation>
+        <translation locale="uk">Колір логотипа</translation>
+        <translation locale="es">Color del logo</translation>
+        <translation locale="pt">Cor do logotipo</translation>
+        <translation locale="de">Logofarbe</translation>
+        <translation locale="fr">Couleur du logo</translation>
+        <translation locale="it">Colore logo</translation>
+        <translation locale="pl">Kolor logo</translation>
+        <translation locale="tr">Logo rengi</translation>
+        <translation locale="ar">لون الشعار</translation>
+        <translation locale="fa">رنگ لوگو</translation>
+        <translation locale="hi">लोगो का रंग</translation>
+        <translation locale="zh">图标颜色</translation>
+        <translation locale="ja">ロゴの色</translation>
+        <translation locale="ko">로고 색상</translation>
+        <translation locale="id">Warna logo</translation>
+        <translation locale="vi">Màu logo</translation>
+        <translation locale="nl">Logokleur</translation>
+        <translation locale="sw">Rangi ya nembo</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_summary">
+        <translation locale="en">Use the original icon color or choose a fixed color</translation>
+        <translation locale="ru">Использовать исходный цвет значка или выбрать фиксированный</translation>
+        <translation locale="uk">Використовувати вихідний колір або вибрати фіксований</translation>
+        <translation locale="es">Usa el color original del ícono o elige un color fijo</translation>
+        <translation locale="pt">Use a cor original do ícone ou escolha uma cor fixa</translation>
+        <translation locale="de">Originalfarbe des Symbols verwenden oder eine feste Farbe wählen</translation>
+        <translation locale="fr">Utiliser la couleur d\'origine de l\'icône ou choisir une couleur fixe</translation>
+        <translation locale="it">Usa il colore originale dell'icona o scegli un colore fisso</translation>
+        <translation locale="pl">Użyj oryginalnego koloru ikony lub wybierz stały kolor</translation>
+        <translation locale="tr">Orijinal simge rengini kullanın veya sabit bir renk seçin</translation>
+        <translation locale="ar">استخدام لون الأيقونة الأصلي أو اختيار لون ثابت</translation>
+        <translation locale="fa">استفاده از رنگ اصلی آیکون یا انتخاب یک رنگ ثابت</translation>
+        <translation locale="hi">आइकन का मूल रंग उपयोग करें या कोई निश्चित रंग चुनें</translation>
+        <translation locale="zh">使用图标原色或选择固定颜色</translation>
+        <translation locale="ja">元のアイコン色を使用するか、固定色を選択します</translation>
+        <translation locale="ko">원본 아이콘 색상을 사용하거나 고정 색상을 선택합니다</translation>
+        <translation locale="id">Gunakan warna ikon asli atau pilih warna tetap</translation>
+        <translation locale="vi">Dùng màu gốc của biểu tượng hoặc chọn một màu cố định</translation>
+        <translation locale="nl">Gebruik de oorspronkelijke pictogramkleur of kies een vaste kleur</translation>
+        <translation locale="sw">Tumia rangi halisi ya aikoni au chagua rangi maalum</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_dialog_title">
+        <translation locale="en">Logo color</translation>
+        <translation locale="ru">Цвет логотипа</translation>
+        <translation locale="uk">Колір логотипа</translation>
+        <translation locale="es">Color del logo</translation>
+        <translation locale="pt">Cor do logotipo</translation>
+        <translation locale="de">Logofarbe</translation>
+        <translation locale="fr">Couleur du logo</translation>
+        <translation locale="it">Colore logo</translation>
+        <translation locale="pl">Kolor logo</translation>
+        <translation locale="tr">Logo rengi</translation>
+        <translation locale="ar">لون الشعار</translation>
+        <translation locale="fa">رنگ لوگو</translation>
+        <translation locale="hi">लोगो का रंग</translation>
+        <translation locale="zh">图标颜色</translation>
+        <translation locale="ja">ロゴの色</translation>
+        <translation locale="ko">로고 색상</translation>
+        <translation locale="id">Warna logo</translation>
+        <translation locale="vi">Màu logo</translation>
+        <translation locale="nl">Logokleur</translation>
+        <translation locale="sw">Rangi ya nembo</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_automatic">
+        <translation locale="en">Automatic</translation>
+        <translation locale="ru">Автоматически</translation>
+        <translation locale="uk">Автоматично</translation>
+        <translation locale="es">Automático</translation>
+        <translation locale="pt">Automática</translation>
+        <translation locale="de">Automatisch</translation>
+        <translation locale="fr">Automatique</translation>
+        <translation locale="it">Automatico</translation>
+        <translation locale="pl">Automatycznie</translation>
+        <translation locale="tr">Otomatik</translation>
+        <translation locale="ar">تلقائي</translation>
+        <translation locale="fa">خودکار</translation>
+        <translation locale="hi">स्वचालित</translation>
+        <translation locale="zh">自动</translation>
+        <translation locale="ja">自動</translation>
+        <translation locale="ko">자동</translation>
+        <translation locale="id">Otomatis</translation>
+        <translation locale="vi">Tự động</translation>
+        <translation locale="nl">Automatisch</translation>
+        <translation locale="sw">Kiotomatiki</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_automatic_summary">
+        <translation locale="en">Original icon color</translation>
+        <translation locale="ru">Исходный цвет значка</translation>
+        <translation locale="uk">Вихідний колір значка</translation>
+        <translation locale="es">Color original del ícono</translation>
+        <translation locale="pt">Cor original do ícone</translation>
+        <translation locale="de">Originalfarbe des Symbols</translation>
+        <translation locale="fr">Couleur d\'origine de l\'icône</translation>
+        <translation locale="it">Colore originale icona</translation>
+        <translation locale="pl">Oryginalny kolor ikony</translation>
+        <translation locale="tr">Orijinal simge rengi</translation>
+        <translation locale="ar">لون الأيقونة الأصلي</translation>
+        <translation locale="fa">رنگ اصلی آیکون</translation>
+        <translation locale="hi">आइकन का मूल रंग</translation>
+        <translation locale="zh">图标原色</translation>
+        <translation locale="ja">元のアイコン色</translation>
+        <translation locale="ko">원본 아이콘 색상</translation>
+        <translation locale="id">Warna ikon asli</translation>
+        <translation locale="vi">Màu gốc của biểu tượng</translation>
+        <translation locale="nl">Oorspronkelijke pictogramkleur</translation>
+        <translation locale="sw">Rangi halisi ya aikoni</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_google_blue">
+        <translation locale="en">Google Blue</translation>
+        <translation locale="ru">Синий Google</translation>
+        <translation locale="uk">Синій Google</translation>
+        <translation locale="es">Azul de Google</translation>
+        <translation locale="pt">Azul Google</translation>
+        <translation locale="de">Google-Blau</translation>
+        <translation locale="fr">Bleu Google</translation>
+        <translation locale="it">Blu Google</translation>
+        <translation locale="pl">Niebieski Google</translation>
+        <translation locale="tr">Google Mavisi</translation>
+        <translation locale="ar">أزرق Google</translation>
+        <translation locale="fa">آبی Google</translation>
+        <translation locale="hi">Google नीला</translation>
+        <translation locale="zh">Google 蓝</translation>
+        <translation locale="ja">Google ブルー</translation>
+        <translation locale="ko">Google 블루</translation>
+        <translation locale="id">Biru Google</translation>
+        <translation locale="vi">Xanh dương Google</translation>
+        <translation locale="nl">Google Blauw</translation>
+        <translation locale="sw">Bluu ya Google</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_google_red">
+        <translation locale="en">Google Red</translation>
+        <translation locale="ru">Красный Google</translation>
+        <translation locale="uk">Червоний Google</translation>
+        <translation locale="es">Rojo de Google</translation>
+        <translation locale="pt">Vermelho Google</translation>
+        <translation locale="de">Google-Rot</translation>
+        <translation locale="fr">Rouge Google</translation>
+        <translation locale="it">Rosso Google</translation>
+        <translation locale="pl">Czerwony Google</translation>
+        <translation locale="tr">Google Kırmızısı</translation>
+        <translation locale="ar">أحمر Google</translation>
+        <translation locale="fa">قرمز Google</translation>
+        <translation locale="hi">Google लाल</translation>
+        <translation locale="zh">Google 红</translation>
+        <translation locale="ja">Google レッド</translation>
+        <translation locale="ko">Google 레드</translation>
+        <translation locale="id">Merah Google</translation>
+        <translation locale="vi">Đỏ Google</translation>
+        <translation locale="nl">Google Rood</translation>
+        <translation locale="sw">Nyekundu ya Google</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_google_yellow">
+        <translation locale="en">Google Yellow</translation>
+        <translation locale="ru">Жёлтый Google</translation>
+        <translation locale="uk">Жовтий Google</translation>
+        <translation locale="es">Amarillo de Google</translation>
+        <translation locale="pt">Amarelo Google</translation>
+        <translation locale="de">Google-Gelb</translation>
+        <translation locale="fr">Jaune Google</translation>
+        <translation locale="it">Giallo Google</translation>
+        <translation locale="pl">Żółty Google</translation>
+        <translation locale="tr">Google Sarısı</translation>
+        <translation locale="ar">أصفر Google</translation>
+        <translation locale="fa">زرد Google</translation>
+        <translation locale="hi">Google पीला</translation>
+        <translation locale="zh">Google 黄</translation>
+        <translation locale="ja">Google イエロー</translation>
+        <translation locale="ko">Google 옐로</translation>
+        <translation locale="id">Kuning Google</translation>
+        <translation locale="vi">Vàng Google</translation>
+        <translation locale="nl">Google Geel</translation>
+        <translation locale="sw">Njano ya Google</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_google_green">
+        <translation locale="en">Google Green</translation>
+        <translation locale="ru">Зелёный Google</translation>
+        <translation locale="uk">Зелений Google</translation>
+        <translation locale="es">Verde de Google</translation>
+        <translation locale="pt">Verde Google</translation>
+        <translation locale="de">Google-Grün</translation>
+        <translation locale="fr">Vert Google</translation>
+        <translation locale="it">Verde Google</translation>
+        <translation locale="pl">Zielony Google</translation>
+        <translation locale="tr">Google Yeşili</translation>
+        <translation locale="ar">أخضر Google</translation>
+        <translation locale="fa">سبز Google</translation>
+        <translation locale="hi">Google हरा</translation>
+        <translation locale="zh">Google 绿</translation>
+        <translation locale="ja">Google グリーン</translation>
+        <translation locale="ko">Google 그린</translation>
+        <translation locale="id">Hijau Google</translation>
+        <translation locale="vi">Xanh lá Google</translation>
+        <translation locale="nl">Google Groen</translation>
+        <translation locale="sw">Kijani ya Google</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_black">
+        <translation locale="en">Black</translation>
+        <translation locale="ru">Чёрный</translation>
+        <translation locale="uk">Чорний</translation>
+        <translation locale="es">Negro</translation>
+        <translation locale="pt">Preto</translation>
+        <translation locale="de">Schwarz</translation>
+        <translation locale="fr">Noir</translation>
+        <translation locale="it">Nero</translation>
+        <translation locale="pl">Czarny</translation>
+        <translation locale="tr">Siyah</translation>
+        <translation locale="ar">أسود</translation>
+        <translation locale="fa">سیاه</translation>
+        <translation locale="hi">काला</translation>
+        <translation locale="zh">黑色</translation>
+        <translation locale="ja">黒</translation>
+        <translation locale="ko">검정</translation>
+        <translation locale="id">Hitam</translation>
+        <translation locale="vi">Đen</translation>
+        <translation locale="nl">Zwart</translation>
+        <translation locale="sw">Nyeusi</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_white">
+        <translation locale="en">White</translation>
+        <translation locale="ru">Белый</translation>
+        <translation locale="uk">Білий</translation>
+        <translation locale="es">Blanco</translation>
+        <translation locale="pt">Branco</translation>
+        <translation locale="de">Weiß</translation>
+        <translation locale="fr">Blanc</translation>
+        <translation locale="it">Bianco</translation>
+        <translation locale="pl">Biały</translation>
+        <translation locale="tr">Beyaz</translation>
+        <translation locale="ar">أبيض</translation>
+        <translation locale="fa">سفید</translation>
+        <translation locale="hi">सफ़ेद</translation>
+        <translation locale="zh">白色</translation>
+        <translation locale="ja">白</translation>
+        <translation locale="ko">흰색</translation>
+        <translation locale="id">Putih</translation>
+        <translation locale="vi">Trắng</translation>
+        <translation locale="nl">Wit</translation>
+        <translation locale="sw">Nyeupe</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_custom">
+        <translation locale="en">Custom</translation>
+        <translation locale="ru">Свой</translation>
+        <translation locale="uk">Власний</translation>
+        <translation locale="es">Personalizado</translation>
+        <translation locale="pt">Personalizada</translation>
+        <translation locale="de">Benutzerdefiniert</translation>
+        <translation locale="fr">Personnalisée</translation>
+        <translation locale="it">Personalizzato</translation>
+        <translation locale="pl">Własny</translation>
+        <translation locale="tr">Özel</translation>
+        <translation locale="ar">مخصص</translation>
+        <translation locale="fa">سفارشی</translation>
+        <translation locale="hi">कस्टम</translation>
+        <translation locale="zh">自定义</translation>
+        <translation locale="ja">カスタム</translation>
+        <translation locale="ko">사용자 지정</translation>
+        <translation locale="id">Kustom</translation>
+        <translation locale="vi">Tùy chỉnh</translation>
+        <translation locale="nl">Aangepast</translation>
+        <translation locale="sw">Maalum</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_opacity">
+        <translation locale="en">Opacity</translation>
+        <translation locale="ru">Непрозрачность</translation>
+        <translation locale="uk">Непрозорість</translation>
+        <translation locale="es">Opacidad</translation>
+        <translation locale="pt">Opacidade</translation>
+        <translation locale="de">Deckkraft</translation>
+        <translation locale="fr">Opacité</translation>
+        <translation locale="it">Opacità</translation>
+        <translation locale="pl">Krycie</translation>
+        <translation locale="tr">Opaklık</translation>
+        <translation locale="ar">الشفافية</translation>
+        <translation locale="fa">شفافیت</translation>
+        <translation locale="hi">अपारदर्शिता</translation>
+        <translation locale="zh">不透明度</translation>
+        <translation locale="ja">不透明度</translation>
+        <translation locale="ko">불투명도</translation>
+        <translation locale="id">Opasitas</translation>
+        <translation locale="vi">Độ mờ đục</translation>
+        <translation locale="nl">Dekking</translation>
+        <translation locale="sw">Uwazi</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_code">
+        <translation locale="en">Color code</translation>
+        <translation locale="ru">Код цвета</translation>
+        <translation locale="uk">Код кольору</translation>
+        <translation locale="es">Código de color</translation>
+        <translation locale="pt">Código de cor</translation>
+        <translation locale="de">Farbcode</translation>
+        <translation locale="fr">Code couleur</translation>
+        <translation locale="it">Codice colore</translation>
+        <translation locale="pl">Kod koloru</translation>
+        <translation locale="tr">Renk kodu</translation>
+        <translation locale="ar">رمز اللون</translation>
+        <translation locale="fa">کد رنگ</translation>
+        <translation locale="hi">रंग कोड</translation>
+        <translation locale="zh">颜色代码</translation>
+        <translation locale="ja">カラーコード</translation>
+        <translation locale="ko">색상 코드</translation>
+        <translation locale="id">Kode warna</translation>
+        <translation locale="vi">Mã màu</translation>
+        <translation locale="nl">Kleurcode</translation>
+        <translation locale="sw">Msimbo wa rangi</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_code_hint">
+        <translation locale="en">#RRGGBB or #AARRGGBB</translation>
+        <translation locale="ru">#RRGGBB или #AARRGGBB</translation>
+        <translation locale="uk">#RRGGBB або #AARRGGBB</translation>
+        <translation locale="es">#RRGGBB o #AARRGGBB</translation>
+        <translation locale="pt">#RRGGBB ou #AARRGGBB</translation>
+        <translation locale="de">#RRGGBB oder #AARRGGBB</translation>
+        <translation locale="fr">#RRGGBB ou #AARRGGBB</translation>
+        <translation locale="it">#RRGGBB o #AARRGGBB</translation>
+        <translation locale="pl">#RRGGBB lub #AARRGGBB</translation>
+        <translation locale="tr">#RRGGBB veya #AARRGGBB</translation>
+        <translation locale="ar">#RRGGBB أو #AARRGGBB</translation>
+        <translation locale="fa">#RRGGBB یا #AARRGGBB</translation>
+        <translation locale="hi">#RRGGBB या #AARRGGBB</translation>
+        <translation locale="zh">#RRGGBB 或 #AARRGGBB</translation>
+        <translation locale="ja">#RRGGBB または #AARRGGBB</translation>
+        <translation locale="ko">#RRGGBB 또는 #AARRGGBB</translation>
+        <translation locale="id">#RRGGBB atau #AARRGGBB</translation>
+        <translation locale="vi">#RRGGBB hoặc #AARRGGBB</translation>
+        <translation locale="nl">#RRGGBB of #AARRGGBB</translation>
+        <translation locale="sw">#RRGGBB au #AARRGGBB</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_color_code_invalid">
+        <translation locale="en">Enter #RRGGBB or #AARRGGBB</translation>
+        <translation locale="ru">Введите #RRGGBB или #AARRGGBB</translation>
+        <translation locale="uk">Введіть #RRGGBB або #AARRGGBB</translation>
+        <translation locale="es">Introduce #RRGGBB o #AARRGGBB</translation>
+        <translation locale="pt">Digite #RRGGBB ou #AARRGGBB</translation>
+        <translation locale="de">#RRGGBB oder #AARRGGBB eingeben</translation>
+        <translation locale="fr">Saisissez #RRGGBB ou #AARRGGBB</translation>
+        <translation locale="it">Inserisci #RRGGBB o #AARRGGBB</translation>
+        <translation locale="pl">Wpisz #RRGGBB lub #AARRGGBB</translation>
+        <translation locale="tr">#RRGGBB veya #AARRGGBB girin</translation>
+        <translation locale="ar">أدخل #RRGGBB أو #AARRGGBB</translation>
+        <translation locale="fa">#RRGGBB یا #AARRGGBB را وارد کنید</translation>
+        <translation locale="hi">#RRGGBB या #AARRGGBB दर्ज करें</translation>
+        <translation locale="zh">请输入 #RRGGBB 或 #AARRGGBB</translation>
+        <translation locale="ja">#RRGGBB または #AARRGGBB を入力してください</translation>
+        <translation locale="ko">#RRGGBB 또는 #AARRGGBB 형식으로 입력하세요</translation>
+        <translation locale="id">Masukkan #RRGGBB atau #AARRGGBB</translation>
+        <translation locale="vi">Nhập #RRGGBB hoặc #AARRGGBB</translation>
+        <translation locale="nl">Voer #RRGGBB of #AARRGGBB in</translation>
+        <translation locale="sw">Weka #RRGGBB au #AARRGGBB</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_error_title">
+        <translation locale="en">Spacebar Logo unavailable</translation>
+        <translation locale="ru">Настройки логотипа на пробеле недоступны</translation>
+        <translation locale="uk">Логотип на пробілі недоступний</translation>
+        <translation locale="es">Logo de la barra espaciadora no disponible</translation>
+        <translation locale="pt">Logotipo da barra de espaço indisponível</translation>
+        <translation locale="de">Leertasten-Logo nicht verfügbar</translation>
+        <translation locale="fr">Logo de la barre d\'espace indisponible</translation>
+        <translation locale="it">Logo barra spaziatrice non disponibile</translation>
+        <translation locale="pl">Logo spacji niedostępne</translation>
+        <translation locale="tr">Boşluk Tuşu Logosu kullanılamıyor</translation>
+        <translation locale="ar">شعار شريط المسافة غير متوفر</translation>
+        <translation locale="fa">لوگوی کلید فاصله در دسترس نیست</translation>
+        <translation locale="hi">स्पेसबार लोगो उपलब्ध नहीं है</translation>
+        <translation locale="zh">空格键图标不可用</translation>
+        <translation locale="ja">スペースキーロゴを利用できません</translation>
+        <translation locale="ko">스페이스바 로고를 사용할 수 없음</translation>
+        <translation locale="id">Logo Tombol Spasi tidak tersedia</translation>
+        <translation locale="vi">Logo phím cách không khả dụng</translation>
+        <translation locale="nl">Spatiebalklogo niet beschikbaar</translation>
+        <translation locale="sw">Nembo ya kitufe cha nafasi haipatikani</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_error_summary">
+        <translation locale="en">The feature settings could not be loaded.</translation>
+        <translation locale="ru">Не удалось загрузить настройки функции.</translation>
+        <translation locale="uk">Не вдалося завантажити налаштування функції.</translation>
+        <translation locale="es">No se pudo cargar la configuración de la función.</translation>
+        <translation locale="pt">Não foi possível carregar as configurações do recurso.</translation>
+        <translation locale="de">Die Funktionseinstellungen konnten nicht geladen werden.</translation>
+        <translation locale="fr">Impossible de charger les paramètres de cette fonctionnalité.</translation>
+        <translation locale="it">Impossibile caricare le impostazioni della funzione.</translation>
+        <translation locale="pl">Nie udało się wczytać ustawień funkcji.</translation>
+        <translation locale="tr">Özellik ayarları yüklenemedi.</translation>
+        <translation locale="ar">تعذر تحميل إعدادات الميزة.</translation>
+        <translation locale="fa">بارگذاری تنظیمات این قابلیت انجام نشد.</translation>
+        <translation locale="hi">सुविधा की सेटिंग्स लोड नहीं की जा सकीं।</translation>
+        <translation locale="zh">无法加载此功能的设置。</translation>
+        <translation locale="ja">この機能の設定を読み込めませんでした。</translation>
+        <translation locale="ko">기능 설정을 불러올 수 없습니다.</translation>
+        <translation locale="id">Setelan fitur tidak dapat dimuat.</translation>
+        <translation locale="vi">Không thể tải cài đặt của tính năng này.</translation>
+        <translation locale="nl">De functie-instellingen konden niet worden geladen.</translation>
+        <translation locale="sw">Haikuweza kupakia mipangilio ya kipengele.</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_icon_google_color">
+        <translation locale="en">Google G (color)</translation>
+        <translation locale="ru">Google G (цветной)</translation>
+        <translation locale="uk">Google G (кольоровий)</translation>
+        <translation locale="es">Google G (a color)</translation>
+        <translation locale="pt">Google G (colorido)</translation>
+        <translation locale="de">Google G (Farbe)</translation>
+        <translation locale="fr">Google G (couleur)</translation>
+        <translation locale="it">Google G (a colori)</translation>
+        <translation locale="pl">Google G (kolor)</translation>
+        <translation locale="tr">Google G (renkli)</translation>
+        <translation locale="ar">Google G (ملون)</translation>
+        <translation locale="fa">Google G (رنگی)</translation>
+        <translation locale="hi">Google G (रंगीन)</translation>
+        <translation locale="zh">Google G（彩色）</translation>
+        <translation locale="ja">Google G（カラー）</translation>
+        <translation locale="ko">Google G (컬러)</translation>
+        <translation locale="id">Google G (warna)</translation>
+        <translation locale="vi">Google G (nhiều màu)</translation>
+        <translation locale="nl">Google G (kleur)</translation>
+        <translation locale="sw">Google G (rangi)</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_icon_image">
+        <translation locale="en">Custom image</translation>
+        <translation locale="ru">Своё изображение</translation>
+        <translation locale="uk">Власне зображення</translation>
+        <translation locale="es">Imagen personalizada</translation>
+        <translation locale="pt">Imagem personalizada</translation>
+        <translation locale="de">Benutzerdefiniertes Bild</translation>
+        <translation locale="fr">Image personnalisée</translation>
+        <translation locale="it">Immagine personalizzata</translation>
+        <translation locale="pl">Własny obraz</translation>
+        <translation locale="tr">Özel görsel</translation>
+        <translation locale="ar">صورة مخصصة</translation>
+        <translation locale="fa">تصویر سفارشی</translation>
+        <translation locale="hi">कस्टम छवि</translation>
+        <translation locale="zh">自定义图片</translation>
+        <translation locale="ja">カスタム画像</translation>
+        <translation locale="ko">사용자 지정 이미지</translation>
+        <translation locale="id">Gambar kustom</translation>
+        <translation locale="vi">Ảnh tùy chỉnh</translation>
+        <translation locale="nl">Aangepaste afbeelding</translation>
+        <translation locale="sw">Picha maalum</translation>
+    </string>
+    <string name="gboard_patches_spacebar_image_import">
+        <translation locale="en">Import image</translation>
+        <translation locale="ru">Импортировать изображение</translation>
+        <translation locale="uk">Імпортувати зображення</translation>
+        <translation locale="es">Importar imagen</translation>
+        <translation locale="pt">Importar imagem</translation>
+        <translation locale="de">Bild importieren</translation>
+        <translation locale="fr">Importer une image</translation>
+        <translation locale="it">Importa immagine</translation>
+        <translation locale="pl">Importuj obraz</translation>
+        <translation locale="tr">Görsel içe aktar</translation>
+        <translation locale="ar">استيراد صورة</translation>
+        <translation locale="fa">وارد کردن تصویر</translation>
+        <translation locale="hi">छवि आयात करें</translation>
+        <translation locale="zh">导入图片</translation>
+        <translation locale="ja">画像をインポート</translation>
+        <translation locale="ko">이미지 가져오기</translation>
+        <translation locale="id">Impor gambar</translation>
+        <translation locale="vi">Nhập ảnh</translation>
+        <translation locale="nl">Afbeelding importeren</translation>
+        <translation locale="sw">Ingiza picha</translation>
+    </string>
+    <string name="gboard_patches_spacebar_image_replace">
+        <translation locale="en">Replace image</translation>
+        <translation locale="ru">Заменить изображение</translation>
+        <translation locale="uk">Замінити зображення</translation>
+        <translation locale="es">Reemplazar imagen</translation>
+        <translation locale="pt">Substituir imagem</translation>
+        <translation locale="de">Bild ersetzen</translation>
+        <translation locale="fr">Remplacer l\'image</translation>
+        <translation locale="it">Sostituisci immagine</translation>
+        <translation locale="pl">Zamień obraz</translation>
+        <translation locale="tr">Görseli değiştir</translation>
+        <translation locale="ar">استبدال الصورة</translation>
+        <translation locale="fa">جایگزینی تصویر</translation>
+        <translation locale="hi">छवि बदलें</translation>
+        <translation locale="zh">更换图片</translation>
+        <translation locale="ja">画像を置き換え</translation>
+        <translation locale="ko">이미지 바꾸기</translation>
+        <translation locale="id">Ganti gambar</translation>
+        <translation locale="vi">Thay ảnh</translation>
+        <translation locale="nl">Afbeelding vervangen</translation>
+        <translation locale="sw">Badilisha picha</translation>
+    </string>
+    <string name="gboard_patches_spacebar_image_import_summary">
+        <translation locale="en">PNG, WebP or JPEG, up to 8 MB. Larger images are scaled down to fit 1024 × 256 pixels.</translation>
+        <translation locale="ru">PNG, WebP или JPEG до 8 МБ. Более крупные изображения уменьшаются до размера 1024 × 256 пикселей.</translation>
+        <translation locale="uk">PNG, WebP або JPEG до 8 МБ. Більші зображення зменшуються до 1024 × 256 пікселів.</translation>
+        <translation locale="es">PNG, WebP o JPEG, hasta 8 MB. Las imágenes más grandes se reducen para ajustarse a 1024 × 256 píxeles.</translation>
+        <translation locale="pt">PNG, WebP ou JPEG, até 8 MB. Imagens maiores são reduzidas proporcionalmente para caber em 1024 × 256 pixels.</translation>
+        <translation locale="de">PNG, WebP oder JPEG, bis zu 8 MB. Größere Bilder werden auf 1024 × 256 Pixel herunterskaliert.</translation>
+        <translation locale="fr">PNG, WebP ou JPEG, jusqu\'à 8 Mo. Les images plus grandes sont réduites pour tenir dans 1024 × 256 pixels.</translation>
+        <translation locale="it">PNG, WebP o JPEG fino a 8 MB. Le immagini più grandi vengono ridimensionate a 1024 × 256 pixel.</translation>
+        <translation locale="pl">PNG, WebP lub JPEG do 8 MB. Większe obrazy są skalowane do 1024 × 256 pikseli.</translation>
+        <translation locale="tr">En fazla 8 MB boyutunda PNG, WebP veya JPEG. Daha büyük görseller 1024 × 256 piksele sığacak şekilde küçültülür.</translation>
+        <translation locale="ar">PNG أو WebP أو JPEG حتى 8 ميجابايت. يتم تصغير الصور الأكبر لتناسب 1024 × 256 بكسل.</translation>
+        <translation locale="fa">PNG، WebP یا JPEG تا ۸ مگابایت. تصاویر بزرگ‌تر در ابعاد ۱۰۲۴ × ۲۵۶ پیکسل کوچک می‌شوند.</translation>
+        <translation locale="hi">PNG, WebP या JPEG, 8 MB तक। बड़ी छवियों को 1024 × 256 पिक्सेल में फ़िट किया जाता है।</translation>
+        <translation locale="zh">支持 8 MB 以内的 PNG、WebP 或 JPEG。尺寸较大的图片会按比例缩放至 1024 × 256 像素以内。</translation>
+        <translation locale="ja">最大 8 MB の PNG、WebP、または JPEG。大きい画像は 1024 × 256 ピクセル以内に縮小されます。</translation>
+        <translation locale="ko">PNG, WebP 또는 JPEG, 최대 8 MB. 더 큰 이미지는 1024 × 256픽셀에 맞게 축소됩니다.</translation>
+        <translation locale="id">PNG, WebP, atau JPEG, hingga 8 MB. Gambar yang lebih besar akan diperkecil agar muat dalam 1024 × 256 piksel.</translation>
+        <translation locale="vi">PNG, WebP hoặc JPEG, tối đa 8 MB. Ảnh lớn hơn sẽ được thu nhỏ để vừa khung 1024 × 256 pixel.</translation>
+        <translation locale="nl">PNG, WebP of JPEG tot 8 MB. Grotere afbeeldingen worden geschaald naar 1024 × 256 pixels.</translation>
+        <translation locale="sw">PNG, WebP au JPEG, hadi MB 8. Picha kubwa hupunguzwa zitoshee 1024 × 256 px.</translation>
+    </string>
+    <string name="gboard_patches_spacebar_image_tint">
+        <translation locale="en">Apply a single color</translation>
+        <translation locale="ru">Применить один цвет</translation>
+        <translation locale="uk">Застосувати один колір</translation>
+        <translation locale="es">Aplicar un solo color</translation>
+        <translation locale="pt">Aplicar uma única cor</translation>
+        <translation locale="de">Einfarbig einfärben</translation>
+        <translation locale="fr">Appliquer une couleur unique</translation>
+        <translation locale="it">Applica un solo colore</translation>
+        <translation locale="pl">Zastosuj jeden kolor</translation>
+        <translation locale="tr">Tek renk uygula</translation>
+        <translation locale="ar">تطبيق لون واحد</translation>
+        <translation locale="fa">اعمال یک رنگ</translation>
+        <translation locale="hi">एकल रंग लागू करें</translation>
+        <translation locale="zh">应用单一颜色</translation>
+        <translation locale="ja">単色を適用</translation>
+        <translation locale="ko">단색 적용</translation>
+        <translation locale="id">Terapkan satu warna</translation>
+        <translation locale="vi">Áp dụng một màu duy nhất</translation>
+        <translation locale="nl">Eén kleur toepassen</translation>
+        <translation locale="sw">Tumia rangi moja</translation>
+    </string>
+    <string name="gboard_patches_spacebar_image_tint_summary">
+        <translation locale="en">Off keeps the original colors. On colors the visible pixels; transparent icons work best.</translation>
+        <translation locale="ru">Если отключено, сохраняются исходные цвета. Если включено, окрашиваются видимые пиксели; лучше всего подходит для значков с прозрачным фоном.</translation>
+        <translation locale="uk">Вимк. зберігає вихідні кольори. Увімк. зафарбовує видимі пікселі; найкраще для прозорих значків.</translation>
+        <translation locale="es">Desactivado conserva los colores originales. Activado colorea los píxeles visibles; funciona mejor con íconos transparentes.</translation>
+        <translation locale="pt">Desativado mantém as cores originais. Ativado colore os pixels visíveis; ícones transparentes funcionam melhor.</translation>
+        <translation locale="de">Aus behält die Originalfarben bei. Ein färbt die sichtbaren Pixel ein; transparente Symbole funktionieren am besten.</translation>
+        <translation locale="fr">Désactivé conserve les couleurs d\'origine. Activé colore les pixels visibles ; les icônes transparentes donnent les meilleurs résultats.</translation>
+        <translation locale="it">Disattivato mantiene i colori originali. Attivato colora i pixel visibili; ideale per icone trasparenti.</translation>
+        <translation locale="pl">Wył. zachowuje oryginalne kolory. Wł. barwi widoczne piksele; najlepsze dla przezroczystych ikon.</translation>
+        <translation locale="tr">Kapalıyken orijinal renkleri korur. Açıkken görünür pikselleri renklendirir; saydam simgeler en iyi sonucu verir.</translation>
+        <translation locale="ar">الإيقاف يحفظ الألوان الأصلية. التشغيل يلوّن البكسلات المرئية؛ مناسب للأيقونات الشفافة.</translation>
+        <translation locale="fa">خاموش رنگ‌های اصلی را حفظ می‌کند. روشن پیکسل‌های نمایان را رنگ‌آمیزی می‌کند؛ مناسب آیکون‌های شفاف.</translation>
+        <translation locale="hi">बंद होने पर मूल रंग बने रहते हैं। चालू होने पर दृश्य पिक्सेल रंगे जाते हैं; पारदर्शी आइकन के लिए श्रेष्ठ।</translation>
+        <translation locale="zh">关闭时保留原始颜色。开启时会为可见像素着色，透明背景图标效果最佳。</translation>
+        <translation locale="ja">オフにすると元の色を保持します。オンにすると可視ピクセルを着色します（透過アイコンに最適です）。</translation>
+        <translation locale="ko">끄면 원본 색상을 유지합니다. 켜면 보이는 픽셀에 색상을 입히며, 투명 배경 아이콘에 가장 적합합니다.</translation>
+        <translation locale="id">Nonaktif mempertahankan warna asli. Aktif mewarnai piksel yang terlihat; ikon transparan memberikan hasil terbaik.</translation>
+        <translation locale="vi">Tắt để giữ màu gốc. Bật để tô màu các điểm ảnh hiển thị; hoạt động tốt nhất với biểu tượng nền trong suốt.</translation>
+        <translation locale="nl">Uit behoudt de oorspronkelijke kleuren. Aan kleurt zichtbare pixels; werkt het best voor transparante pictogrammen.</translation>
+        <translation locale="sw">Ikizimwa huhifadhi rangi halisi. Ikiwashwa hupaka rangi pikseli zinazoonekana; hufaa zaidi kwa aikoni angavu.</translation>
+    </string>
+    <string name="gboard_patches_spacebar_image_remove">
+        <translation locale="en">Remove imported image</translation>
+        <translation locale="ru">Удалить импортированное изображение</translation>
+        <translation locale="uk">Видалити імпортоване зображення</translation>
+        <translation locale="es">Quitar imagen importada</translation>
+        <translation locale="pt">Remover imagem importada</translation>
+        <translation locale="de">Importiertes Bild entfernen</translation>
+        <translation locale="fr">Supprimer l\'image importée</translation>
+        <translation locale="it">Rimuovi immagine importata</translation>
+        <translation locale="pl">Usuń zaimportowany obraz</translation>
+        <translation locale="tr">İçe aktarılan görseli kaldır</translation>
+        <translation locale="ar">إزالة الصورة المستوردة</translation>
+        <translation locale="fa">حذف تصویر واردشده</translation>
+        <translation locale="hi">आयात की गई छवि हटाएं</translation>
+        <translation locale="zh">移除已导入的图片</translation>
+        <translation locale="ja">インポートした画像を削除</translation>
+        <translation locale="ko">가져온 이미지 제거</translation>
+        <translation locale="id">Hapus gambar yang diimpor</translation>
+        <translation locale="vi">Xóa ảnh đã nhập</translation>
+        <translation locale="nl">Geïmporteerde afbeelding verwijderen</translation>
+        <translation locale="sw">Ondoa picha iliyoingizwa</translation>
+    </string>
+    <string name="gboard_patches_spacebar_image_imported">
+        <translation locale="en">Image imported. Original colors are preserved.</translation>
+        <translation locale="ru">Изображение импортировано. Исходные цвета сохранены.</translation>
+        <translation locale="uk">Зображення імпортовано. Вихідні кольори збережено.</translation>
+        <translation locale="es">Imagen importada. Se conservan los colores originales.</translation>
+        <translation locale="pt">Imagem importada. As cores originais foram preservadas.</translation>
+        <translation locale="de">Bild importiert. Originalfarben bleiben erhalten.</translation>
+        <translation locale="fr">Image importée. Les couleurs d\'origine sont conservées.</translation>
+        <translation locale="it">Immagine importata. I colori originali sono stati mantenuti.</translation>
+        <translation locale="pl">Obraz zaimportowany. Oryginalne kolory zostały zachowane.</translation>
+        <translation locale="tr">Görsel içe aktarıldı. Orijinal renkler korundu.</translation>
+        <translation locale="ar">تم استيراد الصورة. تم الحفاظ على الألوان الأصلية.</translation>
+        <translation locale="fa">تصویر وارد شد. رنگ‌های اصلی حفظ شدند.</translation>
+        <translation locale="hi">छवि आयात हो गई। मूल रंग सुरक्षित हैं।</translation>
+        <translation locale="zh">图片已导入，并保留原始颜色。</translation>
+        <translation locale="ja">画像をインポートしました。元の色が保持されます。</translation>
+        <translation locale="ko">이미지를 가져왔습니다. 원본 색상이 유지됩니다.</translation>
+        <translation locale="id">Gambar diimpor. Warna asli dipertahankan.</translation>
+        <translation locale="vi">Đã nhập ảnh. Màu gốc được giữ nguyên.</translation>
+        <translation locale="nl">Afbeelding geïmporteerd. Oorspronkelijke kleuren blijven behouden.</translation>
+        <translation locale="sw">Picha imeingizwa. Rangi halisi zimehifadhiwa.</translation>
+    </string>
+    <string name="gboard_patches_spacebar_image_failed">
+        <translation locale="en">Could not import this image. Choose a PNG, WebP or JPEG up to 8 MB. Your previous image is unchanged.</translation>
+        <translation locale="ru">Не удалось импортировать это изображение. Выберите файл PNG, WebP или JPEG размером до 8 МБ. Предыдущее изображение не изменено.</translation>
+        <translation locale="uk">Не вдалося імпортувати це зображення. Виберіть PNG, WebP або JPEG до 8 МБ. Попереднє зображення не змінено.</translation>
+        <translation locale="es">No se pudo importar esta imagen. Elige un PNG, WebP o JPEG de hasta 8 MB. Tu imagen anterior no cambió.</translation>
+        <translation locale="pt">Não foi possível importar esta imagem. Escolha um arquivo PNG, WebP ou JPEG de até 8 MB. Sua imagem anterior não foi alterada.</translation>
+        <translation locale="de">Dieses Bild konnte nicht importiert werden. Wähle ein PNG, WebP oder JPEG bis zu 8 MB. Dein vorheriges Bild bleibt unverändert.</translation>
+        <translation locale="fr">Impossible d\'importer cette image. Choisissez un fichier PNG, WebP ou JPEG jusqu\'à 8 Mo. Votre image précédente reste inchangée.</translation>
+        <translation locale="it">Impossibile importare l'immagine. Scegli un PNG, WebP o JPEG fino a 8 MB. L'immagine precedente resta invariata.</translation>
+        <translation locale="pl">Nie udało się zaimportować obrazu. Wybierz PNG, WebP lub JPEG do 8 MB. Poprzedni obraz pozostał bez zmian.</translation>
+        <translation locale="tr">Bu görsel içe aktarılamadı. En fazla 8 MB boyutunda bir PNG, WebP veya JPEG seçin. Önceki görseliniz değişmedi.</translation>
+        <translation locale="ar">تعذر استيراد هذه الصورة. اختر PNG أو WebP أو JPEG حتى 8 ميجابايت. لم تتغير صورتك السابقة.</translation>
+        <translation locale="fa">وارد کردن تصویر انجام نشد. یک فایل PNG، WebP یا JPEG تا ۸ مگابایت انتخاب کنید. تصویر قبلی تغییر نکرد.</translation>
+        <translation locale="hi">इस छवि को आयात नहीं किया जा सका। 8 MB तक की PNG, WebP या JPEG चुनें। आपकी पिछली छवि अपरिवर्तित है।</translation>
+        <translation locale="zh">无法导入此图片。请选择 8 MB 以内的 PNG、WebP 或 JPEG。原有图片保持不变。</translation>
+        <translation locale="ja">この画像をインポートできませんでした。8 MB 以下の PNG、WebP、または JPEG を選択してください。以前の画像に変更はありません。</translation>
+        <translation locale="ko">이 이미지를 가져올 수 없습니다. 8 MB 이하의 PNG, WebP 또는 JPEG 파일을 선택하세요. 이전 이미지는 그대로 유지됩니다.</translation>
+        <translation locale="id">Tidak dapat mengimpor gambar ini. Pilih PNG, WebP, atau JPEG hingga 8 MB. Gambar sebelumnya tidak berubah.</translation>
+        <translation locale="vi">Không thể nhập ảnh này. Hãy chọn tệp PNG, WebP hoặc JPEG tối đa 8 MB. Ảnh trước đó vẫn giữ nguyên.</translation>
+        <translation locale="nl">Kan deze afbeelding niet importeren. Kies een PNG, WebP of JPEG tot 8 MB. Je vorige afbeelding is ongewijzigd.</translation>
+        <translation locale="sw">Imeshindwa kuingiza picha hii. Chagua PNG, WebP au JPEG hadi MB 8. Picha yako ya awali haijabadilishwa.</translation>
+    </string>
+    <string name="gboard_patches_spacebar_image_original">
+        <translation locale="en">Original colors</translation>
+        <translation locale="ru">Исходные цвета</translation>
+        <translation locale="uk">Вихідні кольори</translation>
+        <translation locale="es">Colores originales</translation>
+        <translation locale="pt">Cores originais</translation>
+        <translation locale="de">Originalfarben</translation>
+        <translation locale="fr">Couleurs d\'origine</translation>
+        <translation locale="it">Colori originali</translation>
+        <translation locale="pl">Oryginalne kolory</translation>
+        <translation locale="tr">Orijinal renkler</translation>
+        <translation locale="ar">الألوان الأصلية</translation>
+        <translation locale="fa">رنگ‌های اصلی</translation>
+        <translation locale="hi">मूल रंग</translation>
+        <translation locale="zh">原始颜色</translation>
+        <translation locale="ja">元の色</translation>
+        <translation locale="ko">원본 색상</translation>
+        <translation locale="id">Warna asli</translation>
+        <translation locale="vi">Màu gốc</translation>
+        <translation locale="nl">Oorspronkelijke kleuren</translation>
+        <translation locale="sw">Rangi halisi</translation>
+    </string>
+    <string name="gboard_patches_spacebar_image_original_summary">
+        <translation locale="en">This image keeps its original colors.</translation>
+        <translation locale="ru">Для этого изображения сохраняются исходные цвета.</translation>
+        <translation locale="uk">Це зображення зберігає свої вихідні кольори.</translation>
+        <translation locale="es">Esta imagen conserva sus colores originales.</translation>
+        <translation locale="pt">Esta imagem mantém suas cores originais.</translation>
+        <translation locale="de">Dieses Bild behält seine Originalfarben bei.</translation>
+        <translation locale="fr">Cette image conserve ses couleurs d\'origine.</translation>
+        <translation locale="it">Questa immagine mantiene i colori originali.</translation>
+        <translation locale="pl">Ten obraz zachowuje swoje oryginalne kolory.</translation>
+        <translation locale="tr">Bu görsel orijinal renklerini korur.</translation>
+        <translation locale="ar">تحتفظ هذه الصورة بألوانها الأصلية.</translation>
+        <translation locale="fa">این تصویر رنگ‌های اصلی خود را حفظ می‌کند.</translation>
+        <translation locale="hi">यह छवि अपने मूल रंग बनाए रखती है।</translation>
+        <translation locale="zh">此图片保留其原始颜色。</translation>
+        <translation locale="ja">この画像は元の色を保持します。</translation>
+        <translation locale="ko">이 이미지는 원본 색상을 유지합니다.</translation>
+        <translation locale="id">Gambar ini mempertahankan warna aslinya.</translation>
+        <translation locale="vi">Ảnh này giữ nguyên màu gốc.</translation>
+        <translation locale="nl">Deze afbeelding behoudt de oorspronkelijke kleuren.</translation>
+        <translation locale="sw">Picha hii huhifadhi rangi zake halisi.</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_size_title">
+        <translation locale="en">Icon size</translation>
+        <translation locale="ru">Размер значка</translation>
+        <translation locale="uk">Розмір значка</translation>
+        <translation locale="es">Tamaño del ícono</translation>
+        <translation locale="pt">Tamanho do ícone</translation>
+        <translation locale="de">Symbolgröße</translation>
+        <translation locale="fr">Taille de l\'icône</translation>
+        <translation locale="it">Dimensione icona</translation>
+        <translation locale="pl">Rozmiar ikony</translation>
+        <translation locale="tr">Simge boyutu</translation>
+        <translation locale="ar">حجم الأيقونة</translation>
+        <translation locale="fa">اندازه آیکون</translation>
+        <translation locale="hi">आइकन का आकार</translation>
+        <translation locale="zh">图标大小</translation>
+        <translation locale="ja">アイコンサイズ</translation>
+        <translation locale="ko">아이콘 크기</translation>
+        <translation locale="id">Ukuran ikon</translation>
+        <translation locale="vi">Kích thước biểu tượng</translation>
+        <translation locale="nl">Pictogramgrootte</translation>
+        <translation locale="sw">Ukubwa wa aikoni</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_size_summary">
+        <translation locale="en">Resize all spacebar icons as a share of the space key.</translation>
+        <translation locale="ru">Изменить размер всех значков на пробеле относительно ширины клавиши пробела.</translation>
+        <translation locale="uk">Змінити розмір усіх значків на пробілі відносно ширини клавіші.</translation>
+        <translation locale="es">Cambia el tamaño de todos los íconos de la barra espaciadora como porcentaje de la tecla de espacio.</translation>
+        <translation locale="pt">Redimensiona todos os ícones da barra de espaço como uma proporção da tecla de espaço.</translation>
+        <translation locale="de">Größe aller Leertasten-Symbole anteilig an der Leertaste anpassen.</translation>
+        <translation locale="fr">Redimensionne toutes les icônes de la barre d\'espace proportionnellement à la touche Espace.</translation>
+        <translation locale="it">Ridimensiona tutte le icone della barra spaziatrice in percentuale del tasto.</translation>
+        <translation locale="pl">Zmień rozmiar wszystkich ikon spacji jako procent klawisza.</translation>
+        <translation locale="tr">Tüm boşluk tuşu simgelerini boşluk tuşunun oranı olarak yeniden boyutlandırın.</translation>
+        <translation locale="ar">تغيير حجم جميع أيقونات شريط المسافة كنسبة من مفتاح المسافة.</translation>
+        <translation locale="fa">تغییر اندازه همه آیکون‌های کلید فاصله به عنوان درصدی از کلید فاصله.</translation>
+        <translation locale="hi">स्पेस कुंजी के अनुपात में सभी स्पेसबार आइकन का आकार बदलें।</translation>
+        <translation locale="zh">按空格键占比调整所有空格键图标的大小。</translation>
+        <translation locale="ja">すべてのスペースキーアイコンをスペースキーに対する割合でサイズ調整します。</translation>
+        <translation locale="ko">모든 스페이스바 아이콘의 크기를 스페이스바 대비 비율로 조절합니다.</translation>
+        <translation locale="id">Ubah ukuran semua ikon tombol spasi berdasarkan proporsi tombol spasi.</translation>
+        <translation locale="vi">Thay đổi kích thước tất cả biểu tượng trên phím cách theo tỷ lệ của phím cách.</translation>
+        <translation locale="nl">Pas de grootte van alle spatiebalkpictogrammen aan als percentage van de toets.</translation>
+        <translation locale="sw">Badilisha ukubwa wa aikoni zote za nafasi kama sehemu ya kitufe cha nafasi.</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_size_default">
+        <translation locale="en">60% (default)</translation>
+        <translation locale="ru">60% (по умолчанию)</translation>
+        <translation locale="uk">60% (за замовчуванням)</translation>
+        <translation locale="es">60% (predeterminado)</translation>
+        <translation locale="pt">60% (padrão)</translation>
+        <translation locale="de">60 % (Standard)</translation>
+        <translation locale="fr">60 % (par défaut)</translation>
+        <translation locale="it">60% (predefinito)</translation>
+        <translation locale="pl">60% (domyślnie)</translation>
+        <translation locale="tr">%60 (varsayılan)</translation>
+        <translation locale="ar">60% (افتراضي)</translation>
+        <translation locale="fa">60% (پیش‌فرض)</translation>
+        <translation locale="hi">60% (डिफ़ॉल्ट)</translation>
+        <translation locale="zh">60%（默认）</translation>
+        <translation locale="ja">60%（デフォルト）</translation>
+        <translation locale="ko">60% (기본값)</translation>
+        <translation locale="id">60% (default)</translation>
+        <translation locale="vi">60% (mặc định)</translation>
+        <translation locale="nl">60% (standaard)</translation>
+        <translation locale="sw">60% (chaguomsingi)</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_size_max">
+        <translation locale="en">100% (largest)</translation>
+        <translation locale="ru">100% (максимальный)</translation>
+        <translation locale="uk">100% (максимальний)</translation>
+        <translation locale="es">100% (máximo)</translation>
+        <translation locale="pt">100% (máximo)</translation>
+        <translation locale="de">100 % (am größten)</translation>
+        <translation locale="fr">100 % (maximum)</translation>
+        <translation locale="it">100% (massimo)</translation>
+        <translation locale="pl">100% (największy)</translation>
+        <translation locale="tr">%100 (en büyük)</translation>
+        <translation locale="ar">100% (الأكبر)</translation>
+        <translation locale="fa">100% (بزرگ‌ترین)</translation>
+        <translation locale="hi">100% (सबसे बड़ा)</translation>
+        <translation locale="zh">100%（最大）</translation>
+        <translation locale="ja">100%（最大）</translation>
+        <translation locale="ko">100% (최대)</translation>
+        <translation locale="id">100% (terbesar)</translation>
+        <translation locale="vi">100% (lớn nhất)</translation>
+        <translation locale="nl">100% (grootst)</translation>
+        <translation locale="sw">100% (kubwa zaidi)</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_size_hint">
+        <translation locale="en">10–100% (default: 60)</translation>
+        <translation locale="ru">10–100% (по умолчанию: 60)</translation>
+        <translation locale="uk">10–100% (за замовчуванням: 60)</translation>
+        <translation locale="es">10–100% (predeterminado: 60)</translation>
+        <translation locale="pt">10–100% (padrão: 60)</translation>
+        <translation locale="de">10–100 % (Standard: 60)</translation>
+        <translation locale="fr">10–100 % (par défaut : 60)</translation>
+        <translation locale="it">10–100% (predefinito: 60)</translation>
+        <translation locale="pl">10–100% (domyślnie: 60)</translation>
+        <translation locale="tr">%10–100 (varsayılan: 60)</translation>
+        <translation locale="ar">10–100% (افتراضي: 60)</translation>
+        <translation locale="fa">10–100% (پیش‌فرض: 60)</translation>
+        <translation locale="hi">10–100% (डिफ़ॉल्ट: 60)</translation>
+        <translation locale="zh">10–100%（默认：60）</translation>
+        <translation locale="ja">10〜100%（デフォルト：60）</translation>
+        <translation locale="ko">10–100% (기본값: 60)</translation>
+        <translation locale="id">10–100% (default: 60)</translation>
+        <translation locale="vi">10–100% (mặc định: 60)</translation>
+        <translation locale="nl">10–100% (standaard: 60)</translation>
+        <translation locale="sw">10–100% (chaguomsingi: 60)</translation>
+    </string>
+    <string name="gboard_patches_spacebar_logo_size_invalid">
+        <translation locale="en">Enter a size between 10 and 100%.</translation>
+        <translation locale="ru">Введите размер от 10 до 100%.</translation>
+        <translation locale="uk">Введіть розмір від 10 до 100%.</translation>
+        <translation locale="es">Introduce un tamaño entre 10 y 100%.</translation>
+        <translation locale="pt">Digite um tamanho entre 10 e 100%.</translation>
+        <translation locale="de">Gib eine Größe zwischen 10 und 100 % ein.</translation>
+        <translation locale="fr">Saisissez une taille entre 10 et 100 %.</translation>
+        <translation locale="it">Inserisci una dimensione tra 10 e 100%.</translation>
+        <translation locale="pl">Wpisz rozmiar od 10 do 100%.</translation>
+        <translation locale="tr">%10–100 arasında bir boyut girin.</translation>
+        <translation locale="ar">أدخل حجماً بين 10 و 100%.</translation>
+        <translation locale="fa">اندازه‌ای بین 10 تا 100% وارد کنید.</translation>
+        <translation locale="hi">10 से 100% के बीच का आकार दर्ज करें।</translation>
+        <translation locale="zh">请输入 10 到 100% 之间的大小。</translation>
+        <translation locale="ja">10〜100% のサイズを入力してください。</translation>
+        <translation locale="ko">10에서 100% 사이의 크기를 입력하세요.</translation>
+        <translation locale="id">Masukkan ukuran antara 10 hingga 100%.</translation>
+        <translation locale="vi">Nhập kích thước từ 10 đến 100%.</translation>
+        <translation locale="nl">Voer een grootte in tussen 10 en 100%.</translation>
+        <translation locale="sw">Weka ukubwa kati ya 10 na 100%.</translation>
     </string>
 </settings-text>

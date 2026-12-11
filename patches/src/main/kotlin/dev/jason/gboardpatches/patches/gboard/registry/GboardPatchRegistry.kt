@@ -68,6 +68,7 @@ import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplit
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardModePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureResourcePatch
+import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardWhatsAppEnterFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextShortcutsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.keyeffects.gboardCustomSoundsFeatureMarkerPatch
@@ -240,6 +241,22 @@ val gboardSwipeDismissPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardSwipeDismissFeatureMarkerPatch,
         gboardSwipeDismissBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardSpacebarLogoPatch = gboardPublicResourcePatch(
+    featureId = "g_logo_on_spacebar",
+    name = "G Logo on Spacebar",
+    description = "Choose a built-in or imported spacebar image, its colors and size, and hide the language label.\n" +
+        "Выбор встроенного или собственного изображения на пробеле, настройка его цвета и размера со скрытием названия языка.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSpacebarLogoFeatureMarkerPatch,
     )
 }
 
@@ -873,6 +890,7 @@ object GboardPublishedPatchCatalog {
         gboardEditingAccessPointsPatch,
         gboardSimpleCalculatorPatch,
         gboardSwipeDismissPatch,
+        gboardSpacebarLogoPatch,
         gboardSamsungSpacebarGesturesPatch,
         gboardToolbarRoundChipsPatch,
         gboardTextShortcutsPatch,

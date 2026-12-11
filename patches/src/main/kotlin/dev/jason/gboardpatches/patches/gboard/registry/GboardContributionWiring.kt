@@ -30,6 +30,7 @@ import dev.jason.gboardpatches.patches.gboard.features.languagemodels.gboardLang
 import dev.jason.gboardpatches.patches.gboard.features.languagemodels.gboardLanguageModelDecoderPatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoSoftKeyPatch
 
 internal class GboardContributionWiringUnit(
     val contributionIds: Set<String>,
@@ -106,6 +107,14 @@ internal object GboardContributionWiring {
                 "rounded_keyboard_panel.style",
             ) {
                 arrayOf(gboardRoundedKeyboardBytecodePatch)
+            },
+        ),
+        "g_logo_on_spacebar" to listOf(
+            unit(
+                "g_logo_on_spacebar.before_bind",
+                "g_logo_on_spacebar.after_bind",
+            ) {
+                arrayOf(gboardSpacebarLogoSoftKeyPatch)
             },
         ),
         "samsung_spacebar_gestures" to listOf(

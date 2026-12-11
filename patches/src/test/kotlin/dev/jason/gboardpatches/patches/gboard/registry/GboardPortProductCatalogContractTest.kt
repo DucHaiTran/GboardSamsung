@@ -17,6 +17,7 @@ import dev.jason.gboardpatches.patches.gboard.features.languagemodels.gboardLang
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardLongPressQuickActionsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardToolbarRoundChipsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.shared.GboardFlagFamilyFeature
@@ -326,9 +327,9 @@ class GboardPortProductCatalogContractTest {
         val byFeatureId = features().associateBy { feature -> feature["feature_id"].asString }
         val registrations = GboardPublishedPatchCatalog.morpheRegistrations
 
-        assertEquals(4, SOFT_KEY_FEATURE_CONTRACTS.size)
+        assertEquals(5, SOFT_KEY_FEATURE_CONTRACTS.size)
         assertEquals(
-            4,
+            6,
             features().sumOf { feature ->
                 feature.getAsJsonArray("contributions").count { contribution ->
                     contribution.asJsonObject["anchor_family_id"].asString == "soft_key_bind"
@@ -592,6 +593,7 @@ class GboardPortProductCatalogContractTest {
             "enable_split_keyboard" to "version-sensitive",
             "floating_web_search" to "version-sensitive",
             "frosted_glass" to "version-sensitive",
+            "g_logo_on_spacebar" to "version-sensitive",
             "grammar_checker" to "version-sensitive",
             "incognito_mode_toggle" to "version-sensitive",
             "inline_suggestions" to "version-sensitive",
@@ -723,6 +725,13 @@ class GboardPortProductCatalogContractTest {
             ),
         )
         val SOFT_KEY_FEATURE_CONTRACTS = listOf(
+            SoftKeyFeatureContract(
+                "g_logo_on_spacebar",
+                GboardSoftKeyFamilyFeature.SPACEBAR_LOGO,
+                gboardSpacebarLogoSoftKeyPatch,
+                "gboardSpacebarLogoSoftKeyPatch",
+                FEATURE_ROOT + "spacebarlogo/GboardSpacebarLogoSoftKeyPatch.kt",
+            ),
             SoftKeyFeatureContract(
                 "custom_symbols",
                 GboardSoftKeyFamilyFeature.CUSTOM_SYMBOLS,

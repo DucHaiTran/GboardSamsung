@@ -254,6 +254,18 @@
       "options": []
     },
     {
+      "name": "G Logo on Spacebar",
+      "description": "Choose a built-in or imported spacebar image, its colors and size, and hide the language label.\nВыбор встроенного или собственного изображения на пробеле, настройка его цвета и размера со скрытием названия языка.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Grammar Checker",
       "description": "Enable Text correction > Grammar check.\nВключает раздел «Исправление текста > Проверка грамматики».",
       "use": true,
