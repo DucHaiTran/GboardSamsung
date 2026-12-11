@@ -72,7 +72,7 @@ public final class GboardToolbarRoundChipsRuntime {
     private static final float MIN_SLOT_DP = 24.0f;
     private static final float MIN_DIAMETER_DP = 24.0f;
     private static final float MAX_DIAMETER_DP = 40.0f;
-    private static final float MAX_MENU_DIAMETER_DP = 38.0f;
+    private static final float MAX_MENU_DIAMETER_DP = 41.0f;
     private static final float VERTICAL_INSET_DP = 0.5f;
     private static final float HORIZONTAL_INSET_DP = 4.0f;
     private static final float LIGHT_STROKE_DP = 0.75f;
