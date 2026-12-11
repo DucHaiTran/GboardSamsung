@@ -28,7 +28,7 @@ class GboardSecondToolbarPatchContractTest {
         )
     }
 
-    private fun assertNoPublicDependency(patch: Patch) {
+    private fun assertNoPublicDependency(patch: Patch<*>) {
         val publicNames = GboardPublishedPatchCatalog.morpheRegistrations.mapNotNull { it.name }
         assertTrue(patch.dependencies.none { it.name in publicNames })
     }
