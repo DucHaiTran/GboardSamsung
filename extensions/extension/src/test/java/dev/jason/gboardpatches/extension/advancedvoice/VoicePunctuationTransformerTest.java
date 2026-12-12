@@ -148,4 +148,62 @@ public class VoicePunctuationTransformerTest {
         all.addAll(b);
         return all;
     }
+
+    @Test
+    public void deleteWordRemovesTheWordSaidBeforeIt() {
+        VoicePunctuationTransformer.Result result = VoicePunctuationTransformer.transform(
+                new String[] {"xin chào bạn xóa từ tôi đi"}, "", RULES,
+                new HashSet<>(VoicePunctuationTransformer.trailingKeys(
+                        "xin chào bạn xóa từ", RULES)), true);
+        assertEquals("Xin chào tôi đi", result.text);
+        assertTrue(result.committedDeletes.isEmpty());
+        assertEquals("Xin chào", paused("xin chào bạn xóa từ", ""));
+        assertEquals("Xin chào", paused("xin chào bạn xoá từ", ""));
+        assertEquals("Xin chào", paused("xin chào chấm xóa từ", ""));
+        assertEquals("Một", paused("một hai ba xóa từ xóa từ", ""));
+    }
+
+    @Test
+    public void deleteWordAtTheStartTargetsCommittedText() {
+        Set<String> confirmed = new HashSet<>(
+                VoicePunctuationTransformer.trailingKeys("xóa từ", RULES));
+        VoicePunctuationTransformer.Result result = VoicePunctuationTransformer.transform(
+                new String[] {"xóa từ tôi đi"}, "Xin chào bạn", RULES, confirmed, true);
+        assertEquals("tôi đi", result.text);
+        assertEquals(new ArrayList<>(confirmed), result.committedDeletes);
+        VoicePunctuationTransformer.Result alone = VoicePunctuationTransformer.transform(
+                new String[] {"xóa từ"}, "Xin chào bạn", RULES, confirmed, true);
+        assertEquals("", alone.text);
+        assertTrue(alone.changed);
+    }
+
+    @Test
+    public void unconfirmedDeleteWordStaysText() {
+        VoicePunctuationTransformer.Result result = VoicePunctuationTransformer.transform(
+                new String[] {"xóa từ điển"}, "", RULES, Collections.emptySet(), false);
+        assertFalse(result.changed);
+        assertEquals("xóa từ điển", result.text);
+    }
+
+    @Test
+    public void dropLastWordKeepsTheRest() {
+        assertEquals("Xin chào", VoicePunctuationTransformer.dropLastWord("Xin chào bạn "));
+        assertEquals("Xin chào", VoicePunctuationTransformer.dropLastWord("Xin chào."));
+        assertEquals("Dòng một", VoicePunctuationTransformer.dropLastWord("Dòng một\n"));
+        assertEquals("", VoicePunctuationTransformer.dropLastWord("một"));
+        assertNull(VoicePunctuationTransformer.dropLastWord("  "));
+        assertNull(VoicePunctuationTransformer.dropLastWord(""));
+    }
+
+    @Test
+    public void savedListsGainTheDeleteWordCommandOnce() {
+        List<VoicePunctuationRules.Rule> legacy = new ArrayList<>();
+        legacy.add(new VoicePunctuationRules.Rule("chấm", ".", true, true));
+        String old = "1b\tchấm\t.\n";
+        List<VoicePunctuationRules.Rule> upgraded = VoicePunctuationRules.parse(old);
+        assertEquals(3, upgraded.size());
+        assertEquals(VoicePunctuationRules.Kind.DELETE_WORD, upgraded.get(1).kind);
+        String saved = VoicePunctuationRules.serialize(legacy);
+        assertEquals(1, VoicePunctuationRules.parse(saved).size());
+    }
 }

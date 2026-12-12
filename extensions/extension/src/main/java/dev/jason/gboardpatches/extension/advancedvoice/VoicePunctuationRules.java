@@ -17,8 +17,13 @@ public final class VoicePunctuationRules {
         NEWLINE,
         SPACE,
         /** Kept as a word of its own, with the spaces the speech had: - / & ... */
-        OTHER
+        OTHER,
+        /** Not a mark: removes the word said before the phrase. */
+        DELETE_WORD
     }
+
+    /** Mark that makes a phrase a command removing the previous word ("xóa từ"). */
+    public static final String DELETE_WORD_MARK = "\u232B";
 
     public static final class Rule {
         public final String phrase;
@@ -71,6 +76,8 @@ public final class VoicePunctuationRules {
             {"mở ngoặc", "("},
             {"đóng ngoặc", ")"},
             {"gạch ngang", "-"},
+            {"xóa từ", DELETE_WORD_MARK},
+            {"xoá từ", DELETE_WORD_MARK},
             {"dấu cách", " "},
             {"khoảng trắng", " "},
             {"xuống dòng", "\n"},
@@ -78,6 +85,10 @@ public final class VoicePunctuationRules {
             {"phẩy", ","},
             {"cách", " "},
     };
+
+    /** Built-ins added after the first release: merged into lists saved before them. */
+    private static final String[] ADDED_IN_V2 = {"xóa từ", "xoá từ"};
+    private static final String VERSION_LINE = "v2";
 
     private VoicePunctuationRules() {}
 
@@ -89,9 +100,12 @@ public final class VoicePunctuationRules {
         return rules;
     }
 
-    /** Stored form: one rule a line, "flags TAB phrase TAB mark"; flags "1"/"0" plus "b". */
+    /**
+     * Stored form: a version line, then one rule a line, "flags TAB phrase TAB mark"; flags
+     * "1"/"0" plus "b".
+     */
     public static String serialize(List<Rule> rules) {
-        StringBuilder out = new StringBuilder();
+        StringBuilder out = new StringBuilder(VERSION_LINE).append('\n');
         for (Rule rule : rules) {
             if (rule.phrase.isEmpty() || rule.mark.isEmpty()) continue;
             out.append(rule.enabled ? '1' : '0');
@@ -105,7 +119,9 @@ public final class VoicePunctuationRules {
     public static List<Rule> parse(String stored) {
         if (stored == null || stored.trim().isEmpty()) return defaults();
         List<Rule> rules = new ArrayList<>();
-        for (String line : stored.split("\n")) {
+        String[] lines = stored.split("\n");
+        boolean current = lines.length > 0 && VERSION_LINE.equals(lines[0].trim());
+        for (String line : lines) {
             String[] parts = line.split("\t", -1);
             if (parts.length != 3) continue;
             String mark = unescape(parts[2]);
@@ -113,7 +129,27 @@ public final class VoicePunctuationRules {
                     parts[0].indexOf('b') >= 0);
             if (rule.words.length > 0 && !rule.mark.isEmpty()) rules.add(rule);
         }
-        return rules.isEmpty() ? defaults() : rules;
+        if (rules.isEmpty()) return defaults();
+        if (!current) addMissing(rules, ADDED_IN_V2);
+        return rules;
+    }
+
+    /** Appends the named built-ins the list does not have yet, enabled. */
+    private static void addMissing(List<Rule> rules, String[] phrases) {
+        for (String phrase : phrases) {
+            String key = normalize(phrase);
+            boolean present = false;
+            for (Rule rule : rules) {
+                if (rule.key.equals(key)) {
+                    present = true;
+                    break;
+                }
+            }
+            if (present) continue;
+            for (String[] entry : DEFAULTS) {
+                if (entry[0].equals(phrase)) rules.add(new Rule(entry[0], entry[1], true, true));
+            }
+        }
     }
 
     /** Enabled rules, longest phrase first so "chấm hỏi" wins over "chấm". */
@@ -128,6 +164,7 @@ public final class VoicePunctuationRules {
 
     public static Kind kindOf(String mark) {
         if (mark == null || mark.isEmpty()) return Kind.OTHER;
+        if (DELETE_WORD_MARK.equals(mark)) return Kind.DELETE_WORD;
         if (mark.indexOf('\n') >= 0) return Kind.NEWLINE;
         if (mark.trim().isEmpty()) return Kind.SPACE;
         if (allIn(mark, CLOSING_CHARS)) return Kind.CLOSING;

@@ -21954,6 +21954,28 @@ Tercihler &gt; Tuş basımında titreşim gücü.</translation>
         <translation locale="nl">New line</translation>
         <translation locale="sw">New line</translation>
     </string>
+    <string name="gboard_patches_voice_punctuation_rules_delete_word">
+        <translation locale="en">Delete previous word</translation>
+        <translation locale="ru">Delete previous word</translation>
+        <translation locale="uk">Delete previous word</translation>
+        <translation locale="es">Delete previous word</translation>
+        <translation locale="pt">Delete previous word</translation>
+        <translation locale="de">Delete previous word</translation>
+        <translation locale="fr">Delete previous word</translation>
+        <translation locale="it">Delete previous word</translation>
+        <translation locale="pl">Delete previous word</translation>
+        <translation locale="tr">Delete previous word</translation>
+        <translation locale="ar">Delete previous word</translation>
+        <translation locale="fa">Delete previous word</translation>
+        <translation locale="hi">Delete previous word</translation>
+        <translation locale="zh">Delete previous word</translation>
+        <translation locale="ja">Delete previous word</translation>
+        <translation locale="ko">Delete previous word</translation>
+        <translation locale="id">Delete previous word</translation>
+        <translation locale="vi">Xóa từ trước</translation>
+        <translation locale="nl">Delete previous word</translation>
+        <translation locale="sw">Delete previous word</translation>
+    </string>
     <string name="gboard_patches_voice_punctuation_rules_space">
         <translation locale="en">Space</translation>
         <translation locale="ru">Space</translation>

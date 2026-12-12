@@ -43,6 +43,13 @@ public final class GboardVoicePunctuationRuntime {
     private static String[] lastSegments;
     private static List<String> pendingKeys;
     private static final Set<String> CONFIRMED = new LinkedHashSet<>();
+    /** "Xóa từ" commands whose word is in the committed text: to delete, and deleted. */
+    private static final Set<String> DELETES_PENDING = new LinkedHashSet<>();
+    private static final Set<String> DELETES_DONE = new LinkedHashSet<>();
+    /** The converted text of the latest hypothesis; what voice typing has put in the field. */
+    private static String lastOutput = "";
+    /** The latest hypothesis was the recognizer's final one for its utterance. */
+    private static boolean lastFinal;
     private static long lastResultAt = -1L;
     private static int sequence;
     private static boolean applying;
@@ -87,6 +94,12 @@ public final class GboardVoicePunctuationRuntime {
             lastResultAt = SystemClock.uptimeMillis();
 
             boolean composing = candStart >= 0 && candEnd > candStart;
+            if (lastFinal && !composing) {
+                // A new utterance: word positions start over.
+                CONFIRMED.clear();
+                DELETES_DONE.clear();
+            }
+            lastFinal = proto.isFinal(result);
             if (!composing || !beforeKnown) {
                 utteranceBefore = readBefore(service, composing);
                 beforeKnown = utteranceBefore != null;
@@ -109,7 +122,11 @@ public final class GboardVoicePunctuationRuntime {
             debug("hyp#" + sequence + (Looper.myLooper() == Looper.getMainLooper() ? "" : " bg")
                     + " " + proto.describe(result) + " cand=" + candStart + ","
                     + candEnd + " before=" + quote(tail(utteranceBefore)) + " pending="
-                    + (pendingKeys != null) + " out=" + quote(converted.text));
+                    + (pendingKeys != null) + " out=" + quote(converted.text)
+                    + (converted.committedDeletes.isEmpty() ? ""
+                            : " deletes=" + converted.committedDeletes));
+            lastOutput = converted.text;
+            noteCommittedDeletes(converted.committedDeletes);
             if (!converted.changed) return result;
             noteNewline(converted.text);
             Object rebuilt = proto.rebuild(result, converted.segments);
@@ -132,6 +149,9 @@ public final class GboardVoicePunctuationRuntime {
             if (applying) return;
             boolean composing = candidatesStart >= 0 && candidatesEnd > candidatesStart;
             if (!composing) beforeKnown = false;
+            if (!composing && !DELETES_PENDING.isEmpty()) {
+                MAIN.post(() -> applyCommittedDeletes(service));
+            }
             long now = SystemClock.uptimeMillis();
             if (lastResultAt < 0 || now - lastResultAt > VOICE_RECENT_MS) {
                 if (composing && probes < 3) {
@@ -161,6 +181,10 @@ public final class GboardVoicePunctuationRuntime {
         beforeKnown = false;
         lineStart = -1;
         CONFIRMED.clear();
+        DELETES_PENDING.clear();
+        DELETES_DONE.clear();
+        lastOutput = "";
+        lastFinal = false;
     }
 
     /** The speaker paused after a spoken mark: convert it and show the hypothesis again. */
@@ -191,17 +215,23 @@ public final class GboardVoicePunctuationRuntime {
                     segments, beforeKnown ? utteranceBefore : null,
                     GboardVoiceExtrasSettings.activeRules(), CONFIRMED,
                     GboardVoiceExtrasSettings.autoCapitalizeEnabled());
-            debug("fire keys=" + keys + " out=" + quote(converted.text));
+            debug("fire keys=" + keys + " out=" + quote(converted.text)
+                    + (converted.committedDeletes.isEmpty() ? ""
+                            : " deletes=" + converted.committedDeletes));
             if (!converted.changed) return;
             Object rebuilt = proto.rebuild(result, converted.segments);
             if (rebuilt == null) return;
             noteNewline(converted.text);
+            lastOutput = converted.text;
+            noteCommittedDeletes(converted.committedDeletes);
             applying = true;
             try {
                 proto.dispatch(sink, rebuilt, lastOptions, lastExtra);
             } finally {
                 applying = false;
             }
+            // An emptied hypothesis may leave nothing composing: the word can go right away.
+            MAIN.post(() -> applyCommittedDeletes(service));
         } catch (Throwable failure) {
             applying = false;
             debug("fire failed " + failure);
@@ -240,6 +270,73 @@ public final class GboardVoicePunctuationRuntime {
         } catch (Throwable failure) {
             applying = false;
             debug("committed rewrite failed " + failure);
+        }
+    }
+
+    private static void noteCommittedDeletes(List<String> keys) {
+        for (String key : keys) {
+            if (!DELETES_DONE.contains(key)) DELETES_PENDING.add(key);
+        }
+    }
+
+    /**
+     * "Xóa từ" said before any other word of its utterance: once nothing is composing, remove
+     * the last word of the text before what this utterance typed.
+     */
+    private static void applyCommittedDeletes(InputMethodService service) {
+        if (DELETES_PENDING.isEmpty() || service == null) return;
+        if ((candStart >= 0 && candEnd > candStart) || selStart != selEnd) return;
+        int count = DELETES_PENDING.size();
+        DELETES_DONE.addAll(DELETES_PENDING);
+        DELETES_PENDING.clear();
+        try {
+            InputConnection connection = service.getCurrentInputConnection();
+            if (connection == null) return;
+            CharSequence read = connection.getTextBeforeCursor(1024, 0);
+            if (read == null) return;
+            String text = read.toString();
+            String tail = lastOutput == null ? "" : lastOutput;
+            if (!text.endsWith(tail)) {
+                debug("delete word skipped: field does not end with " + quote(tail));
+                return;
+            }
+            String head = text.substring(0, text.length() - tail.length());
+            String kept = head;
+            for (int index = 0; index < count; index++) {
+                String shorter = VoicePunctuationTransformer.dropLastWord(kept);
+                if (shorter == null) break;
+                kept = shorter;
+            }
+            if (kept.equals(head)) return;
+            boolean space = !tail.isEmpty() && !kept.isEmpty()
+                    && !Character.isWhitespace(kept.charAt(kept.length() - 1))
+                    && !Character.isWhitespace(tail.charAt(0));
+            String wanted = kept + (space ? " " : "") + tail;
+            int common = 0;
+            int limit = Math.min(text.length(), wanted.length());
+            while (common < limit && text.charAt(common) == wanted.charAt(common)) common++;
+            int deleteCount = text.length() - common;
+            String replacement = wanted.substring(common);
+            boolean viaGboard = replaceViaGboard(service, deleteCount, replacement);
+            if (!viaGboard) {
+                applying = true;
+                connection.beginBatchEdit();
+                try {
+                    if (connection.deleteSurroundingText(deleteCount, 0)
+                            && !replacement.isEmpty()) {
+                        connection.commitText(replacement, 1);
+                    }
+                } finally {
+                    connection.endBatchEdit();
+                    applying = false;
+                }
+            }
+            beforeKnown = false;
+            debug("deleted " + count + " word(s) before " + quote(tail) + " now "
+                    + quote(tail(wanted)) + " viaGboard=" + viaGboard);
+        } catch (Throwable failure) {
+            applying = false;
+            debug("delete word failed " + failure);
         }
     }
 
@@ -431,6 +528,17 @@ public final class GboardVoicePunctuationRuntime {
                 debug("rebuild failed " + failure);
                 return null;
             }
+        }
+
+        /** The recognizer marks its last hypothesis of an utterance as final. */
+        boolean isFinal(Object result) {
+            try {
+                for (Object segment : (List<?>) list.get(result)) {
+                    if (flags[0].getBoolean(segment)) return true;
+                }
+            } catch (Throwable ignored) {
+            }
+            return false;
         }
 
         void dispatch(Object sink, Object result, Object options, String extra)

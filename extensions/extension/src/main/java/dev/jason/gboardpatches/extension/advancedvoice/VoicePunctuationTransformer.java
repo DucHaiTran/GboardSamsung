@@ -31,11 +31,14 @@ final class VoicePunctuationTransformer {
         final String text;
         final String[] segments;
         final boolean changed;
+        /** Keys of "delete word" commands with no word before them here: theirs is committed. */
+        final List<String> committedDeletes;
 
-        Result(String text, String[] segments, boolean changed) {
+        Result(String text, String[] segments, boolean changed, List<String> committedDeletes) {
             this.text = text;
             this.segments = segments;
             this.changed = changed;
+            this.committedDeletes = committedDeletes;
         }
     }
 
@@ -170,11 +173,33 @@ final class VoicePunctuationTransformer {
                 pos = lead;
             }
         }
+        List<String> committedDeletes = new ArrayList<>();
         for (Occurrence occurrence : occurrences) {
             Token firstToken = tokens.get(occurrence.first);
             Token lastToken = tokens.get(occurrence.first + occurrence.rule.words.length - 1);
             VoicePunctuationRules.Kind kind = occurrence.rule.kind;
             int phraseStart = Math.max(pos, firstToken.start);
+            if (kind == VoicePunctuationRules.Kind.DELETE_WORD) {
+                if (phraseStart > pos) {
+                    pieces.add(new Piece(pos, phraseStart, raw.substring(pos, phraseStart), true));
+                }
+                String kept = dropLastWord(joined(pieces));
+                if (kept == null) {
+                    // Nothing said before it in this hypothesis: the word is in the field.
+                    committedDeletes.add(key(tokens, occurrence.first, occurrence.rule));
+                    kept = "";
+                }
+                truncate(pieces, kept.length());
+                int after = lastToken.end;
+                if (kept.isEmpty() || kept.endsWith("\n")) {
+                    while (after < raw.length() && Character.isWhitespace(raw.charAt(after))) {
+                        after++;
+                    }
+                }
+                pieces.add(new Piece(phraseStart, after, "", false, lastToken.end - 1));
+                pos = after;
+                continue;
+            }
             int replaceFrom = phraseStart;
             boolean attachLeft = kind == VoicePunctuationRules.Kind.CLOSING
                     || kind == VoicePunctuationRules.Kind.NEWLINE
@@ -229,7 +254,61 @@ final class VoicePunctuationTransformer {
         for (Piece piece : pieces) out.append(piece.text);
         String text = out.toString();
         String[] result = split(pieces, segments, raw.length());
-        return new Result(text, result, !text.equals(raw));
+        return new Result(text, result, !text.equals(raw), committedDeletes);
+    }
+
+    private static String joined(List<Piece> pieces) {
+        StringBuilder out = new StringBuilder();
+        for (Piece piece : pieces) out.append(piece.text);
+        return out.toString();
+    }
+
+    /** Keeps the first length characters of the pieces' text. */
+    private static void truncate(List<Piece> pieces, int length) {
+        int remaining = length;
+        for (Piece piece : pieces) {
+            int size = piece.text.length();
+            if (remaining >= size) {
+                remaining -= size;
+            } else {
+                piece.text = piece.text.substring(0, remaining);
+                remaining = 0;
+            }
+        }
+    }
+
+    /**
+     * The text without its last word and the spaces around it, as "xóa từ" wants. A run of
+     * symbols (a mark) or a line break counts as one word. Null when there is no word.
+     */
+    static String dropLastWord(String text) {
+        if (text == null) return null;
+        int index = text.length();
+        while (index > 0 && isSpace(text.charAt(index - 1))) index--;
+        if (index == 0) return null;
+        if (text.charAt(index - 1) == '\n') {
+            index--;
+        } else {
+            boolean word = isWordCodePoint(text.codePointBefore(index));
+            while (index > 0) {
+                int cp = text.codePointBefore(index);
+                if (Character.isWhitespace(cp) || isWordCodePoint(cp) != word) break;
+                index -= Character.charCount(cp);
+            }
+        }
+        while (index > 0 && isSpace(text.charAt(index - 1))) index--;
+        return text.substring(0, index);
+    }
+
+    private static boolean isSpace(char c) {
+        return c != '\n' && Character.isWhitespace(c) || c == '\u00A0';
+    }
+
+    private static boolean isWordCodePoint(int cp) {
+        if (Character.isLetterOrDigit(cp) || cp == '_') return true;
+        int type = Character.getType(cp);
+        return type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK
+                || type == Character.ENCLOSING_MARK;
     }
 
     /** Drops spaces that a mark before this one left at the end of the output. */

@@ -2607,8 +2607,67 @@ public final class GboardSecondToolbarRuntime {
                     }
                 }
                 changed |= enforceBalance(holder, container, scope);
+                if (scope.isShown()) {
+                    centreReference = headerRow(holder, container, scope);
+                }
             }
+            centreVoiceStatus(holder, centreReference);
             return changed;
+        }
+
+        private static View centreReference;
+        /** Gboard 18.5.4's voice status text ("Speak now", "Listening…"). */
+        private static final int STATUS_TEXT_ID = 0x7f0b2a3a;
+        private static WeakReference<View> statusRef = new WeakReference<>(null);
+        private static long statusSearchedAt;
+        private static int statusLoggedShift = Integer.MIN_VALUE;
+
+        /**
+         * Gboard pads the voice status text to make up for the key on the right of the header
+         * only, so the keys this patch adds on the left push it off centre. A translation puts
+         * it on the keyboard's centre line without another layout pass.
+         */
+        private static void centreVoiceStatus(View holder, View reference) {
+            try {
+                View status = statusRef.get();
+                long now = android.os.SystemClock.uptimeMillis();
+                if ((status == null || !status.isAttachedToWindow())
+                        && now - statusSearchedAt > 300L) {
+                    statusSearchedAt = now;
+                    View found = holder.getRootView().findViewById(STATUS_TEXT_ID);
+                    status = found instanceof TextView
+                            && found.getClass().getName().endsWith("AutoCenterScaleTextView")
+                            ? found : null;
+                    statusRef = new WeakReference<>(status);
+                }
+                if (status == null || reference == null || !status.isShown()
+                        || status.getWidth() <= 0 || reference.getWidth() <= 0) {
+                    return;
+                }
+                if (status.getParent() instanceof ViewGroup parent && parent.getClipToPadding()) {
+                    parent.setClipToPadding(false);
+                }
+                int[] location = new int[2];
+                status.getLocationOnScreen(location);
+                float shift = status.getTranslationX();
+                float textCentre = location[0] - shift + (status.getPaddingLeft()
+                        + status.getWidth() - status.getPaddingRight()) / 2f;
+                reference.getLocationOnScreen(location);
+                float target = location[0] + reference.getWidth() / 2f;
+                int wanted = Math.round(target - textCentre);
+                if (Math.abs(wanted - shift) < 1f) {
+                    return;
+                }
+                status.setTranslationX(wanted);
+                if (wanted != statusLoggedShift) {
+                    statusLoggedShift = wanted;
+                    dev.jason.gboardpatches.extension.advancedvoice.GboardVoicePunctuationRuntime
+                            .log("voice status shift " + Math.round(shift) + "->" + wanted
+                                    + " text=" + describeView(status) + " centre="
+                                    + Math.round(textCentre) + " target=" + Math.round(target));
+                }
+            } catch (Throwable ignored) {
+            }
         }
 
         /**

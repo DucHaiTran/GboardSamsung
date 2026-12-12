@@ -27,7 +27,7 @@ final class GboardVoicePunctuationRulesFeature implements GboardPatchesSettingsC
     private static final String SPACE_SYMBOL = "␣";
     private static final String[] QUICK_MARKS = {
             ".", ",", "?", "!", ":", ";", "…", "(", ")", "\"", "-", "/", NEWLINE_SYMBOL,
-            SPACE_SYMBOL};
+            SPACE_SYMBOL, VoicePunctuationRules.DELETE_WORD_MARK};
 
     private final Context context;
 
@@ -111,6 +111,10 @@ final class GboardVoicePunctuationRulesFeature implements GboardPatchesSettingsC
         if (" ".equals(mark)) {
             return SPACE_SYMBOL + " "
                     + text(ctx, R.string.gboard_patches_voice_punctuation_rules_space);
+        }
+        if (VoicePunctuationRules.DELETE_WORD_MARK.equals(mark)) {
+            return mark + " "
+                    + text(ctx, R.string.gboard_patches_voice_punctuation_rules_delete_word);
         }
         return mark;
     }

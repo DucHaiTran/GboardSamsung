@@ -22,6 +22,38 @@ import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
  * In-process lifecycle and Access Point catalog/dispatch bridge for the persistent Second Toolbar Row.
  */
 public final class GboardSecondToolbarLifecycleRuntime {
+    private static final java.util.Map<String, android.graphics.drawable.Drawable.ConstantState>
+            PATCH_ICONS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * The icon the toolbar editor shows for a button: this patch draws its own for the edit
+     * buttons (select all is an A in a box), Gboard's catalog icon for the rest.
+     */
+    static android.graphics.drawable.Drawable patchIcon(Context context, String token,
+            android.graphics.drawable.Drawable fallback) {
+        if (context == null || token == null || !dev.jason.gboardpatches.extension
+                .editingaccesspoints.GboardEditingAccessPointIcons.hasIcon(token)) {
+            return fallback;
+        }
+        try {
+            String key = token + "@" + context.getResources().getDisplayMetrics().densityDpi;
+            android.graphics.drawable.Drawable.ConstantState state = PATCH_ICONS.get(key);
+            if (state == null) {
+                android.graphics.drawable.Icon icon = dev.jason.gboardpatches.extension
+                        .editingaccesspoints.GboardEditingAccessPointIcons
+                        .createIcon(context, token);
+                android.graphics.drawable.Drawable drawn =
+                        icon != null ? icon.loadDrawable(context) : null;
+                state = drawn != null ? drawn.getConstantState() : null;
+                if (state == null) return drawn != null ? drawn : fallback;
+                PATCH_ICONS.put(key, state);
+            }
+            return state.newDrawable(context.getResources()).mutate();
+        } catch (Throwable ignored) {
+            return fallback;
+        }
+    }
+
     private static final String TAG = "GboardPatches";
     private static volatile GboardAccessPointCatalogBinding catalogBinding;
     private static volatile ClassLoader catalogBindingLoader;
@@ -70,7 +102,8 @@ public final class GboardSecondToolbarLifecycleRuntime {
                 for (String token : snapshot.selectedTokens) {
                     DiscoveredAccessPoint ap = binding.findAccessPoint(controller, context, token);
                     if (ap != null) {
-                        buttons.add(new ToolbarButton(ap.token, ap.label, ap.drawable, ap.disabled));
+                        buttons.add(new ToolbarButton(ap.token, ap.label,
+                                patchIcon(context, ap.token, ap.drawable), ap.disabled));
                     }
                 }
                 boolean catalogReady = !buttons.isEmpty() || binding.hasCatalogEntries(controller);
@@ -98,7 +131,7 @@ public final class GboardSecondToolbarLifecycleRuntime {
                     return null;
                 }
                 DiscoveredAccessPoint ap = binding.findAccessPoint(controller, context, token);
-                return ap != null ? ap.drawable : null;
+                return ap != null ? patchIcon(context, token, ap.drawable) : null;
             } catch (Throwable failure) {
                 return null;
             }
