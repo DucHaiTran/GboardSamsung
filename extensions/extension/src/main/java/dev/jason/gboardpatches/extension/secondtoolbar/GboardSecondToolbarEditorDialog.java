@@ -237,6 +237,10 @@ final class GboardSecondToolbarEditorDialog {
             case "text_edit_arrow_right" -> R.string.gboard_edit_ap_label_arrow_right;
             case "text_edit_arrow_up" -> R.string.gboard_edit_ap_label_arrow_up;
             case "text_edit_arrow_down" -> R.string.gboard_edit_ap_label_arrow_down;
+            case "text_edit_delete_word" -> R.string.gboard_edit_ap_label_delete_word;
+            case "text_edit_delete_all" -> R.string.gboard_edit_ap_label_delete_all;
+            case "text_edit_undo" -> R.string.gboard_edit_ap_label_undo;
+            case "text_edit_redo" -> R.string.gboard_edit_ap_label_redo;
             default -> 0;
         };
     }

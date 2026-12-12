@@ -262,6 +262,7 @@ public final class GboardAdvancedVoiceSettingsFeature
                 disableVoiceBeepRow.setDecoration(new GboardPatchesSettingsContract.RowDecoration().highlightDot(true));
             }
             behaviorRows.add(disableVoiceBeepRow);
+            GboardVoiceExtrasRows.add(host, context, preferences, behaviorRows);
 
             List<GboardPatchesSettingsContract.Row> informationRows =
                     new ArrayList<GboardPatchesSettingsContract.Row>();

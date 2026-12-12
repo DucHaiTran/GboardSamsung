@@ -90,6 +90,21 @@ public final class GboardSecondToolbarLifecycleRuntime {
         }
 
         @Override
+        public android.graphics.drawable.Drawable findIcon(Context context, String token) {
+            try {
+                Object controller = GboardAccessPointContributionsRuntime.activeController();
+                GboardAccessPointCatalogBinding binding = resolveCatalogBinding(controller);
+                if (controller == null || binding == null || context == null) {
+                    return null;
+                }
+                DiscoveredAccessPoint ap = binding.findAccessPoint(controller, context, token);
+                return ap != null ? ap.drawable : null;
+            } catch (Throwable failure) {
+                return null;
+            }
+        }
+
+        @Override
         public boolean triggerButton(InputMethodService service, String token) {
             try {
                 Object controller = GboardAccessPointContributionsRuntime.activeController();
@@ -191,7 +206,7 @@ public final class GboardSecondToolbarLifecycleRuntime {
     }
 
     /** Presses Gboard's real 4-squares menu key on behalf of the second row's menu button. */
-    static boolean triggerHeaderSoftKey(InputMethodService service, Object softKeyView) {
+    public static boolean triggerHeaderSoftKey(InputMethodService service, Object softKeyView) {
         try {
             Object controller = GboardAccessPointContributionsRuntime.activeController();
             GboardAccessPointCatalogBinding binding = resolveCatalogBinding(controller);
@@ -204,6 +219,10 @@ public final class GboardSecondToolbarLifecycleRuntime {
 
     public static void start(Object service) {
         try {
+            if (service instanceof android.content.Context context) {
+                dev.jason.gboardpatches.extension.advancedvoice.GboardVoiceLanguageRuntime
+                        .onSessionStarted(context);
+            }
             ensureToolbarHostInstalled();
             GboardSecondToolbarRuntime.onInputViewStarted(service);
         } catch (Throwable failure) {
@@ -213,6 +232,8 @@ public final class GboardSecondToolbarLifecycleRuntime {
 
     public static void end() {
         try {
+            dev.jason.gboardpatches.extension.advancedvoice.GboardVoicePunctuationRuntime
+                    .onSessionEnded();
             GboardSecondToolbarRuntime.onSessionEnded();
         } catch (Throwable failure) {
             logWarningSafely("Second Toolbar end hook failed", failure);

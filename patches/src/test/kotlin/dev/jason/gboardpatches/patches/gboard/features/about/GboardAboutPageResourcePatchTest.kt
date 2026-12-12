@@ -7,7 +7,7 @@ import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PATCH_ADAPTER_URL
 import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PATCH_AUTHOR
 import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PATCH_AUTHOR_URL
 import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PATCH_REPOSITORY_URL
-import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PATCH_VERSION
+import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PATCH_DISPLAY_VERSION
 import java.io.ByteArrayInputStream
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
@@ -44,24 +44,24 @@ class GboardAboutPageResourcePatchTest {
         assertEquals("https://github.com/vortexnode", GBOARD_PATCH_ADAPTER_URL)
         assertAboutRow(
             element = children[4],
+            key = "gboard_about_patch_version",
+            title = "Bản vá GboardSamsung – Phiên bản $GBOARD_PATCH_DISPLAY_VERSION",
+            summary = "",
+            intentUrl = GBOARD_PATCH_REPOSITORY_URL,
+        )
+        assertAboutRow(
+            element = children[5],
             key = "gboard_about_author",
             title = "Author",
             summary = GBOARD_PATCH_AUTHOR,
             intentUrl = GBOARD_PATCH_AUTHOR_URL,
         )
         assertAboutRow(
-            element = children[5],
+            element = children[6],
             key = "gboard_about_adapted_by",
             title = "Modified and adapted by",
             summary = GBOARD_PATCH_ADAPTER,
             intentUrl = GBOARD_PATCH_ADAPTER_URL,
-        )
-        assertAboutRow(
-            element = children[6],
-            key = "gboard_about_patch_version",
-            title = "Patch Version",
-            summary = GBOARD_PATCH_VERSION,
-            intentUrl = GBOARD_PATCH_REPOSITORY_URL,
         )
     }
 
@@ -86,9 +86,9 @@ class GboardAboutPageResourcePatchTest {
         assertEquals(
             listOf(
                 ABOUT_VERSION_KEY_REF,
+                "gboard_about_patch_version",
                 "gboard_about_author",
                 "gboard_about_adapted_by",
-                "gboard_about_patch_version",
             ),
             children.takeLast(4).map { androidAttribute(it, "key") },
         )
@@ -105,9 +105,9 @@ class GboardAboutPageResourcePatchTest {
         val children = document.documentElement.childElements().toList()
         assertEquals(7, children.size)
         assertEquals(ABOUT_VERSION_SANITIZED_KEY_REF, androidAttribute(children[3], "key"))
-        assertEquals("gboard_about_author", androidAttribute(children[4], "key"))
-        assertEquals("gboard_about_adapted_by", androidAttribute(children[5], "key"))
-        assertEquals("gboard_about_patch_version", androidAttribute(children[6], "key"))
+        assertEquals("gboard_about_patch_version", androidAttribute(children[4], "key"))
+        assertEquals("gboard_about_author", androidAttribute(children[5], "key"))
+        assertEquals("gboard_about_adapted_by", androidAttribute(children[6], "key"))
     }
 
     @Test
@@ -122,9 +122,9 @@ class GboardAboutPageResourcePatchTest {
         val children = document.documentElement.childElements().toList()
         assertEquals(7, children.size)
         assertEquals(ABOUT_VERSION_KEY_REF, androidAttribute(children[3], "key"))
-        assertEquals("gboard_about_author", androidAttribute(children[4], "key"))
-        assertEquals("gboard_about_adapted_by", androidAttribute(children[5], "key"))
-        assertEquals("gboard_about_patch_version", androidAttribute(children[6], "key"))
+        assertEquals("gboard_about_patch_version", androidAttribute(children[4], "key"))
+        assertEquals("gboard_about_author", androidAttribute(children[5], "key"))
+        assertEquals("gboard_about_adapted_by", androidAttribute(children[6], "key"))
     }
 
     @Test
@@ -150,9 +150,9 @@ class GboardAboutPageResourcePatchTest {
         assertTrue(children[3].isSameNode(titleDecoy))
         assertTrue(children[4].isSameNode(oldKeyDecoy))
         assertTrue(children[5].isSameNode(stockVersion))
-        assertEquals("gboard_about_author", androidAttribute(children[6], "key"))
-        assertEquals("gboard_about_adapted_by", androidAttribute(children[7], "key"))
-        assertEquals("gboard_about_patch_version", androidAttribute(children[8], "key"))
+        assertEquals("gboard_about_patch_version", androidAttribute(children[6], "key"))
+        assertEquals("gboard_about_author", androidAttribute(children[7], "key"))
+        assertEquals("gboard_about_adapted_by", androidAttribute(children[8], "key"))
     }
 
     @Test
@@ -241,7 +241,7 @@ class GboardAboutPageResourcePatchTest {
         assertEquals(ABOUT_PREFERENCE_CLASS, element.tagName)
         assertEquals(key, androidAttribute(element, "key"))
         assertEquals(title, androidAttribute(element, "title"))
-        assertEquals(summary, androidAttribute(element, "summary"))
+        assertEquals(summary.ifEmpty { null }, androidAttribute(element, "summary"))
         assertEquals("false", androidAttribute(element, "persistent"))
         assertEquals("false", androidAttribute(element, "focusable"))
         assertEquals("true", androidAttribute(element, "selectable"))

@@ -120,6 +120,26 @@ public final class GboardEditingAccessPointIcons {
                     + "L636,348q11-11 28-11t28,11t11,28t-11,28L508,588q-6,6-13,8.5"
                     + "T480,599t-15-2.5Z";
 
+    // Material Symbols paths (viewBox 0 -960 960 960); shifted down by 960 when drawn.
+    private static final String PATH_UNDO =
+            "M280-200v-80h284q63 0 109.5-40T720-420q0-60-46.5-100T564-560H312l104 104-56 56"
+                    + "-200-200 200-200 56 56-104 104h252q97 0 166.5 63T800-420q0 94-69.5 157"
+                    + "T564-200H280Z";
+    private static final String PATH_REDO =
+            "M396-200q-97 0-166.5-63T160-420q0-94 69.5-157T396-640h252L544-744l56-56 200 200"
+                    + "-200 200-56-56 104-104H396q-63 0-109.5 40T240-420q0 60 46.5 100T396-280"
+                    + "h284v80H396Z";
+    // Backspace key outline with a bar inside: removes one word.
+    private static final String PATH_DELETE_WORD =
+            "M360-160q-19 0-36-8.5T296-192L80-480l216-288q11-15 28-23.5t36-8.5h440q33 0 56.5"
+                    + " 23.5T880-720v480q0 33-23.5 56.5T800-160H360ZM180-480l180 240h440v-480"
+                    + "H360L180-480ZM400-440v-80h320v80H400Z";
+    // Trash can with sweep lines: clears the whole field.
+    private static final String PATH_DELETE_ALL =
+            "M600-240v-80h160v80H600Zm0-320v-80h280v80H600Zm0 160v-80h240v80H600Z"
+                    + "M120-680v-80h120v-40h120v40h160v80H120Zm40 80h360v320q0 33-23.5 56.5"
+                    + "T440-200H240q-33 0-56.5-23.5T160-280v-320Zm80 80v240h200v-240H240Z";
+
     private GboardEditingAccessPointIcons() {
     }
 
@@ -147,6 +167,11 @@ public final class GboardEditingAccessPointIcons {
             Path scaled = new Path();
             Matrix matrix = new Matrix();
             float scale = sizePx / spec.viewport;
+            if (spec.translateY != 0f) {
+                Matrix shift = new Matrix();
+                shift.setTranslate(0f, spec.translateY);
+                source.transform(shift);
+            }
             if (spec.flipHorizontal) {
                 matrix.setScale(-scale, scale);
                 matrix.postTranslate(sizePx, 0f);
@@ -204,6 +229,14 @@ public final class GboardEditingAccessPointIcons {
                 return new IconSpec(PATH_ARROW_RIGHT, VIEWPORT_960, false);
             case "text_edit_arrow_up":
                 return new IconSpec(PATH_ARROW_UP, VIEWPORT_960, false);
+            case "text_edit_undo":
+                return new IconSpec(PATH_UNDO, VIEWPORT_960, false, VIEWPORT_960);
+            case "text_edit_redo":
+                return new IconSpec(PATH_REDO, VIEWPORT_960, false, VIEWPORT_960);
+            case "text_edit_delete_word":
+                return new IconSpec(PATH_DELETE_WORD, VIEWPORT_960, false, VIEWPORT_960);
+            case "text_edit_delete_all":
+                return new IconSpec(PATH_DELETE_ALL, VIEWPORT_960, false, VIEWPORT_960);
             case "text_edit_arrow_down":
                 return new IconSpec(PATH_ARROW_DOWN, VIEWPORT_960, false);
             default:
@@ -215,11 +248,17 @@ public final class GboardEditingAccessPointIcons {
         final String pathData;
         final float viewport;
         final boolean flipHorizontal;
+        final float translateY;
 
         IconSpec(String pathData, float viewport, boolean flipHorizontal) {
+            this(pathData, viewport, flipHorizontal, 0f);
+        }
+
+        IconSpec(String pathData, float viewport, boolean flipHorizontal, float translateY) {
             this.pathData = pathData;
             this.viewport = viewport;
             this.flipHorizontal = flipHorizontal;
+            this.translateY = translateY;
         }
     }
 }

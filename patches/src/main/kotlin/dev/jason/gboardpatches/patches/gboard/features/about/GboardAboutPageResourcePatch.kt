@@ -10,7 +10,7 @@ import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PATCH_ADAPTER_URL
 import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PATCH_AUTHOR
 import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PATCH_AUTHOR_URL
 import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PATCH_REPOSITORY_URL
-import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PATCH_VERSION
+import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PATCH_DISPLAY_VERSION
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
@@ -66,6 +66,16 @@ internal fun applyGboardAboutPagePatch(aboutDocument: Document) {
         "Unexpected 18.5.4 version preference identity or metadata in $ABOUT_XML"
     }
 
+    // Directly under Gboard's own version line: "Bản vá GboardSamsung – Phiên bản 4.22.0+N".
+    val patchVersionPreference = ensureAboutPreference(
+        document = aboutDocument,
+        key = "gboard_about_patch_version",
+        title = "Bản vá GboardSamsung – Phiên bản $GBOARD_PATCH_DISPLAY_VERSION",
+        summary = "",
+        intentUrl = GBOARD_PATCH_REPOSITORY_URL
+    )
+    screen.insertAfter(patchVersionPreference, versionPreference)
+
     val authorPreference = ensureAboutPreference(
         document = aboutDocument,
         key = "gboard_about_author",
@@ -73,7 +83,7 @@ internal fun applyGboardAboutPagePatch(aboutDocument: Document) {
         summary = GBOARD_PATCH_AUTHOR,
         intentUrl = GBOARD_PATCH_AUTHOR_URL
     )
-    screen.insertAfter(authorPreference, versionPreference)
+    screen.insertAfter(authorPreference, patchVersionPreference)
 
     val adaptedByPreference = ensureAboutPreference(
         document = aboutDocument,
@@ -84,14 +94,6 @@ internal fun applyGboardAboutPagePatch(aboutDocument: Document) {
     )
     screen.insertAfter(adaptedByPreference, authorPreference)
 
-    val patchVersionPreference = ensureAboutPreference(
-        document = aboutDocument,
-        key = "gboard_about_patch_version",
-        title = "Patch Version",
-        summary = GBOARD_PATCH_VERSION,
-        intentUrl = GBOARD_PATCH_REPOSITORY_URL
-    )
-    screen.insertAfter(patchVersionPreference, adaptedByPreference)
 }
 
 private fun ensureAboutPreference(
@@ -121,7 +123,11 @@ private fun ensureAboutPreference(
     preference.setAndroidAttribute("title", title)
     preference.setAndroidAttribute("selectable", if (intentUrl != null) "true" else "false")
     preference.setAndroidAttribute("key", key)
-    preference.setAndroidAttribute("summary", summary)
+    if (summary.isEmpty()) {
+        preference.removeAttributeNS(ANDROID_NS, "summary")
+    } else {
+        preference.setAndroidAttribute("summary", summary)
+    }
     if (intentUrl != null) {
         val intent = preference.ensureIntent()
         intent.setAndroidAttribute("action", "android.intent.action.VIEW")

@@ -112,6 +112,11 @@ android {
             "\"https://github.com/vortexnode/GboardSamsung\""
         )
         buildConfigField("String", "PATCH_VERSION", "\"${project.version}\"")
+        buildConfigField(
+            "String",
+            "PATCH_DISPLAY_VERSION",
+            "\"${project.version}+${project.findProperty("patchRevision") ?: "0"}\""
+        )
     }
 
     sourceSets.named("main") {

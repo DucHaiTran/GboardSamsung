@@ -4171,7 +4171,7 @@ public final class GboardPatchesSettingsActivity extends Activity
                 features,
                 BuildConfig.PATCH_AUTHOR,
                 BuildConfig.PATCH_ADAPTER,
-                BuildConfig.PATCH_VERSION,
+                BuildConfig.PATCH_DISPLAY_VERSION,
                 () -> openExternalUrl(ABOUT_AUTHOR_URL),
                 () -> openExternalUrl(ABOUT_ADAPTER_URL),
                 () -> openExternalUrl(ABOUT_PATCH_REPOSITORY_URL));

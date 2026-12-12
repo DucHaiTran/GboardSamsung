@@ -97,6 +97,7 @@ public final class GboardSecondToolbarSettings {
                     preferences,
                     GboardSecondToolbarConfig.PREF_KEY_TOKENS_JSON,
                     "");
+            tokensRaw = migrateEditTokens(preferences, tokensRaw);
             return new Snapshot(
                     true,
                     toolbarToggleEnabled,
@@ -192,6 +193,30 @@ public final class GboardSecondToolbarSettings {
                     GboardSecondToolbarConfig.DEFAULT_ROW_HEIGHT_PERCENT,
                     GboardSecondToolbarConfig.defaultTokens(),
                     Collections.emptyList());
+        }
+    }
+
+    static String migrateEditTokens(SharedPreferences preferences, String tokensRaw) {
+        try {
+            if (preferences.getBoolean(GboardSecondToolbarConfig.PREF_KEY_EDIT_TOKENS_MIGRATED, false)) {
+                return tokensRaw;
+            }
+            String migrated = tokensRaw;
+            if (tokensRaw != null && !tokensRaw.trim().isEmpty()) {
+                migrated = GboardSecondToolbarConfig.serializeTokensJson(
+                        GboardSecondToolbarConfig.appendMissing(
+                                GboardSecondToolbarConfig.parseTokensJson(tokensRaw),
+                                GboardSecondToolbarConfig.MIGRATION_EDIT_TOKENS));
+            }
+            SharedPreferences.Editor editor = preferences.edit()
+                    .putBoolean(GboardSecondToolbarConfig.PREF_KEY_EDIT_TOKENS_MIGRATED, true);
+            if (migrated != null && !migrated.equals(tokensRaw)) {
+                editor.putString(GboardSecondToolbarConfig.PREF_KEY_TOKENS_JSON, migrated);
+            }
+            editor.apply();
+            return migrated;
+        } catch (Throwable ignored) {
+            return tokensRaw;
         }
     }
 

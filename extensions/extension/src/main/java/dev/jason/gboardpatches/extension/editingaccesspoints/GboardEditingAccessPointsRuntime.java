@@ -15,6 +15,11 @@ public final class GboardEditingAccessPointsRuntime {
 
     private GboardEditingAccessPointsRuntime() {}
 
+    /** The live IME service, or null; never retained strongly. */
+    public static InputMethodService currentService() {
+        return service.get();
+    }
+
     public static boolean enabled(Context context, EditorAction action) {
         try {
             SharedPreferences preferences = GboardPatchesSettings.preferences(context);

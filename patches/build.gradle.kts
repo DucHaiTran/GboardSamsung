@@ -109,8 +109,10 @@ sourceSets.test {
 val generatePatchBuildInfo = tasks.register("generatePatchBuildInfo") {
     val outputDir = generatedPatchInfoDir
     val patchVersion = project.version.toString()
+    val patchRevision = (project.findProperty("patchRevision") ?: "0").toString()
 
     inputs.property("patchVersion", patchVersion)
+    inputs.property("patchRevision", patchRevision)
     outputs.dir(outputDir)
 
     doLast {
@@ -123,6 +125,7 @@ val generatePatchBuildInfo = tasks.register("generatePatchBuildInfo") {
 
             internal object PatchBuildInfo {
                 const val VERSION = "$patchVersion"
+                const val DISPLAY_VERSION = "$patchVersion+$patchRevision"
             }
             """.trimIndent()
         )

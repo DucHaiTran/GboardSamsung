@@ -67,7 +67,28 @@ public final class GboardSecondToolbarConfig {
             "floating_keyboard",
             "one_handed",
             "theme_setting",
-            "settings"));
+            "settings",
+            "text_edit_delete_word",
+            "text_edit_delete_all",
+            "text_edit_undo",
+            "text_edit_redo"));
+
+    /** Buttons added after release; put on an existing bar once, then left to the user. */
+    public static final List<String> MIGRATION_EDIT_TOKENS = Collections.unmodifiableList(
+            Arrays.asList("text_edit_delete_word", "text_edit_delete_all",
+                    "text_edit_undo", "text_edit_redo"));
+    public static final String PREF_KEY_EDIT_TOKENS_MIGRATED =
+            "pref_second_toolbar_edit_tokens_migrated";
+
+    /** Appends tokens that are missing, keeping the limit. */
+    public static List<String> appendMissing(List<String> tokens, List<String> extra) {
+        List<String> result = new ArrayList<>(tokens);
+        for (String token : extra) {
+            if (result.size() >= MAX_SELECTED_TOKENS) break;
+            if (!result.contains(token)) result.add(token);
+        }
+        return result;
+    }
 
     private GboardSecondToolbarConfig() {
     }

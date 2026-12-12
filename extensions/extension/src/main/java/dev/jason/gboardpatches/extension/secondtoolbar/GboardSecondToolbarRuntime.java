@@ -34,6 +34,7 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.view.Window;
+import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
@@ -102,6 +103,11 @@ public final class GboardSecondToolbarRuntime {
         ToolbarState loadState(Context context);
 
         boolean triggerButton(InputMethodService service, String token);
+
+        /** Gboard's icon for an access point, or null when the catalog has not got it. */
+        default Drawable findIcon(Context context, String token) {
+            return null;
+        }
 
         default void maybeSyncCatalog(Context context) {
         }
@@ -322,6 +328,7 @@ public final class GboardSecondToolbarRuntime {
                 detachNow();
                 return;
             }
+            SurfaceWatcher.watch(service);
             HeaderKeys.install(service);
             ToolbarState state = host.loadState(service);
             if (state == null || !state.enabled) {
@@ -727,22 +734,163 @@ public final class GboardSecondToolbarRuntime {
             if (decorView == null) {
                 return null;
             }
+            HeaderMountTarget shown = resolveShownMountTarget(decorView);
+            if (shown != null) {
+                return shown;
+            }
             View root = decorView.findViewById(android.R.id.inputArea);
             if (root == null) {
                 root = decorView;
             }
-            View headerHolder = findHeaderHolder(root);
-            if (headerHolder == null) {
-                return null;
-            }
-            ViewParent parent = headerHolder.getParent();
-            if (!(parent instanceof LinearLayout keyboardHolder)
-                    || keyboardHolder.getOrientation() != LinearLayout.VERTICAL) {
-                return null;
-            }
-            return new HeaderMountTarget(keyboardHolder, headerHolder);
+            return toMountTarget(findHeaderHolder(root));
         } catch (Throwable ignored) {
             return null;
+        }
+    }
+
+    private static HeaderMountTarget toMountTarget(View headerHolder) {
+        if (headerHolder == null
+                || !(headerHolder.getParent() instanceof LinearLayout keyboardHolder)
+                || keyboardHolder.getOrientation() != LinearLayout.VERTICAL) {
+            return null;
+        }
+        return new HeaderMountTarget(keyboardHolder, headerHolder);
+    }
+
+    /**
+     * The keyboard the user sees right now. The floating keyboard has its own header holder,
+     * outside the input area: Gboard puts it either in an overlay of the IME window or in a popup
+     * window, while the docked holders stay behind, GONE. Null before the first layout.
+     */
+    private static HeaderMountTarget resolveShownMountTarget(View imeDecorView) {
+        HeaderMountTarget inImeWindow = shownMountTarget(imeDecorView);
+        if (inImeWindow != null || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return inImeWindow;
+        }
+        for (View root : android.view.inspector.WindowInspector.getGlobalWindowViews()) {
+            if (root == null || root == imeDecorView || !root.isShown()) {
+                continue;
+            }
+            // Activities (e.g. Gboard's settings with its keyboard preview) are not the keyboard.
+            if (root.getLayoutParams() instanceof WindowManager.LayoutParams params
+                    && params.type <= WindowManager.LayoutParams.LAST_APPLICATION_WINDOW) {
+                continue;
+            }
+            HeaderMountTarget target = shownMountTarget(root);
+            if (target != null) {
+                return target;
+            }
+        }
+        return null;
+    }
+
+    private static HeaderMountTarget shownMountTarget(View root) {
+        HeaderMountTarget target = toMountTarget(findHeaderHolderRecursive(root, true, 0));
+        // A holder with only the header (no keys below it) is not a keyboard.
+        return target != null && target.headerHolder.isShown()
+                && target.headerHolder.getWidth() > 0
+                && target.keyboardHolder.getHeight() > target.headerHolder.getHeight() * 3
+                ? target
+                : null;
+    }
+
+    /**
+     * Follows the keyboard when it moves between the docked and the floating holder.
+     * Gboard switches without starting a new input view, so nothing else would re-mount the row.
+     */
+    private static final class SurfaceWatcher {
+        private static final long[] SETTLE_DELAYS_MS = {32L, 250L, 700L};
+
+        private static ViewTreeObserver decorObserver;
+        private static WeakReference<View> mountedHolder = new WeakReference<>(null);
+        private static ViewTreeObserver mountedObserver;
+        private static final Runnable CHECK = () -> runSafely(SurfaceWatcher::check);
+        private static final ViewTreeObserver.OnGlobalLayoutListener LAYOUT_LISTENER =
+                SurfaceWatcher::scheduleChecks;
+        private static final View.OnAttachStateChangeListener ATTACH_LISTENER =
+                new View.OnAttachStateChangeListener() {
+                    @Override
+                    public void onViewAttachedToWindow(View view) {
+                        scheduleChecks();
+                    }
+
+                    @Override
+                    public void onViewDetachedFromWindow(View view) {
+                        scheduleChecks();
+                    }
+                };
+
+        private SurfaceWatcher() {
+        }
+
+        static void watch(InputMethodService service) {
+            try {
+                Dialog dialog = service.getWindow();
+                Window window = dialog != null ? dialog.getWindow() : null;
+                if (window == null) {
+                    return;
+                }
+                ViewTreeObserver observer = window.getDecorView().getViewTreeObserver();
+                if (observer != decorObserver || !observer.isAlive()) {
+                    if (decorObserver != null && decorObserver.isAlive()) {
+                        decorObserver.removeOnGlobalLayoutListener(LAYOUT_LISTENER);
+                    }
+                    observer.addOnGlobalLayoutListener(LAYOUT_LISTENER);
+                    decorObserver = observer;
+                }
+                remember(resolveHeaderMountTarget(service));
+                scheduleChecks();
+            } catch (Throwable ignored) {
+            }
+        }
+
+        private static void remember(HeaderMountTarget target) {
+            View previous = mountedHolder.get();
+            View holder = target != null ? target.headerHolder : null;
+            if (previous != holder) {
+                if (previous != null) {
+                    previous.removeOnAttachStateChangeListener(ATTACH_LISTENER);
+                }
+                if (holder != null) {
+                    holder.addOnAttachStateChangeListener(ATTACH_LISTENER);
+                }
+                mountedHolder = new WeakReference<>(holder);
+            }
+            mountedObserver = holder != null ? holder.getViewTreeObserver() : null;
+        }
+
+        private static void scheduleChecks() {
+            Handler handler = mainHandler();
+            if (handler == null) {
+                return;
+            }
+            handler.removeCallbacks(CHECK);
+            for (long delayMs : SETTLE_DELAYS_MS) {
+                handler.postDelayed(CHECK, delayMs);
+            }
+        }
+
+        private static void check() {
+            InputMethodService service;
+            EditorInfo editor;
+            long generation;
+            synchronized (LOCK) {
+                service = activeService.get();
+                editor = activeEditor.get();
+                generation = sessionGeneration;
+            }
+            if (service == null || editor == null) {
+                return;
+            }
+            HeaderMountTarget target = resolveHeaderMountTarget(service);
+            if (target == null || !target.headerHolder.isShown()) {
+                return; // between two surfaces
+            }
+            if (target.headerHolder == mountedHolder.get()
+                    && target.headerHolder.getViewTreeObserver() == mountedObserver) {
+                return;
+            }
+            attachIfReady(service, editor, generation, 0);
         }
     }
 
@@ -772,7 +920,7 @@ public final class GboardSecondToolbarRuntime {
     }
 
     private static View findHeaderHolderRecursive(View current, boolean requireVisible, int depth) {
-        if (current == null || depth > 20) {
+        if (current == null || depth > 40) {
             return null;
         }
         if (requireVisible && current.getVisibility() != View.VISIBLE) {
@@ -2298,11 +2446,15 @@ public final class GboardSecondToolbarRuntime {
     static final class HeaderKeys {
         private static final String MENU_ENTRY_NAME = "key_pos_header_access_points_menu";
         private static final String TOGGLE_TAG = "gboard-second-toolbar-header-toggle";
+        private static final String VOICE_LANG_TAG = "gboard-second-toolbar-voice-language";
+        private static final String BALANCE_TAG = "gboard-second-toolbar-header-balance";
+        private static final String VOICE_ENTRY_NAME = "key_pos_header_voice";
         private static final int MAX_INSTALL_RETRIES = 6;
 
         private static WeakReference<View> holderRef = new WeakReference<>(null);
         private static WeakReference<View> menuRef = new WeakReference<>(null);
         private static ViewTreeObserver.OnPreDrawListener listener;
+        private static ViewTreeObserver listenerObserver;
         private static final java.util.Map<View, Boolean> HIDDEN_MENUS =
                 new java.util.WeakHashMap<>();
         private static final java.util.Map<View, Boolean> MENU_ON_RIGHT =
@@ -2337,7 +2489,9 @@ public final class GboardSecondToolbarRuntime {
                     uninstall();
                     return;
                 }
-                if (holderRef.get() == holder && listener != null) {
+                // A popup gets a new observer every time it is shown; the old listener is dead then.
+                if (holderRef.get() == holder && listener != null
+                        && listenerObserver == holder.getViewTreeObserver()) {
                     holder.invalidate();
                     return;
                 }
@@ -2349,7 +2503,8 @@ public final class GboardSecondToolbarRuntime {
                         return true;
                     }
                 };
-                holder.getViewTreeObserver().addOnPreDrawListener(created);
+                listenerObserver = holder.getViewTreeObserver();
+                listenerObserver.addOnPreDrawListener(created);
                 holderRef = new WeakReference<>(holder);
                 listener = created;
                 holder.invalidate();
@@ -2361,7 +2516,9 @@ public final class GboardSecondToolbarRuntime {
             View holder = holderRef.get();
             ViewTreeObserver.OnPreDrawListener current = listener;
             holderRef.clear();
+            menuRef.clear();
             listener = null;
+            listenerObserver = null;
             if (holder == null) {
                 return;
             }
@@ -2434,6 +2591,7 @@ public final class GboardSecondToolbarRuntime {
                     changed = true;
                 }
                 setChevron(toggle, !rowShown);
+                changed |= enforceVoiceLanguageKey(holder, container, toggle, onRight);
                 // The menu lives on the second row. With that row hidden, only voice typing
                 // (where it cannot be reached otherwise) keeps it down here.
                 boolean hideMenu = rowShown || !isVoiceActive(holder);
@@ -2448,8 +2606,419 @@ public final class GboardSecondToolbarRuntime {
                         changed = true;
                     }
                 }
+                changed |= enforceBalance(holder, container, scope);
             }
             return changed;
+        }
+
+        /**
+         * Gboard's header is symmetric: [menu] suggestions [mic], with the mic outside the strip
+         * this runtime edits. The ^/v key and the language pill make the left side wider, so a
+         * slot goes on the narrower side of the suggestions, sized from where they really are on
+         * screen: their centre is moved onto the header's centre. Left of the mic, outside voice
+         * typing (which shows its own key there), the slot holds the key chosen in the settings,
+         * right next to the mic.
+         */
+        private static boolean enforceBalance(View holder, LinearLayout container, View scope) {
+            View switcher = null;
+            for (int index = 0; index < container.getChildCount(); index++) {
+                View child = container.getChildAt(index);
+                if (child instanceof ViewGroup group && findAccessPointsBar(group, 0) != null) {
+                    switcher = child;
+                    break;
+                }
+            }
+            View reference = headerRow(holder, container, scope);
+            if (switcher == null || switcher.getWidth() <= 0 || reference.getWidth() <= 0) {
+                return false;
+            }
+            Context context = holder.getContext();
+            View balance = findTagged(container, BALANCE_TAG);
+            int current = 0;
+            if (balance != null && balance.getVisibility() != View.GONE) {
+                int width = balance.getLayoutParams() != null ? balance.getLayoutParams().width : 0;
+                current = container.indexOfChild(balance) > container.indexOfChild(switcher)
+                        ? width : -width;
+            }
+            int[] location = new int[2];
+            switcher.getLocationOnScreen(location);
+            float switcherCentre = location[0] + switcher.getWidth() / 2f;
+            reference.getLocationOnScreen(location);
+            float headerCentre = location[0] + reference.getWidth() / 2f;
+            int wanted = current + Math.round(2f * (switcherCentre - headerCentre));
+            if (Math.abs(wanted) < dp(context, 4)) {
+                wanted = 0;
+            }
+            long now = android.os.SystemClock.uptimeMillis();
+            boolean changed = false;
+            if (Math.abs(wanted - current) > 2) {
+                // A layout that never settles would cancel every frame: give up for a while.
+                if (now - balanceBurstStart > 1000L) {
+                    balanceBurstStart = now;
+                    balanceBurstCount = 0;
+                }
+                if (balanceBurstCount < 6) {
+                    balanceBurstCount++;
+                    logHeader(container, scope, switcher, current, wanted);
+                    changed = placeBalance(context, container, switcher, balance, wanted);
+                    balance = findTagged(container, BALANCE_TAG);
+                    current = wanted;
+                }
+            }
+            if (balance == null) {
+                return changed;
+            }
+            dev.jason.gboardpatches.extension.advancedvoice.GboardVoiceExtrasSettings.refresh(
+                    context, false);
+            String token = current > 0 && !isVoiceActive(holder)
+                    ? dev.jason.gboardpatches.extension.advancedvoice.GboardVoiceExtrasSettings
+                            .balanceKey()
+                    : dev.jason.gboardpatches.extension.advancedvoice.GboardVoiceExtrasSettings
+                            .BALANCE_KEY_NONE;
+            changed |= setBalanceKey(balance, token, current > 0);
+            return changed;
+        }
+
+        /** The row holding both the strip and the mic: its centre is the header's centre. */
+        private static View headerRow(View holder, View container, View scope) {
+            View mic = micRef.get();
+            long now = android.os.SystemClock.uptimeMillis();
+            if ((mic == null || !mic.isShown()) && now - micSearchedAt > 500L) {
+                micSearchedAt = now;
+                mic = findShownEntry(holder.getRootView(), VOICE_ENTRY_NAME, 0);
+                micRef = new WeakReference<>(mic);
+            }
+            if (mic != null && mic.isShown()) {
+                for (android.view.ViewParent parent = container.getParent();
+                        parent instanceof View row; parent = row.getParent()) {
+                    for (android.view.ViewParent up = mic.getParent(); up instanceof View view;
+                            up = view.getParent()) {
+                        if (view == row) {
+                            return row;
+                        }
+                    }
+                }
+            }
+            if (scope.getWidth() >= container.getWidth()) {
+                return scope;
+            }
+            return container.getParent() instanceof View parent ? parent : container;
+        }
+
+        private static WeakReference<View> micRef = new WeakReference<>(null);
+        private static long micSearchedAt;
+        private static long balanceBurstStart;
+        private static int balanceBurstCount;
+
+        /** Signed width: positive after the suggestions, negative before them, 0 for none. */
+        private static boolean placeBalance(Context context, LinearLayout container, View switcher,
+                View balance, int signedWidth) {
+            if (signedWidth == 0) {
+                if (balance != null && balance.getVisibility() != View.GONE) {
+                    balance.setVisibility(View.GONE);
+                    return true;
+                }
+                return false;
+            }
+            boolean after = signedWidth > 0;
+            int width = Math.abs(signedWidth);
+            if (balance == null) {
+                balance = buildBalanceSlot(context);
+                int index = container.indexOfChild(switcher) + (after ? 1 : 0);
+                container.addView(balance, index,
+                        new LinearLayout.LayoutParams(width, ViewGroup.LayoutParams.MATCH_PARENT));
+                return true;
+            }
+            int index = container.indexOfChild(balance);
+            int switcherIndex = container.indexOfChild(switcher);
+            if (index != (after ? switcherIndex + 1 : switcherIndex - 1)) {
+                ViewGroup.LayoutParams params = balance.getLayoutParams();
+                container.removeView(balance);
+                container.addView(balance, container.indexOfChild(switcher) + (after ? 1 : 0),
+                        params);
+            }
+            ViewGroup.LayoutParams params = balance.getLayoutParams();
+            params.width = width;
+            balance.setLayoutParams(params);
+            balance.setVisibility(View.VISIBLE);
+            return true;
+        }
+
+        private static String lastHeaderLog = "";
+
+        private static void logHeader(LinearLayout container, View scope, View switcher,
+                int current, int wanted) {
+            try {
+                StringBuilder out = new StringBuilder("header balance ")
+                        .append(current).append("->").append(wanted)
+                        .append(" scope=").append(describeView(scope)).append(" strip=")
+                        .append(describeView(container)).append(" [");
+                if (scope instanceof ViewGroup group) {
+                    for (int index = 0; index < group.getChildCount(); index++) {
+                        out.append(describeView(group.getChildAt(index))).append(' ');
+                    }
+                }
+                out.append("] strip[");
+                for (int index = 0; index < container.getChildCount(); index++) {
+                    View child = container.getChildAt(index);
+                    out.append(child == switcher ? "*" : "").append(describeView(child)).append(' ');
+                }
+                String line = out.append(']').toString();
+                if (!line.equals(lastHeaderLog)) {
+                    lastHeaderLog = line;
+                    dev.jason.gboardpatches.extension.advancedvoice.GboardVoicePunctuationRuntime
+                            .log(line);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
+        private static String describeView(View view) {
+            String name = view.getClass().getSimpleName();
+            try {
+                if (view.getId() != View.NO_ID) {
+                    name = view.getResources().getResourceEntryName(view.getId());
+                }
+            } catch (Throwable ignored) {
+            }
+            if (view.getTag() instanceof String tag) {
+                name = tag;
+            }
+            int[] location = new int[2];
+            view.getLocationOnScreen(location);
+            String visibility = view.getVisibility() == View.VISIBLE ? ""
+                    : view.getVisibility() == View.GONE ? "/gone" : "/invisible";
+            return name + visibility + "@" + location[0] + "+" + view.getWidth();
+        }
+
+        private static View buildBalanceSlot(Context context) {
+            FrameLayout slot = new FrameLayout(context);
+            slot.setTag(BALANCE_TAG);
+            slot.setFocusable(false);
+            slot.setClickable(false);
+            return slot;
+        }
+
+        private static final java.util.Map<View, String> BALANCE_TOKENS =
+                new java.util.WeakHashMap<>();
+
+        /** Puts the chosen key in the slot, beside the mic, or empties it; true when changed. */
+        private static boolean setBalanceKey(View slot, String token, boolean towardsEnd) {
+            String shown = BALANCE_TOKENS.get(slot);
+            boolean none = token == null || dev.jason.gboardpatches.extension.advancedvoice
+                    .GboardVoiceExtrasSettings.BALANCE_KEY_NONE.equals(token);
+            String wanted = none ? "" : token;
+            if (wanted.equals(shown) || !(slot instanceof FrameLayout frame)) {
+                return false;
+            }
+            Context context = frame.getContext();
+            Drawable icon = none ? null : balanceIcon(context, token);
+            if (!none && icon == null) {
+                return false; // catalog not ready yet; try again on a later frame
+            }
+            BALANCE_TOKENS.put(slot, wanted);
+            frame.removeAllViews();
+            if (none) {
+                return true;
+            }
+            Palette palette = Palette.from(context);
+            icon.setColorFilter(palette.iconTint, PorterDuff.Mode.SRC_IN);
+            FrameLayout key = new FrameLayout(context);
+            key.setClickable(true);
+            key.setFocusable(false);
+            key.setContentDescription(token);
+            key.setBackground(circleRipple(palette.ripple, dp(context, 20)));
+            ImageView image = new ImageView(context);
+            image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            image.setImageDrawable(icon);
+            int size = dp(context, 22);
+            key.addView(image, new FrameLayout.LayoutParams(size, size, Gravity.CENTER));
+            key.setOnClickListener(view -> {
+                try {
+                    view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    InputMethodService service = serviceRef.get();
+                    ToolbarHost host = toolbarHost;
+                    if (service != null && host != null) {
+                        host.triggerButton(service, token);
+                    }
+                } catch (Throwable ignored) {
+                }
+            });
+            frame.addView(key, new FrameLayout.LayoutParams(dp(context, 48),
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    (towardsEnd ? Gravity.END : Gravity.START) | Gravity.CENTER_VERTICAL));
+            return true;
+        }
+
+        /** The icon the second row shows for this button, so both rows match. */
+        private static Drawable balanceIcon(Context context, String token) {
+            Drawable source = null;
+            ToolbarState state = currentActiveState();
+            if (state != null) {
+                for (ToolbarButton button : state.buttons) {
+                    if (token.equals(button.token) && button.icon != null) {
+                        source = button.icon;
+                        break;
+                    }
+                }
+            }
+            if (source == null) {
+                ToolbarHost host = toolbarHost;
+                InputMethodService service = serviceRef.get();
+                if (host != null) {
+                    try {
+                        source = host.findIcon(service != null ? service : context, token);
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+            if (source != null) {
+                Drawable.ConstantState constant = source.getConstantState();
+                return constant != null
+                        ? constant.newDrawable(context.getResources()).mutate()
+                        : source.mutate();
+            }
+            try {
+                android.graphics.drawable.Icon drawn = dev.jason.gboardpatches.extension
+                        .editingaccesspoints.GboardEditingAccessPointIcons
+                        .createIcon(context, token);
+                Drawable loaded = drawn != null ? drawn.loadDrawable(context) : null;
+                return loaded != null ? loaded.mutate() : null;
+            } catch (Throwable ignored) {
+                return null;
+            }
+        }
+
+        /** SwiftKey-style "VI" pill beside ^/v, on the side facing the keyboard centre. */
+        private static boolean enforceVoiceLanguageKey(View holder, LinearLayout container,
+                View toggle, boolean onRight) {
+            dev.jason.gboardpatches.extension.advancedvoice.GboardVoiceExtrasSettings.refresh(
+                    holder.getContext(), false);
+            View pill = findTagged(container, VOICE_LANG_TAG);
+            if (!dev.jason.gboardpatches.extension.advancedvoice.GboardVoiceLanguageRuntime.active()) {
+                if (pill != null) {
+                    container.removeView(pill);
+                    return true;
+                }
+                return false;
+            }
+            boolean changed = false;
+            int toggleIndex = container.indexOfChild(toggle);
+            int wanted = onRight ? toggleIndex - 1 : toggleIndex + 1;
+            if (pill == null || container.indexOfChild(pill) != wanted) {
+                ViewGroup.LayoutParams params = pill != null ? pill.getLayoutParams()
+                        : new LinearLayout.LayoutParams(
+                                dp(holder.getContext(), 46), ViewGroup.LayoutParams.MATCH_PARENT);
+                if (pill != null) {
+                    container.removeView(pill);
+                } else {
+                    pill = buildVoiceLanguageKey(holder.getContext());
+                }
+                toggleIndex = container.indexOfChild(toggle);
+                container.addView(pill, onRight ? toggleIndex : toggleIndex + 1, params);
+                changed = true;
+            }
+            if (pill instanceof ViewGroup group && group.getChildCount() > 0
+                    && group.getChildAt(0) instanceof android.widget.TextView label) {
+                String badge = dev.jason.gboardpatches.extension.advancedvoice
+                        .GboardVoiceLanguageRuntime.badge();
+                if (!badge.contentEquals(label.getText())) {
+                    label.setText(badge);
+                    group.setContentDescription("Voice input language " + badge);
+                }
+            }
+            return changed;
+        }
+
+        private static View buildVoiceLanguageKey(Context context) {
+            Palette palette = Palette.from(context);
+            FrameLayout container = new FrameLayout(context);
+            container.setTag(VOICE_LANG_TAG);
+            container.setClickable(true);
+            container.setFocusable(false);
+            container.setBackground(circleRipple(palette.ripple, dp(context, 20)));
+            android.widget.TextView label = new android.widget.TextView(context);
+            label.setText(dev.jason.gboardpatches.extension.advancedvoice
+                    .GboardVoiceLanguageRuntime.badge());
+            label.setTextColor(palette.iconTint);
+            label.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12f);
+            label.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            label.setGravity(Gravity.CENTER);
+            label.setIncludeFontPadding(false);
+            label.setSingleLine(true);
+            android.graphics.drawable.GradientDrawable outline =
+                    new android.graphics.drawable.GradientDrawable();
+            outline.setCornerRadius(dp(context, 12));
+            outline.setStroke(Math.max(2, Math.round(
+                    1.5f * context.getResources().getDisplayMetrics().density)), palette.iconTint);
+            outline.setColor(0);
+            label.setBackground(outline);
+            label.setPadding(dp(context, 7), dp(context, 4), dp(context, 7), dp(context, 4));
+            container.addView(label, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    Gravity.CENTER));
+            container.setOnClickListener(view -> {
+                try {
+                    view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    dev.jason.gboardpatches.extension.advancedvoice.GboardVoiceLanguageRuntime.next();
+                    label.setText(dev.jason.gboardpatches.extension.advancedvoice
+                            .GboardVoiceLanguageRuntime.badge());
+                    View holder = holderRef.get();
+                    if (holder != null) {
+                        voiceCheckedAt = 0L;
+                        if (isVoiceActive(holder)) {
+                            restartVoice(holder);
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+            });
+            return container;
+        }
+
+        /** Voice typing reads its language when it starts: stop and start it again. */
+        private static void restartVoice(View holder) {
+            View mic = findShownEntry(holder.getRootView(), VOICE_ENTRY_NAME, 0);
+            InputMethodService service = serviceRef.get();
+            if (mic == null || service == null) {
+                return;
+            }
+            GboardSecondToolbarLifecycleRuntime.triggerHeaderSoftKey(service, mic);
+            postToMain(() -> {
+                try {
+                    View again = findShownEntry(holder.getRootView(), VOICE_ENTRY_NAME, 0);
+                    InputMethodService current = serviceRef.get();
+                    if (again != null && current != null) {
+                        GboardSecondToolbarLifecycleRuntime.triggerHeaderSoftKey(current, again);
+                    }
+                } catch (Throwable ignored) {
+                }
+            }, 450L);
+        }
+
+        private static View findShownEntry(View current, String entryName, int depth) {
+            if (current == null || depth > 30 || current.getVisibility() != View.VISIBLE) {
+                return null;
+            }
+            if (current.getId() != View.NO_ID) {
+                try {
+                    if (entryName.equals(
+                            current.getResources().getResourceEntryName(current.getId()))
+                            && current.isShown()) {
+                        return current;
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            if (current instanceof ViewGroup group) {
+                for (int index = 0; index < group.getChildCount(); index++) {
+                    View found = findShownEntry(group.getChildAt(index), entryName, depth + 1);
+                    if (found != null) {
+                        return found;
+                    }
+                }
+            }
+            return null;
         }
 
         private static void setChevron(View toggle, boolean up) {
@@ -2544,9 +3113,13 @@ public final class GboardSecondToolbarRuntime {
         }
 
         private static View findTagged(ViewGroup container) {
+            return findTagged(container, TOGGLE_TAG);
+        }
+
+        private static View findTagged(ViewGroup container, String tag) {
             for (int index = 0; index < container.getChildCount(); index++) {
                 View child = container.getChildAt(index);
-                if (TOGGLE_TAG.equals(child.getTag())) {
+                if (tag.equals(child.getTag())) {
                     return child;
                 }
             }
@@ -2559,7 +3132,8 @@ public final class GboardSecondToolbarRuntime {
             }
             for (int index = group.getChildCount() - 1; index >= 0; index--) {
                 View child = group.getChildAt(index);
-                if (TOGGLE_TAG.equals(child.getTag())) {
+                if (TOGGLE_TAG.equals(child.getTag()) || VOICE_LANG_TAG.equals(child.getTag())
+                        || BALANCE_TAG.equals(child.getTag())) {
                     group.removeViewAt(index);
                 } else {
                     removeToggles(child, depth + 1);
@@ -2616,7 +3190,9 @@ public final class GboardSecondToolbarRuntime {
                         && menu.getWidth() > 0 && scope.getWidth() > 0) {
                     onRight = menu.getLeft() > scope.getWidth() / 2;
                 }
-                lastMenuOnRight = onRight != null && onRight;
+                if (onRight != null) {
+                    lastMenuOnRight = onRight; // else not laid out yet: keep the known side
+                }
             }
             Drawable icon = findIcon(menu, 0);
             if (icon == null) {
