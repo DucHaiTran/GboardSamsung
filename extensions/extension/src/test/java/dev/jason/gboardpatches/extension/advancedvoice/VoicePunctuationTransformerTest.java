@@ -178,6 +178,28 @@ public class VoicePunctuationTransformerTest {
     }
 
     @Test
+    public void deleteWordTakesACount() {
+        assertEquals("Một hai", paused("một hai ba bốn năm xóa 3 từ", ""));
+        assertEquals("Một", paused("một hai ba bốn năm xoá bốn từ", ""));
+        assertEquals("Một hai ba", paused("một hai ba bốn năm xóa hai từ", ""));
+        assertEquals("Một hai ba bốn", paused("một hai ba bốn năm xóa một từ", ""));
+        assertEquals("Một", paused("một hai ba bốn năm xóa tư từ", ""));
+        assertEquals("Một", paused("một hai ba bốn năm xóa 3 từ xóa từ", ""));
+    }
+
+    @Test
+    public void countedDeleteReachesIntoCommittedText() {
+        Set<String> confirmed = new HashSet<>(
+                VoicePunctuationTransformer.trailingKeys("bạn xóa 3 từ", RULES));
+        VoicePunctuationTransformer.Result result = VoicePunctuationTransformer.transform(
+                new String[] {"bạn xóa 3 từ"}, "Xin chào", RULES, confirmed, true);
+        assertEquals("", result.text);
+        // One word said in this hypothesis, two more taken from the field.
+        assertEquals(2, result.committedDeletes.size());
+        assertEquals(2, new HashSet<>(result.committedDeletes).size());
+    }
+
+    @Test
     public void unconfirmedDeleteWordStaysText() {
         VoicePunctuationTransformer.Result result = VoicePunctuationTransformer.transform(
                 new String[] {"xóa từ điển"}, "", RULES, Collections.emptySet(), false);

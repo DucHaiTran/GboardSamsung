@@ -183,11 +183,24 @@ final class VoicePunctuationTransformer {
                 if (phraseStart > pos) {
                     pieces.add(new Piece(pos, phraseStart, raw.substring(pos, phraseStart), true));
                 }
-                String kept = dropLastWord(joined(pieces));
-                if (kept == null) {
-                    // Nothing said before it in this hypothesis: the word is in the field.
-                    committedDeletes.add(key(tokens, occurrence.first, occurrence.rule));
-                    kept = "";
+                String kept = joined(pieces);
+                int remaining = occurrence.rule.count;
+                while (remaining > 0) {
+                    String shorter = dropLastWord(kept);
+                    if (shorter == null) {
+                        kept = "";
+                        break;
+                    }
+                    kept = shorter;
+                    remaining--;
+                }
+                if (remaining > 0) {
+                    // Not that many words said before it in this hypothesis: the rest are
+                    // in the field already, one entry per word.
+                    String key = key(tokens, occurrence.first, occurrence.rule);
+                    for (int word = 0; word < remaining; word++) {
+                        committedDeletes.add(word == 0 ? key : key + "#" + word);
+                    }
                 }
                 truncate(pieces, kept.length());
                 int after = lastToken.end;

@@ -188,7 +188,8 @@ public final class GboardSecondToolbarSettingsFeature
                         GboardSecondToolbarConfig.DEFAULT_ROW_HEIGHT_PERCENT,
                         snapshot.rowHeightPercent,
                         configureEnabled,
-                        value -> GboardSecondToolbarSettings.writeRowHeightPercent(context, value)));
+                        value -> GboardSecondToolbarSettings.writeRowHeightPercent(context, value)),
+                visibleButtonsRow(host, context, configureEnabled));
 
         return new GboardPatchesSettingsContract.Screen(
                 entryTitle,
@@ -206,6 +207,39 @@ public final class GboardSecondToolbarSettingsFeature
                                         context,
                                         R.string.gboard_patches_second_toolbar_layout_section),
                                 layoutRows)));
+    }
+
+    /** How many buttons fit the row's width before it scrolls; 0 follows the main toolbar. */
+    private static GboardPatchesSettingsContract.Row visibleButtonsRow(
+            GboardPatchesSettingsContract.FeatureHost host, Context context, boolean enabled) {
+        String title = GboardSettingsText.get(
+                context, R.string.gboard_patches_second_toolbar_visible_buttons_title);
+        String auto = GboardSettingsText.get(
+                context, R.string.gboard_patches_second_toolbar_visible_buttons_auto);
+        int current = GboardSecondToolbarConfig.readVisibleButtons(context);
+        java.util.List<String> labels = new java.util.ArrayList<>();
+        java.util.List<String> values = new java.util.ArrayList<>();
+        labels.add(auto);
+        values.add("0");
+        for (int count = GboardSecondToolbarConfig.MIN_VISIBLE_BUTTONS;
+                count <= GboardSecondToolbarConfig.MAX_VISIBLE_BUTTONS; count++) {
+            labels.add(Integer.toString(count));
+            values.add(Integer.toString(count));
+        }
+        return new GboardPatchesSettingsContract.SelectorRow(
+                title,
+                GboardSettingsText.get(
+                        context, R.string.gboard_patches_second_toolbar_visible_buttons_summary),
+                current == 0 ? auto : Integer.toString(current),
+                enabled,
+                () -> GboardPatchesSettingsContract.showChoiceDialog(
+                        host, title, labels.toArray(new String[0]),
+                        values.toArray(new String[0]), Integer.toString(current), null, null,
+                        selected -> {
+                            GboardSecondToolbarConfig.writeVisibleButtons(
+                                    context, Integer.parseInt(selected));
+                            GboardPatchesSettingsContract.refresh(host);
+                        }));
     }
 
     /** GboardSamsung has no slider row: the percentages are offered as a choice list. */

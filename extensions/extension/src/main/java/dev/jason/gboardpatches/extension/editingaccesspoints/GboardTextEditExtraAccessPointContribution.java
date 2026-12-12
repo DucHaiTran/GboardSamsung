@@ -86,6 +86,7 @@ public final class GboardTextEditExtraAccessPointContribution {
             case DELETE_ALL -> R.string.gboard_edit_ap_label_delete_all;
             case UNDO -> R.string.gboard_edit_ap_label_undo;
             case REDO -> R.string.gboard_edit_ap_label_redo;
+            case SWITCH_KEYBOARD -> R.string.gboard_edit_ap_label_switch_keyboard;
         };
     }
 
@@ -95,6 +96,7 @@ public final class GboardTextEditExtraAccessPointContribution {
             case DELETE_ALL -> "Delete all";
             case UNDO -> "Undo";
             case REDO -> "Redo";
+            case SWITCH_KEYBOARD -> "Switch keyboard";
         };
     }
 

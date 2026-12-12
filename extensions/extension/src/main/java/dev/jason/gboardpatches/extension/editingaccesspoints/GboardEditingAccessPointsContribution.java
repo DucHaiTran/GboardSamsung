@@ -58,8 +58,12 @@ public final class GboardEditingAccessPointsContribution {
                 int icon = icon(action);
                 // Reject missing/wrong resource types before admitting the descriptor.
                 if (!"drawable".equals(context.getResources().getResourceTypeName(icon))) continue;
-                String label = label(action);
-                binding.register(controller, action, icon, label,
+                String label = localizedLabel(context, action);
+                // Gboard's own select-all drawable is the resize frame; draw an A in a square.
+                android.graphics.drawable.Icon drawn = action == EditorAction.SELECT_ALL
+                        ? GboardEditingAccessPointIcons.createIcon(context, action.token)
+                        : null;
+                binding.register(controller, action, icon, drawn, label,
                         () -> GboardEditingAccessPointsRuntime.click(action));
             }
         }
@@ -84,10 +88,33 @@ public final class GboardEditingAccessPointsContribution {
         };
     }
 
+    static int labelRes(EditorAction action) {
+        return switch (action) {
+            case SELECT_ALL -> dev.jason.gboardpatches.extension.R.string.gboard_edit_ap_label_select_all;
+            case COPY -> dev.jason.gboardpatches.extension.R.string.gboard_edit_ap_label_copy;
+            case CUT -> dev.jason.gboardpatches.extension.R.string.gboard_edit_ap_label_cut;
+            case PASTE -> dev.jason.gboardpatches.extension.R.string.gboard_edit_ap_label_paste;
+        };
+    }
+
+    /** The label in Gboard's language, falling back to English. */
+    static String localizedLabel(Context context, EditorAction action) {
+        try {
+            String tag = dev.jason.gboardpatches.extension.settings.GboardSettingsText
+                    .languageTag(context);
+            String text = dev.jason.gboardpatches.extension.settings.GboardSettingsText
+                    .getInLanguage(labelRes(action), tag == null || tag.isEmpty() ? "en" : tag);
+            if (text != null && !text.isEmpty()) return text;
+        } catch (Throwable ignored) {
+        }
+        return label(action);
+    }
+
     static final class Handles {
         final ClassLoader loader;
         final Method factory, token, icon, runnable, build, register;
         final Field title;
+        final Field iconObject;
 
         Handles(ClassLoader loader) throws ReflectiveOperationException {
             this.loader = loader;
@@ -101,13 +128,31 @@ public final class GboardEditingAccessPointsContribution {
             build = method(builder, "a", descriptor, false);
             register = method(controller, "g", void.class, false, descriptor, boolean.class);
             title = field(builder, "d");
+            Field drawn = null;
+            try {
+                drawn = builder.getDeclaredField("c");
+                if (drawn.getType() != android.graphics.drawable.Icon.class
+                        || Modifier.isStatic(drawn.getModifiers())) {
+                    drawn = null;
+                } else {
+                    drawn.setAccessible(true);
+                }
+            } catch (NoSuchFieldException ignored) {
+            }
+            iconObject = drawn;
         }
 
         void register(Object controller, EditorAction action, int iconId,
-                String text, Runnable callback) throws ReflectiveOperationException {
+                android.graphics.drawable.Icon drawn, String text, Runnable callback)
+                throws ReflectiveOperationException {
             Object builder = factory.invoke(null);
             token.invoke(builder, action.token);
-            icon.invoke(builder, iconId);
+            if (drawn != null && iconObject != null) {
+                icon.invoke(builder, 0);
+                iconObject.set(builder, drawn);
+            } else {
+                icon.invoke(builder, iconId);
+            }
             title.set(builder, text);
             runnable.invoke(builder, callback);
             register.invoke(controller, build.invoke(builder), false);

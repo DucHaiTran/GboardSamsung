@@ -32,6 +32,7 @@ public final class GboardVoiceExtrasSettings {
             "text_edit_delete_word",
             "text_edit_select_all",
             "text_edit_copy",
+            "text_edit_switch_keyboard",
             BALANCE_KEY_NONE};
 
     private static volatile long cachedAt;

@@ -71,6 +71,7 @@ public final class GboardEditingAccessPointsSettingsFeature
                         GboardEditingAccessPointsSettings.SELECT_ALL_WHEN_UNSELECTED),
                 value -> write(owner,
                         GboardEditingAccessPointsSettings.SELECT_ALL_WHEN_UNSELECTED, value)));
+        rows.add(switchKeyboardRow(host, owner, preferences, enabled));
         return new GboardPatchesSettingsContract.Screen(
                 getEntryTitle(), text(R.string.gboard_patches_header_badge), getEntryTitle(),
                 getEntrySummary(), List.of(),
@@ -78,6 +79,46 @@ public final class GboardEditingAccessPointsSettingsFeature
                         text(R.string.gboard_edit_ap_section_feature), rows)),
                 GboardPatchesSettingsContract.RefreshPolicy.none(),
                 GboardPatchesSettingsContract.PanelStyle.FLAT);
+    }
+
+    private GboardPatchesSettingsContract.Row switchKeyboardRow(
+            GboardPatchesSettingsContract.FeatureHost host, Context owner,
+            SharedPreferences preferences, boolean enabled) {
+        String title = text(R.string.gboard_edit_ap_switch_keyboard_target_title);
+        List<String[]> choices = GboardKeyboardSwitch.choices(owner);
+        String current = preferences.getString(GboardKeyboardSwitch.PREF_KEY_TARGET,
+                GboardKeyboardSwitch.DEFAULT_TARGET);
+        String currentLabel = null;
+        for (String[] choice : choices) {
+            if (choice[0].equals(current)) currentLabel = choice[1];
+        }
+        if (currentLabel == null) {
+            currentLabel = choices.isEmpty()
+                    ? text(R.string.gboard_edit_ap_switch_keyboard_none)
+                    : GboardKeyboardSwitch.DEFAULT_TARGET.equals(current)
+                            ? "MorpheSwiftKey" : current;
+        }
+        String[] labels = new String[choices.size()];
+        String[] values = new String[choices.size()];
+        for (int index = 0; index < choices.size(); index++) {
+            values[index] = choices.get(index)[0];
+            labels[index] = choices.get(index)[1];
+        }
+        return new GboardPatchesSettingsContract.SelectorRow(
+                title,
+                text(R.string.gboard_edit_ap_switch_keyboard_target_summary),
+                currentLabel,
+                enabled && !choices.isEmpty(),
+                () -> GboardPatchesSettingsContract.showChoiceDialog(
+                        host, title, labels, values, current, null, null,
+                        selected -> {
+                            if (!preferences.edit()
+                                    .putString(GboardKeyboardSwitch.PREF_KEY_TARGET, selected)
+                                    .commit()) {
+                                throw new IllegalStateException("Unable to save keyboard");
+                            }
+                            GboardPatchesSettingsContract.refresh(host);
+                        }));
     }
 
     @SuppressLint("ApplySharedPref")

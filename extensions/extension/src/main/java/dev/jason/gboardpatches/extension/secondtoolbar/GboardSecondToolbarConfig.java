@@ -14,6 +14,34 @@ import java.util.Set;
  * Shared configuration model and JSON codec for the persistent Second Toolbar Row feature.
  */
 public final class GboardSecondToolbarConfig {
+    public static final String PREF_KEY_VISIBLE_BUTTONS = "pref_second_toolbar_visible_buttons";
+    public static final int MIN_VISIBLE_BUTTONS = 4;
+    public static final int MAX_VISIBLE_BUTTONS = 12;
+
+    /** Buttons the second row shows across its width; 0 keeps the main toolbar's spacing. */
+    public static int readVisibleButtons(android.content.Context context) {
+        try {
+            Integer value = dev.jason.gboardpatches.extension.settings.GboardPatchesSettings
+                    .readRuntimeSetting(context,
+                            preferences -> preferences.getInt(PREF_KEY_VISIBLE_BUTTONS, 0), 0);
+            int count = value == null ? 0 : value;
+            return count >= MIN_VISIBLE_BUTTONS && count <= MAX_VISIBLE_BUTTONS ? count : 0;
+        } catch (Throwable ignored) {
+            return 0;
+        }
+    }
+
+    public static void writeVisibleButtons(android.content.Context context, int count) {
+        int safe = count >= MIN_VISIBLE_BUTTONS && count <= MAX_VISIBLE_BUTTONS ? count : 0;
+        android.content.SharedPreferences preferences =
+                dev.jason.gboardpatches.extension.settings.GboardPatchesSettings
+                        .preferencesOrNull(context);
+        if (preferences == null
+                || !preferences.edit().putInt(PREF_KEY_VISIBLE_BUTTONS, safe).commit()) {
+            throw new IllegalStateException("Unable to save visible buttons");
+        }
+    }
+
     public static final String PREF_KEY_ENABLED = "pref_second_toolbar_enabled";
     public static final String PREF_KEY_TOOLBAR_TOGGLE_ENABLED =
             "pref_second_toolbar_toggle_enabled";

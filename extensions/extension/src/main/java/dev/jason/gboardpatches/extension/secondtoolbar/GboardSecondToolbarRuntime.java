@@ -1395,6 +1395,18 @@ public final class GboardSecondToolbarRuntime {
         }
         String mode = GboardSecondToolbarConfig.sanitizeAlignment(alignmentMode);
         Context context = toolbarView.getContext();
+        int visibleButtons = GboardSecondToolbarConfig.readVisibleButtons(context);
+        int fixedWidth = alignment.headerWidthPx > 0
+                ? alignment.headerWidthPx
+                : (surface != null ? surface.getWidth() : 0);
+        if (visibleButtons > 0 && fixedWidth > 0) {
+            // The user's count, not the main toolbar's pitch: that many fill the width.
+            int step = Math.max(dp(context, 24), fixedWidth / visibleButtons);
+            alignment = new HeaderAlignment(fixedWidth, step * 0.5f, step);
+            if (GboardSecondToolbarConfig.ALIGNMENT_EVEN.equals(mode)) {
+                mode = GboardSecondToolbarConfig.ALIGNMENT_LEFT;
+            }
+        }
         int stepPx = alignment.stepPx;
         int childCount = buttonsRow.getChildCount();
         int viewportWidth = alignment.headerWidthPx > 0
@@ -2095,13 +2107,22 @@ public final class GboardSecondToolbarRuntime {
             }
         });
 
-        container.setOnLongClickListener(view -> {
-            try {
-                Toast.makeText(context, button.label, Toast.LENGTH_SHORT).show();
-            } catch (Throwable ignored) {
-            }
-            return true;
-        });
+        if (!button.disabled && dev.jason.gboardpatches.extension.editingaccesspoints
+                .TextEditExtraAction.repeatable(button.token)) {
+            GboardRepeatPress.install(container, () -> {
+                if (isSessionStillValid(service, expectedEditor, expectedGeneration)) {
+                    host.triggerButton(service, button.token);
+                }
+            });
+        } else {
+            container.setOnLongClickListener(view -> {
+                try {
+                    Toast.makeText(context, button.label, Toast.LENGTH_SHORT).show();
+                } catch (Throwable ignored) {
+                }
+                return true;
+            });
+        }
 
         return container;
     }
@@ -2168,6 +2189,11 @@ public final class GboardSecondToolbarRuntime {
             // Moved off-screen instead of changing its visibility: Gboard keeps deciding on its
             // own whether the toolbar or the suggestion strip shows, so nothing is ever turned
             // back on over the suggestions when the second row goes away.
+            if (hide && isCustomizing(current)) {
+                // "Hold and drag to customize": the user is arranging this toolbar, so it stays
+                // in place above the keyboard together with the second row.
+                hide = false;
+            }
             if (hide) {
                 if (current.getTranslationX() != OFFSCREEN_SHIFT) {
                     SAVED_SHIFT.put(current, current.getTranslationX());
@@ -2186,6 +2212,42 @@ public final class GboardSecondToolbarRuntime {
             for (int index = 0; index < group.getChildCount(); index++) {
                 forceAccessPointsBars(group.getChildAt(index), hide, depth + 1);
             }
+        }
+    }
+
+    private static java.lang.reflect.Field customizeOwnerField;
+    private static java.lang.reflect.Field customizeFlagField;
+    private static boolean customizeLookupFailed;
+    private static boolean lastCustomizing;
+
+    /** Gboard 18.5.4: AccessPointsBar.o (mzb) .c is true while its buttons can be dragged. */
+    private static boolean isCustomizing(View bar) {
+        if (customizeLookupFailed) {
+            return false;
+        }
+        try {
+            if (customizeOwnerField == null) {
+                java.lang.reflect.Field owner = bar.getClass().getDeclaredField("o");
+                owner.setAccessible(true);
+                java.lang.reflect.Field flag = owner.getType().getDeclaredField("c");
+                flag.setAccessible(true);
+                if (flag.getType() != boolean.class) {
+                    throw new NoSuchFieldException("c is not boolean");
+                }
+                customizeOwnerField = owner;
+                customizeFlagField = flag;
+            }
+            Object owner = customizeOwnerField.get(bar);
+            boolean customizing = owner != null && customizeFlagField.getBoolean(owner);
+            if (customizing != lastCustomizing) {
+                lastCustomizing = customizing;
+                dev.jason.gboardpatches.extension.advancedvoice.GboardVoicePunctuationRuntime.log("toolbar customize=" + customizing);
+            }
+            return customizing;
+        } catch (Throwable error) {
+            customizeLookupFailed = true;
+            dev.jason.gboardpatches.extension.advancedvoice.GboardVoicePunctuationRuntime.log("toolbar customize lookup failed " + error);
+            return false;
         }
     }
 
@@ -2607,6 +2669,7 @@ public final class GboardSecondToolbarRuntime {
                     }
                 }
                 changed |= enforceBalance(holder, container, scope);
+                syncMenuProxy(menu);
                 if (scope.isShown()) {
                     centreReference = headerRow(holder, container, scope);
                 }
@@ -2627,18 +2690,37 @@ public final class GboardSecondToolbarRuntime {
          * only, so the keys this patch adds on the left push it off centre. A translation puts
          * it on the keyboard's centre line without another layout pass.
          */
+        private static View findShownStatus(View current, int depth) {
+            if (current == null || depth > 30 || current.getVisibility() != View.VISIBLE) {
+                return null;
+            }
+            if (current.getId() == STATUS_TEXT_ID && current instanceof TextView
+                    && current.getClass().getName().endsWith("AutoCenterScaleTextView")) {
+                return current.isShown() ? current : null;
+            }
+            if (current instanceof ViewGroup group) {
+                for (int index = 0; index < group.getChildCount(); index++) {
+                    View found = findShownStatus(group.getChildAt(index), depth + 1);
+                    if (found != null) {
+                        return found;
+                    }
+                }
+            }
+            return null;
+        }
+
         private static void centreVoiceStatus(View holder, View reference) {
             try {
                 View status = statusRef.get();
                 long now = android.os.SystemClock.uptimeMillis();
-                if ((status == null || !status.isAttachedToWindow())
-                        && now - statusSearchedAt > 300L) {
+                // Gboard keeps one status view per keyboard view; only the shown one counts.
+                if ((status == null || !status.isShown()) && now - statusSearchedAt > 150L) {
                     statusSearchedAt = now;
-                    View found = holder.getRootView().findViewById(STATUS_TEXT_ID);
-                    status = found instanceof TextView
-                            && found.getClass().getName().endsWith("AutoCenterScaleTextView")
-                            ? found : null;
-                    statusRef = new WeakReference<>(status);
+                    View found = findShownStatus(holder.getRootView(), 0);
+                    if (found != null || status == null || !status.isAttachedToWindow()) {
+                        status = found;
+                        statusRef = new WeakReference<>(status);
+                    }
                 }
                 if (status == null || reference == null || !status.isShown()
                         || status.getWidth() <= 0 || reference.getWidth() <= 0) {
@@ -2688,6 +2770,9 @@ public final class GboardSecondToolbarRuntime {
                 }
             }
             View reference = headerRow(holder, container, scope);
+            if (switcher instanceof ViewGroup switcherGroup) {
+                logAccessPointsBar(findAccessPointsBar(switcherGroup, 0));
+            }
             if (switcher == null || switcher.getWidth() <= 0 || reference.getWidth() <= 0) {
                 return false;
             }
@@ -2736,6 +2821,46 @@ public final class GboardSecondToolbarRuntime {
                             .BALANCE_KEY_NONE;
             changed |= setBalanceKey(balance, token, current > 0);
             return changed;
+        }
+
+        private static String lastBarLog = "";
+
+        /** Diagnostics: how many main toolbar buttons Gboard was allowed and how many show. */
+        private static void logAccessPointsBar(View bar) {
+            if (!(bar instanceof ViewGroup group) || bar.getWidth() <= 0) {
+                return;
+            }
+            try {
+                int max = -1;
+                int count = -1;
+                try {
+                    java.lang.reflect.Field field = bar.getClass().getDeclaredField("m");
+                    field.setAccessible(true);
+                    max = field.getInt(bar);
+                    field = bar.getClass().getDeclaredField("d");
+                    field.setAccessible(true);
+                    count = field.getInt(bar);
+                } catch (Throwable ignored) {
+                }
+                StringBuilder children = new StringBuilder();
+                int shown = 0;
+                for (int index = 0; index < group.getChildCount(); index++) {
+                    View child = group.getChildAt(index);
+                    if (child.getVisibility() == View.VISIBLE && child.getWidth() > 0) {
+                        shown++;
+                    }
+                    children.append(child.getVisibility() == View.VISIBLE ? "" : "/")
+                            .append(child.getWidth()).append(' ');
+                }
+                String line = "toolbar bar width=" + bar.getWidth() + " max=" + max + " items="
+                        + count + " shown=" + shown + " [" + children.toString().trim() + "]";
+                if (!line.equals(lastBarLog)) {
+                    lastBarLog = line;
+                    dev.jason.gboardpatches.extension.advancedvoice.GboardVoicePunctuationRuntime
+                            .log(line);
+                }
+            } catch (Throwable ignored) {
+            }
         }
 
         /** The row holding both the strip and the mic: its centre is the header's centre. */
@@ -2903,6 +3028,16 @@ public final class GboardSecondToolbarRuntime {
                 } catch (Throwable ignored) {
                 }
             });
+            if (dev.jason.gboardpatches.extension.editingaccesspoints.TextEditExtraAction
+                    .repeatable(token)) {
+                GboardRepeatPress.install(key, () -> {
+                    InputMethodService service = serviceRef.get();
+                    ToolbarHost host = toolbarHost;
+                    if (service != null && host != null) {
+                        host.triggerButton(service, token);
+                    }
+                });
+            }
             frame.addView(key, new FrameLayout.LayoutParams(dp(context, 48),
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     (towardsEnd ? Gravity.END : Gravity.START) | Gravity.CENTER_VERTICAL));
@@ -3257,6 +3392,7 @@ public final class GboardSecondToolbarRuntime {
             if (icon == null) {
                 return null;
             }
+            ImageView source = findImageView(menu, 0);
             Palette palette = Palette.from(context);
             FrameLayout container = new FrameLayout(context);
             container.setTag("gboard-second-toolbar-menu");
@@ -3272,6 +3408,8 @@ public final class GboardSecondToolbarRuntime {
             iconView.setImageDrawable(icon);
             container.addView(iconView, new FrameLayout.LayoutParams(
                     metrics.iconSizePx, metrics.iconSizePx, Gravity.CENTER));
+            menuProxyIcon = new WeakReference<>(iconView);
+            menuProxySource = source != null ? source.getDrawable() : null;
             final View realMenu = menu;
             container.setOnClickListener(view -> {
                 try {
@@ -3283,6 +3421,52 @@ public final class GboardSecondToolbarRuntime {
                 }
             });
             return container;
+        }
+
+        private static WeakReference<ImageView> menuProxyIcon = new WeakReference<>(null);
+        private static Drawable menuProxySource;
+
+        /**
+         * Gboard swaps its menu key between the 4 squares and an X while the menu is open. The
+         * copy on the second row follows it, so a row built while the menu was open does not
+         * keep the X.
+         */
+        static void syncMenuProxy(View menu) {
+            ImageView proxy = menuProxyIcon.get();
+            if (proxy == null || menu == null) {
+                return;
+            }
+            ImageView source = findImageView(menu, 0);
+            Drawable live = source != null ? source.getDrawable() : null;
+            if (live == null || live == menuProxySource) {
+                return;
+            }
+            Drawable.ConstantState state = live.getConstantState();
+            if (state == null) {
+                return;
+            }
+            menuProxySource = live;
+            Drawable copy = state.newDrawable().mutate();
+            copy.setColorFilter(Palette.from(proxy.getContext()).iconTint, PorterDuff.Mode.SRC_IN);
+            proxy.setImageDrawable(copy);
+        }
+
+        private static ImageView findImageView(View current, int depth) {
+            if (current == null || depth > 6) {
+                return null;
+            }
+            if (current instanceof ImageView image && image.getDrawable() != null) {
+                return image;
+            }
+            if (current instanceof ViewGroup group) {
+                for (int index = 0; index < group.getChildCount(); index++) {
+                    ImageView found = findImageView(group.getChildAt(index), depth + 1);
+                    if (found != null) {
+                        return found;
+                    }
+                }
+            }
+            return null;
         }
 
         private static Drawable findIcon(View current, int depth) {

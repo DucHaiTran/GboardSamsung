@@ -33,6 +33,8 @@ public final class VoicePunctuationRules {
         final String[] words;
         final String key;
         public final Kind kind;
+        /** Words a delete command removes: "xóa 5 từ" gives 5. */
+        final int count;
 
         public Rule(String phrase, String mark, boolean enabled, boolean builtIn) {
             this.phrase = cleanPhrase(phrase);
@@ -43,6 +45,23 @@ public final class VoicePunctuationRules {
             this.words = normalized.isEmpty() ? new String[0] : normalized.split(" ");
             this.key = normalized;
             this.kind = kindOf(this.mark);
+            this.count = 1;
+        }
+
+        /** The delete command with a number of words after its first word. */
+        private Rule(Rule base, String number, int count) {
+            String[] counted = new String[base.words.length + 1];
+            counted[0] = base.words[0];
+            counted[1] = number;
+            System.arraycopy(base.words, 1, counted, 2, base.words.length - 1);
+            this.phrase = String.join(" ", counted);
+            this.mark = base.mark;
+            this.enabled = base.enabled;
+            this.builtIn = base.builtIn;
+            this.words = counted;
+            this.key = this.phrase;
+            this.kind = base.kind;
+            this.count = count;
         }
 
         Rule withEnabled(boolean value) {
@@ -152,11 +171,27 @@ public final class VoicePunctuationRules {
         }
     }
 
+    /** Spoken numbers a delete command takes ("xóa năm từ"), their value at their index. */
+    private static final String[] NUMBER_WORDS = {
+            "", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"};
+    private static final int MAX_DELETE_COUNT = 50;
+
     /** Enabled rules, longest phrase first so "chấm hỏi" wins over "chấm". */
     public static List<Rule> active(List<Rule> rules) {
         List<Rule> active = new ArrayList<>();
         for (Rule rule : rules) {
-            if (rule.usable()) active.add(rule);
+            if (!rule.usable()) continue;
+            active.add(rule);
+            if (rule.kind == Kind.DELETE_WORD && rule.words.length >= 2) {
+                // "xóa từ" also takes a count: "xóa 5 từ", "xoá năm từ", "xóa tư từ".
+                for (int count = 1; count <= MAX_DELETE_COUNT; count++) {
+                    active.add(new Rule(rule, Integer.toString(count), count));
+                }
+                for (int count = 1; count < NUMBER_WORDS.length; count++) {
+                    active.add(new Rule(rule, NUMBER_WORDS[count], count));
+                }
+                active.add(new Rule(rule, "tư", 4));
+            }
         }
         Collections.sort(active, (a, b) -> Integer.compare(b.words.length, a.words.length));
         return active;

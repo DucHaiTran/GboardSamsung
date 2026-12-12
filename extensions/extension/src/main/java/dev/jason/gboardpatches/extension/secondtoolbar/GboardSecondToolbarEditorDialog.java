@@ -241,6 +241,7 @@ final class GboardSecondToolbarEditorDialog {
             case "text_edit_delete_all" -> R.string.gboard_edit_ap_label_delete_all;
             case "text_edit_undo" -> R.string.gboard_edit_ap_label_undo;
             case "text_edit_redo" -> R.string.gboard_edit_ap_label_redo;
+            case "text_edit_switch_keyboard" -> R.string.gboard_edit_ap_label_switch_keyboard;
             default -> 0;
         };
     }

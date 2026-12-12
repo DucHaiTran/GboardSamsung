@@ -10,7 +10,8 @@ public enum TextEditExtraAction {
     DELETE_WORD("text_edit_delete_word"),
     DELETE_ALL("text_edit_delete_all"),
     UNDO("text_edit_undo"),
-    REDO("text_edit_redo");
+    REDO("text_edit_redo"),
+    SWITCH_KEYBOARD("text_edit_switch_keyboard");
 
     public final String token;
 
@@ -25,7 +26,16 @@ public enum TextEditExtraAction {
         return null;
     }
 
+    /** Buttons that keep acting while held down, like the backspace key. */
+    public static boolean repeatable(String token) {
+        TextEditExtraAction action = fromToken(token);
+        return action == DELETE_WORD || action == UNDO || action == REDO;
+    }
+
     public boolean perform(InputMethodService service) {
+        if (this == SWITCH_KEYBOARD) {
+            return GboardKeyboardSwitch.switchKeyboard(service);
+        }
         InputConnection connection = service == null ? null : service.getCurrentInputConnection();
         return perform(connection);
     }

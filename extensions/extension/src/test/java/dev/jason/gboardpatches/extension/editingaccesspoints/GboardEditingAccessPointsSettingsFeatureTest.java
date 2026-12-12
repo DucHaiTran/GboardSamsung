@@ -46,7 +46,7 @@ public class GboardEditingAccessPointsSettingsFeatureTest {
         GboardPatchesSettingsContract.Screen screen = feature.buildScreen(host);
         assertEquals("Feature", screen.getSections().get(0).getTitle());
         assertEquals("Add Select All, Copy, Cut and Paste to the menu.", screen.getHeaderSummary());
-        assertEquals(6, screen.getRows().size());
+        assertEquals(7, screen.getRows().size());
         GboardPatchesSettingsContract.ToggleRow overall =
                 (GboardPatchesSettingsContract.ToggleRow) screen.getRows().get(0);
         assertTrue(overall.isChecked());

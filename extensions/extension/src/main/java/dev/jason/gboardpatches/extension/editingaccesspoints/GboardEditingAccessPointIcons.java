@@ -140,6 +140,20 @@ public final class GboardEditingAccessPointIcons {
                     + "M120-680v-80h120v-40h120v40h160v80H120Zm40 80h360v320q0 33-23.5 56.5"
                     + "T440-200H240q-33 0-56.5-23.5T160-280v-320Zm80 80v240h200v-240H240Z";
 
+    // Two opposite arrows over a keyboard: switch to another keyboard app. Outlines wind
+    // clockwise, the keyboard's inner hole counter-clockwise.
+    private static final String PATH_SWITCH_KEYBOARD =
+            "M140,400H820A60,60 0 0 1 880,460V780A60,60 0 0 1 820,840H140A60,60 0 0 1 80,780"
+                    + "V460A60,60 0 0 1 140,400Z"
+                    + "M150,470V770H810V470Z"
+                    + "M210,510H270V560H210Z M330,510H390V560H330Z M450,510H510V560H450Z"
+                    + "M570,510H630V560H570Z M690,510H750V560H690Z"
+                    + "M210,590H270V640H210Z M330,590H390V640H330Z M450,590H510V640H450Z"
+                    + "M570,590H630V640H570Z M690,590H750V640H690Z"
+                    + "M330,680H630V730H330Z"
+                    + "M200,130H690V180H200Z M680,70L790,155L680,240Z"
+                    + "M270,250H760V300H270Z M280,190L280,360L170,275Z";
+
     private GboardEditingAccessPointIcons() {
     }
 
@@ -237,6 +251,8 @@ public final class GboardEditingAccessPointIcons {
                 return new IconSpec(PATH_DELETE_WORD, VIEWPORT_960, false, VIEWPORT_960);
             case "text_edit_delete_all":
                 return new IconSpec(PATH_DELETE_ALL, VIEWPORT_960, false, VIEWPORT_960);
+            case "text_edit_switch_keyboard":
+                return new IconSpec(PATH_SWITCH_KEYBOARD, VIEWPORT_960, false);
             case "text_edit_arrow_down":
                 return new IconSpec(PATH_ARROW_DOWN, VIEWPORT_960, false);
             default:

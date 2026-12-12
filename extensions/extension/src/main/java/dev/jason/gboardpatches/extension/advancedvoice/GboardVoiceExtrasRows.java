@@ -130,6 +130,7 @@ final class GboardVoiceExtrasRows {
             case "text_edit_delete_word" -> R.string.gboard_edit_ap_label_delete_word;
             case "text_edit_select_all" -> R.string.gboard_edit_ap_label_select_all;
             case "text_edit_copy" -> R.string.gboard_edit_ap_label_copy;
+            case "text_edit_switch_keyboard" -> R.string.gboard_edit_ap_label_switch_keyboard;
             default -> R.string.gboard_patches_header_balance_key_none;
         };
         return GboardSettingsText.get(context, resId);
