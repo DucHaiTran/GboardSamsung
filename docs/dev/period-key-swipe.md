@@ -99,7 +99,15 @@ dò lại từ đầu.
 Bài học khi dò: log dò lỗi từng giới hạn 200 dòng và đầy trước khi người dùng thử, làm mất đúng
 những lần cần xem. Log chẩn đoán nên chỉ ghi khi trạng thái đổi, đừng cắt cứng theo số dòng.
 
-## 5. Các điểm móc smali (chưa chuyển thành patch Kotlin)
+## 5. Các điểm móc smali
+
+Ba móc này nay do patch Kotlin
+`patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/addsymbols/GboardPeriodSwipeTouchPatch.kt`
+chèn khi vá (đi kèm patch Custom Symbols; lệnh gọi khai báo trong `RuntimeAbi.kt`:
+`PERIOD_SWIPE_OPEN_POPUP_FOR_SLIDE`, `PERIOD_SWIPE_PICK_SLIDE_POPUP`, `PERIOD_SWIPE_BLOCKS_GESTURE`).
+Patch tìm hàm theo tên lớp/chữ ký của Gboard 18.5.4; riêng móc `qin.G` tìm lệnh đọc `qsl.f` đầu tiên
+và chèn ngay trước nó. Mỗi móc chỉ chèn nếu hàm chưa có lệnh gọi đó, nên vá lại APK đã vá không
+bị chèn đôi. Đoạn smali dưới đây là bản sửa tay ban đầu, giữ lại để đối chiếu.
 
 Cả ba chèn ở **đầu** hàm, ngay sau `.locals`. Dùng `invoke-static/range` khi thanh ghi tham số
 có thể vượt v15 (`invoke-static {…}` thường chỉ nhận v0–v15).
@@ -177,6 +185,6 @@ Trong Java, các tên trường Gboard được dùng qua reflection (`n`, `f`, 
 
 ## 8. Việc còn lại
 
-- Chuyển 3 móc ở mục 5 thành patch Morphe (Kotlin) trong `patches/`, có fingerprint theo mục 6, và
-  thêm vào `RuntimeAbi`.
+- Patch Kotlin ở mục 5 mới được biên dịch và đối chiếu với smali của 18.5.4; chưa chạy thử
+  toàn bộ quy trình vá vì không có APK Gboard gốc chưa vá trên máy build.
 - Cân nhắc thêm tùy chọn bật/tắt và chỉnh ngưỡng vuốt trong cài đặt.
