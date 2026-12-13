@@ -230,23 +230,32 @@ public class VoicePunctuationTransformerTest {
     }
 
     @Test
-    public void reportsWhereTheLastLineBreakPhraseEnds() {
+    public void reportsTheLastMarkToCommitAt() {
         Set<String> confirmed = new HashSet<>(
                 VoicePunctuationTransformer.trailingKeys("ok rồi xuống dòng", RULES));
         VoicePunctuationTransformer.Result result = VoicePunctuationTransformer.transform(
                 new String[] {"ok rồi xuống dòng bắt đầu"}, "", RULES, confirmed, true);
         assertEquals("Ok rồi\nBắt đầu", result.text);
-        assertEquals(4, result.breakWords);
-        assertArrayEquals(new String[] {"xuống", "dòng"}, result.breakPhrase);
+        assertEquals(4, result.commitWords);
+        assertEquals("Ok rồi\n", result.text.substring(0, result.commitEnd));
+        assertTrue(result.tailVerbatim);
+
+        confirmed = new HashSet<>(VoicePunctuationTransformer.trailingKeys("tôi đi chấm", RULES));
+        result = VoicePunctuationTransformer.transform(
+                new String[] {"tôi đi chấm"}, "", RULES, confirmed, true);
+        assertEquals("Tôi đi. ", result.text);
+        assertEquals(3, result.commitWords);
+        assertEquals(result.text.length(), result.commitEnd);
 
         VoicePunctuationTransformer.Result plain = VoicePunctuationTransformer.transform(
                 new String[] {"ok rồi"}, "", RULES, confirmed, true);
-        assertEquals(-1, plain.breakWords);
-        assertNull(plain.breakPhrase);
+        assertEquals(-1, plain.commitWords);
+        assertEquals(-1, plain.commitEnd);
+        assertTrue(plain.tailVerbatim);
     }
 
     @Test
-    public void lastLineBreakIsOneADeleteLeft() {
+    public void lastMarkIsOneADeleteLeft() {
         String raw = "a xuống dòng b xuống dòng xóa từ";
         Set<String> confirmed = new HashSet<>(
                 VoicePunctuationTransformer.trailingKeys("a xuống dòng", RULES));
@@ -254,7 +263,52 @@ public class VoicePunctuationTransformerTest {
         VoicePunctuationTransformer.Result result = VoicePunctuationTransformer.transform(
                 new String[] {raw}, "", RULES, confirmed, true);
         assertEquals("A\nB", result.text);
-        assertEquals(3, result.breakWords);
+        assertEquals(3, result.commitWords);
+        assertEquals(2, result.commitEnd);
+        assertFalse(result.tailVerbatim);
+    }
+
+    @Test
+    public void commitsLongTextButItsLastWords() {
+        String raw = "giao diện file trên cả desktop và mobile cần có thêm tùy chọn";
+        VoicePunctuationTransformer.Result result = VoicePunctuationTransformer.transform(
+                new String[] {raw}, "", RULES, new HashSet<>(), true);
+        int[] commit = VoicePunctuationTransformer.earlyCommit(
+                raw, result, 36, 4, Integer.MAX_VALUE);
+        assertEquals(9, commit[0]);
+        assertEquals("Giao diện file trên cả desktop và mobile cần ",
+                result.text.substring(0, commit[1]));
+        // A phrase still waiting for the pause stays composing.
+        assertEquals(7, VoicePunctuationTransformer.earlyCommit(raw, result, 36, 4, 7)[0]);
+
+        String shortRaw = "giao diện file";
+        assertNull(VoicePunctuationTransformer.earlyCommit(shortRaw,
+                VoicePunctuationTransformer.transform(
+                        new String[] {shortRaw}, "", RULES, new HashSet<>(), true),
+                36, 4, Integer.MAX_VALUE));
+    }
+
+    @Test
+    public void commitsLongTextAfterTheLastMark() {
+        String said = "hôm nay trời đẹp chấm";
+        Set<String> confirmed = new HashSet<>(VoicePunctuationTransformer.trailingKeys(said, RULES));
+        String raw = said + " chúng ta đi chơi công viên rồi ăn kem nhé";
+        VoicePunctuationTransformer.Result result = VoicePunctuationTransformer.transform(
+                new String[] {raw}, "", RULES, confirmed, true);
+        assertEquals("Hôm nay trời đẹp. Chúng ta đi chơi công viên rồi ăn kem nhé", result.text);
+        int[] commit = VoicePunctuationTransformer.earlyCommit(
+                raw, result, 36, 4, Integer.MAX_VALUE);
+        assertEquals(11, commit[0]);
+        assertEquals("Hôm nay trời đẹp. Chúng ta đi chơi công viên ",
+                result.text.substring(0, commit[1]));
+    }
+
+    @Test
+    public void givesTheLastWordsOfCommittedText() {
+        assertArrayEquals(new String[] {"đẹp", "chấm"},
+                VoicePunctuationTransformer.lastWords("hôm nay trời đẹp chấm chúng", 5, 2));
+        assertArrayEquals(new String[] {"hôm"},
+                VoicePunctuationTransformer.lastWords("hôm nay", 1, 2));
     }
 
     @Test

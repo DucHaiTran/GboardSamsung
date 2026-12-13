@@ -34,11 +34,16 @@ final class VoicePunctuationTransformer {
         /** Keys of "delete word" commands with no word before them here: theirs is committed. */
         final List<String> committedDeletes;
         /**
-         * Words of the hypothesis through the phrase that gave the last line break of text, and
-         * that phrase; -1 and null when text holds no line break from a phrase.
+         * The last mark of text the text before may be committed at (".", ",", ":", a line
+         * break, "("…): words of the hypothesis through its phrase, and the offset in text just
+         * after it; -1 when there is none.
          */
-        int breakWords = -1;
-        String[] breakPhrase;
+        int commitWords = -1;
+        int commitEnd = -1;
+        /** Raw offset where the text after that mark (or all of it) comes from. */
+        int tailRawStart;
+        /** The text after that mark is the hypothesis as said: no mark, no deleted word. */
+        boolean tailVerbatim;
 
         Result(String text, String[] segments, boolean changed, List<String> committedDeletes) {
             this.text = text;
@@ -66,9 +71,8 @@ final class VoicePunctuationTransformer {
         final boolean verbatim;
         /** Raw offset whose segment gets a replaced piece: the phrase's last character. */
         final int anchor;
-        /** For a line break from a phrase: words of the hypothesis through it, and the phrase. */
-        int breakWords = -1;
-        String[] breakPhrase;
+        /** For a mark the text may be committed after: words of the hypothesis through it. */
+        int commitWords = -1;
 
         Piece(int rawStart, int rawEnd, String text, boolean verbatim) {
             this(rawStart, rawEnd, text, verbatim, Math.max(rawStart, rawEnd - 1));
@@ -100,6 +104,39 @@ final class VoicePunctuationTransformer {
             }
         }
         return tokens;
+    }
+
+    /**
+     * Where to commit text that has stayed composing too long, keeping its last keepWords
+     * words composing (the recognizer may still change them) and no word from limitWords on:
+     * the number of words of raw committed and the offset in result's text just after them.
+     * Null when the text after the last mark is not over maxChars long, or holds marks or
+     * deleted words.
+     */
+    static int[] earlyCommit(String raw, Result result, int maxChars, int keepWords,
+            int limitWords) {
+        if (!result.tailVerbatim) return null;
+        int tailStart = Math.max(0, result.commitEnd);
+        if (tailStart > result.text.length()) return null;
+        if (result.text.length() - tailStart <= maxChars) return null;
+        List<Token> tokens = tokenize(raw == null ? "" : raw);
+        int first = Math.min(tokens.size() - keepWords, limitWords);
+        if (first <= Math.max(0, result.commitWords) || first >= tokens.size()) return null;
+        int rawStart = tokens.get(first).start;
+        if (rawStart < result.tailRawStart) return null;
+        int end = tailStart + rawStart - result.tailRawStart;
+        if (end <= tailStart || end > result.text.length()) return null;
+        return new int[] {first, end};
+    }
+
+    /** The last count words of raw's first words words, normalized. */
+    static String[] lastWords(String raw, int words, int count) {
+        List<Token> tokens = tokenize(raw == null ? "" : raw);
+        int end = Math.max(0, Math.min(words, tokens.size()));
+        int start = Math.max(0, end - count);
+        String[] out = new String[end - start];
+        for (int index = start; index < end; index++) out[index - start] = tokens.get(index).norm;
+        return out;
     }
 
     /**
@@ -382,9 +419,9 @@ final class VoicePunctuationTransformer {
                     break;
             }
             Piece piece = new Piece(replaceFrom, after, text, false, lastToken.end - 1);
-            if (kind == VoicePunctuationRules.Kind.NEWLINE) {
-                piece.breakWords = occurrence.first + occurrence.rule.words.length;
-                piece.breakPhrase = occurrence.rule.words;
+            if (kind == VoicePunctuationRules.Kind.CLOSING || kind == VoicePunctuationRules.Kind.NEWLINE
+                    || kind == VoicePunctuationRules.Kind.OPENING) {
+                piece.commitWords = occurrence.first + occurrence.rule.words.length;
             }
             pieces.add(piece);
             pos = after;
@@ -400,16 +437,27 @@ final class VoicePunctuationTransformer {
         String text = out.toString();
         String[] result = split(pieces, segments, raw.length());
         Result converted = new Result(text, result, !text.equals(raw), committedDeletes);
-        int lastBreak = text.lastIndexOf('\n');
         int offset = 0;
-        for (Piece piece : pieces) {
-            int size = piece.text.length();
-            if (lastBreak >= offset && lastBreak < offset + size) {
-                converted.breakWords = piece.breakWords;
-                converted.breakPhrase = piece.breakPhrase;
-                break;
+        int last = -1;
+        for (int index = 0; index < pieces.size(); index++) {
+            Piece piece = pieces.get(index);
+            offset += piece.text.length();
+            if (piece.commitWords > 0 && !piece.text.isEmpty()) {
+                last = index;
+                converted.commitWords = piece.commitWords;
+                converted.commitEnd = offset;
+                converted.tailRawStart = piece.rawEnd;
             }
-            offset += size;
+        }
+        converted.tailVerbatim = true;
+        for (int index = last + 1; index < pieces.size(); index++) {
+            Piece piece = pieces.get(index);
+            boolean leadingSpace = index == 0 && piece.rawStart == 0 && piece.text.isEmpty();
+            if (leadingSpace) {
+                converted.tailRawStart = piece.rawEnd;
+            } else if (!piece.verbatim || piece.text.length() != piece.rawEnd - piece.rawStart) {
+                converted.tailVerbatim = false;
+            }
         }
         return converted;
     }

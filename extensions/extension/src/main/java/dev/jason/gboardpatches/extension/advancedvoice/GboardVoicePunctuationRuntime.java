@@ -94,16 +94,32 @@ public final class GboardVoicePunctuationRuntime {
     private static String sentShown;
     /** sentShown holds a line break still to be typed. */
     private static boolean splitArmed;
-    /** For the armed split: the hypothesis text it was made from, and where its line ends. */
+    /**
+     * For the armed split: the hypothesis text it was made from, how many of its words are
+     * committed (armedBreakWords) and where they end in the text shown (armedCommitEnd).
+     */
     private static String armedRaw;
     private static String armedFullRaw;
     private static int armedBase;
     private static int armedBreakWords;
-    private static String[] armedBreakPhrase;
+    private static int armedCommitEnd;
     /** Where the hypothesis goes in the field: the cursor, or where Gboard composes it. */
     private static int armedCursor = -1;
     /** No hypothesis for this long before the mic starts again: a new utterance. */
     private static final long MIC_RESTART_QUIET_MS = 1500L;
+    /**
+     * Text composing longer than this after the last mark is committed, but for its last
+     * KEEP_COMPOSING_WORDS words, which the recognizer may still change. Gboard drops all but
+     * about the last 40 characters of long composing text when the mic is stopped.
+     */
+    private static final int EARLY_COMMIT_CHARS = 40;
+    private static final int KEEP_COMPOSING_WORDS = 4;
+    /** Committed words looked for again in later hypotheses (see lineEnd). */
+    private static final int ANCHOR_WORDS = 2;
+    /** The text Gboard was last handed to compose, as handed. */
+    private static String handedText;
+    /** A hypothesis was handed since the last onUpdateSelection: Gboard composes it now. */
+    private static boolean handedSinceUpdate;
     static final char LINE_SEPARATOR = '\u2028';
     private static final Runnable FIRE = GboardVoicePunctuationRuntime::fire;
     /** When the recognizer last sent a hypothesis; the mic icon shows speech from it. */
@@ -137,7 +153,11 @@ public final class GboardVoicePunctuationRuntime {
             lastResultAt = SystemClock.uptimeMillis();
             String fullRaw = String.join("", segments);
 
-            boolean composing = candStart >= 0 && candEnd > candStart;
+            boolean tracked = candStart >= 0 && candEnd > candStart;
+            // Two hypotheses may come before onUpdateSelection tells what Gboard did with the
+            // first: it composes that one already, so the text before it is unchanged.
+            boolean assumed = !tracked && handedSinceUpdate;
+            boolean composing = tracked || assumed;
             if (lastFinal && !composing) {
                 // A new utterance: word positions start over.
                 resetUtterance("final");
@@ -153,7 +173,7 @@ public final class GboardVoicePunctuationRuntime {
                 }
             }
             lastFinal = proto.isFinal(result);
-            if (!composing || !beforeKnown) {
+            if (!assumed && (!composing || !beforeKnown)) {
                 utteranceBefore = readBefore(service, composing);
                 beforeKnown = utteranceBefore != null;
                 utteranceStart = composing ? candStart : selEnd;
@@ -197,14 +217,18 @@ public final class GboardVoicePunctuationRuntime {
                             : " deletes=" + converted.committedDeletes));
             lastOutput = shown;
             noteCommittedDeletes(converted.committedDeletes);
+            int[] commit = commitPoint(converted, raw);
+            int at = tracked ? candStart : selEnd;
             if (!converted.changed && splitWords == 0) {
-                splitArmed = false;
+                armSplit(converted.segments, shown, raw, commit, at);
+                handed(String.join("", segments), lastFinal);
                 return result;
             }
             String[] sent = withSeparators(converted.segments);
             Object rebuilt = proto.rebuild(result, sent);
             if (rebuilt == null) return result;
-            armSplit(sent, shown, converted, raw, composing ? candStart : selEnd);
+            armSplit(sent, shown, raw, commit, at);
+            handed(String.join("", sent), lastFinal);
             return rebuilt;
         } catch (Throwable failure) {
             debug("voice result failed " + failure);
@@ -217,13 +241,26 @@ public final class GboardVoicePunctuationRuntime {
         try {
             if (!(receiver instanceof InputMethodService service)) return;
             serviceRef = new WeakReference<>(service);
+            boolean wasComposing = candStart >= 0 && candEnd > candStart;
+            int oldStart = candStart;
+            int oldLength = candEnd - candStart;
             selStart = newSelStart;
             selEnd = newSelEnd;
             candStart = candidatesStart;
             candEnd = candidatesEnd;
+            handedSinceUpdate = false;
             if (applying) return;
             boolean composing = candidatesStart >= 0 && candidatesEnd > candidatesStart;
             if (!composing) beforeKnown = false;
+            if (wasComposing && !composing) {
+                // Gboard committed the voice text: put back what it may have dropped or recased.
+                String expected = handedText;
+                handedText = null;
+                if (expected != null && !expected.isEmpty()
+                        && oldLength >= expected.length() && oldLength <= expected.length() + 2) {
+                    MAIN.post(() -> repairCommit(service, oldStart, oldLength, expected));
+                }
+            }
             // Before restoreLineBreaks, which must not type the same line break again.
             if (splitArmed) MAIN.post(() -> trySplit(service));
             if (!composing && separatorsPending) {
@@ -306,11 +343,18 @@ public final class GboardVoicePunctuationRuntime {
                     + (splitWords > 0 ? " split=" + splitWords : "")
                     + (converted.committedDeletes.isEmpty() ? ""
                             : " deletes=" + converted.committedDeletes));
-            if (!converted.changed && splitWords == 0) return;
+            String raw = String.join("", segments);
+            int[] commit = commitPoint(converted, raw);
+            if (!converted.changed && splitWords == 0) {
+                armSplit(converted.segments, shown, raw, commit, candStart);
+                if (splitArmed) MAIN.post(() -> trySplit(service));
+                return;
+            }
             String[] sent = withSeparators(converted.segments);
             Object rebuilt = proto.rebuild(result, sent);
             if (rebuilt == null) return;
-            armSplit(sent, shown, converted, String.join("", segments), candStart);
+            armSplit(sent, shown, raw, commit, candStart);
+            handed(String.join("", sent), false);
             lastOutput = shown;
             noteCommittedDeletes(converted.committedDeletes);
             applying = true;
@@ -529,26 +573,62 @@ public final class GboardVoicePunctuationRuntime {
         }
     }
 
-    private static void armSplit(String[] sent, String shown,
-            VoicePunctuationTransformer.Result converted, String raw, int cursor) {
+    /**
+     * Where to commit the text shown so it stops composing: just after its last mark, or for
+     * long text all but its last words; null when nowhere. Words of a phrase still waiting for
+     * the pause stay composing.
+     */
+    private static int[] commitPoint(VoicePunctuationTransformer.Result converted, String raw) {
+        int limit = Integer.MAX_VALUE;
+        List<String> pending = pendingKeys;
+        if (pending != null) {
+            for (String key : pending) {
+                if (CONFIRMED.contains(key)) continue;
+                int colon = key.indexOf(':');
+                try {
+                    if (colon > 0) limit = Math.min(limit, Integer.parseInt(key.substring(0, colon)));
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        int[] early = VoicePunctuationTransformer.earlyCommit(
+                raw, converted, EARLY_COMMIT_CHARS, KEEP_COMPOSING_WORDS, limit);
+        if (early != null) return early;
+        if (converted.commitWords > 0 && converted.commitEnd > 0
+                && converted.commitWords <= limit) {
+            return new int[] {converted.commitWords, converted.commitEnd};
+        }
+        return null;
+    }
+
+    private static void handed(String visible, boolean isFinal) {
+        handedText = visible;
+        handedSinceUpdate = !isFinal && visible != null && !visible.isEmpty();
+    }
+
+    private static void armSplit(String[] sent, String shown, String raw, int[] commit,
+            int cursor) {
         sentVisible = String.join("", sent);
         sentShown = shown;
         armedRaw = raw;
         armedFullRaw = lastFullRaw;
         armedBase = lastBase;
-        armedBreakWords = converted.breakWords;
-        armedBreakPhrase = converted.breakPhrase;
         armedCursor = cursor;
-        splitArmed = shown.indexOf('\n') >= 0 && converted.breakWords > 0;
+        splitArmed = commit != null && commit[0] > 0 && commit[1] > 0
+                && commit[1] <= shown.length();
+        if (!splitArmed) return;
+        armedBreakWords = commit[0];
+        armedCommitEnd = commit[1];
     }
 
     /**
-     * Once Gboard composes the hypothesis holding a line break (as LINE_SEPARATOR, or left out
-     * at the end), commit it up to that line break with real "\n"s, so the line break shows
-     * right away rather than when the utterance ends. What follows the last line break stays
-     * composing. A hypothesis of only line breaks leaves nothing to compose: they are typed
-     * where it would have gone. All edits go through Gboard's input connection wrapper so it
-     * keeps track of them.
+     * Once Gboard composes the hypothesis handed to it, commit it up to the commit point (just
+     * after a mark, a line break included, or before the last words of long text), so it stops
+     * being underlined and the recognizer cannot change it any more. Line breaks are typed as
+     * real "\n"s: Gboard was handed LINE_SEPARATOR, or nothing at the end. What follows the
+     * commit point stays composing. A hypothesis of only line breaks leaves nothing to compose:
+     * they are typed where it would have gone. All edits go through Gboard's input connection
+     * wrapper so it keeps track of them.
      */
     private static void trySplit(InputMethodService service) {
         if (!splitArmed || service == null || selStart != selEnd) return;
@@ -556,9 +636,9 @@ public final class GboardVoicePunctuationRuntime {
         String shown = sentShown;
         if (visible == null || shown == null) return;
         boolean composing = candStart >= 0 && candEnd > candStart;
-        int lastBreak = shown.lastIndexOf('\n');
-        String head = shown.substring(0, lastBreak + 1);
-        String rest = shown.substring(lastBreak + 1);
+        int cut = Math.min(armedCommitEnd, shown.length());
+        String head = shown.substring(0, cut);
+        String rest = shown.substring(cut);
         try {
             InputConnection connection = service.getCurrentInputConnection();
             if (connection == null) return;
@@ -571,7 +651,7 @@ public final class GboardVoicePunctuationRuntime {
                 splitArmed = false;
                 CharSequence previous = connection.getTextBeforeCursor(1, 0);
                 int space = previous != null && previous.length() == 1
-                        && previous.charAt(0) == ' ' ? 1 : 0;
+                        && previous.charAt(0) == ' ' && head.startsWith("\n") ? 1 : 0;
                 boolean viaGboard = replaceViaGboard(service, space, head);
                 if (!viaGboard) {
                     applying = true;
@@ -596,7 +676,7 @@ public final class GboardVoicePunctuationRuntime {
             int lead = leadingSpaces(composed);
             int sentLead = leadingSpaces(visible);
             if (!composed.substring(lead).equals(visible.substring(sentLead))) {
-                debug("split waits: composing " + quote(composed) + " sent " + quote(visible));
+                debug("commit waits: composing " + quote(composed) + " sent " + quote(visible));
                 return;
             }
             GboardIc ic = GboardIc.of(service);
@@ -611,7 +691,10 @@ public final class GboardVoicePunctuationRuntime {
             ic.beginBatch();
             try {
                 ic.finishComposing();
-                replaceViaGboard(service, composed.length() - common, wanted.substring(common));
+                if (common < composed.length() || common < wanted.length()) {
+                    replaceViaGboard(service, composed.length() - common,
+                            wanted.substring(common));
+                }
                 if (!rest.isEmpty()) ic.setComposingRegion(newLine, start + wanted.length());
             } finally {
                 ic.endBatch();
@@ -619,13 +702,13 @@ public final class GboardVoicePunctuationRuntime {
             committedLine(newLine, head, rest);
         } catch (Throwable failure) {
             applying = false;
-            debug("split failed " + failure);
+            debug("commit failed " + failure);
         }
     }
 
     /**
-     * trySplit committed a line, the rest of the hypothesis left composing from cursor: from
-     * now on the utterance starts after that line. Word positions in keys are renumbered.
+     * trySplit committed text, the rest of the hypothesis left composing from cursor: from
+     * now on the utterance starts after it. Word positions in keys are renumbered.
      */
     private static void committedLine(int cursor, String head, String rest) {
         List<VoicePunctuationRules.Rule> rules = GboardVoiceExtrasSettings.activeRules();
@@ -653,18 +736,80 @@ public final class GboardVoicePunctuationRuntime {
             lastSegments = VoicePunctuationTransformer.dropWords(lastSegments, words);
         }
         splitWords = armedBase + words;
-        splitPhrase = armedBreakPhrase;
+        splitPhrase = VoicePunctuationTransformer.lastWords(raw, words, ANCHOR_WORDS);
         splitRaw = armedFullRaw;
         splitCursor = cursor;
         lastBase = splitWords;
-        // A delete still to be done goes before the line just committed (applyCommittedDeletes).
+        // A delete still to be done goes before the text just committed (applyCommittedDeletes).
         if (DELETES_PENDING.isEmpty()) lastOutput = rest;
         separatorsPending = false;
         trailingNewlines = 0;
-        lineStart = cursor;
+        if (head.endsWith("\n")) lineStart = cursor;
         beforeKnown = false;
-        debug("split line: committed " + quote(head) + " composing " + quote(rest)
+        // What the field holds now; onUpdateSelection will say so too, later.
+        selStart = cursor + rest.length();
+        selEnd = selStart;
+        candStart = rest.isEmpty() ? -1 : cursor;
+        candEnd = rest.isEmpty() ? -1 : cursor + rest.length();
+        handedText = rest;
+        handedSinceUpdate = false;
+        debug("commit: committed " + quote(head) + " composing " + quote(rest)
                 + " words=" + splitWords);
+    }
+
+    /**
+     * Gboard committed the voice text that was composing from start (oldLength long, as
+     * handed: expected). When the mic is stopped it may keep only the end of long text, and it
+     * may change the case of letters (the first word of a line): put back what was handed.
+     */
+    private static void repairCommit(InputMethodService service, int start, int oldLength,
+            String expected) {
+        if (service == null || selStart != selEnd) return;
+        if (candStart >= 0 && candEnd > candStart) return;
+        int length = selEnd - start;
+        if (length <= 0 || length > oldLength + 200) return;
+        try {
+            InputConnection connection = service.getCurrentInputConnection();
+            if (connection == null) return;
+            CharSequence read = connection.getTextBeforeCursor(length, 0);
+            if (read == null || read.length() != length) return;
+            String got = read.toString();
+            // Gboard may have composed a space before the text it was handed.
+            int lead = Math.max(0, oldLength - expected.length());
+            String spaces = got.length() >= lead && got.substring(0, lead).trim().isEmpty()
+                    ? got.substring(0, lead) : "";
+            String replacement;
+            int deleteCount;
+            String text = got.substring(spaces.length());
+            if (text.length() >= expected.length()) {
+                String head = text.substring(0, expected.length());
+                if (head.equals(expected) || !head.equalsIgnoreCase(expected)) return;
+                deleteCount = text.length();
+                replacement = expected + text.substring(expected.length());
+            } else {
+                // Only the end is left: Gboard dropped the start, the spaces before it too.
+                if (got.trim().isEmpty() || !expected.toLowerCase(Locale.ROOT)
+                        .endsWith(got.toLowerCase(Locale.ROOT))) {
+                    return;
+                }
+                // Not when the cursor is just inside the text (it was tapped).
+                CharSequence after = connection.getTextAfterCursor(
+                        expected.length() - got.length(), 0);
+                if (after != null && after.toString().equals(expected.substring(got.length()))) {
+                    return;
+                }
+                deleteCount = got.length();
+                StringBuilder full = new StringBuilder();
+                for (int index = 0; index < lead; index++) full.append(' ');
+                replacement = full.append(expected).toString();
+            }
+            boolean viaGboard = replaceViaGboard(service, deleteCount, replacement);
+            debug("repaired commit: " + quote(got) + " -> " + quote(replacement)
+                    + " viaGboard=" + viaGboard);
+        } catch (Throwable failure) {
+            applying = false;
+            debug("repair commit failed " + failure);
+        }
     }
 
     /** Word positions start over: a new utterance, or none any more. */

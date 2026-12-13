@@ -16,6 +16,11 @@ cách gỡ lỗi. Mục đích là lần sau không phải dò lại từ đầu
   không bị đổi nhầm.
 - "Xuống dòng": dòng hiện tại được ghi hẳn vào ô nhập ngay sau khi ngừng nói. Phần nói tiếp bắt
   đầu ở dòng mới, viết hoa chữ đầu, không có dấu cách thừa ở đầu dòng. Mic **không tắt**.
+- Dấu đã xác nhận (chấm, phẩy, hai chấm, chấm hỏi, xuống dòng…): toàn bộ chữ đứng trước dấu được
+  ghi hẳn vào ô, hết gạch chân (mục 5).
+- Nói dài mà không có dấu: khi phần đang soạn dài quá 40 ký tự thì phần đầu được ghi hẳn, chỉ để
+  lại 4 từ cuối gạch chân vì bộ nhận dạng còn có thể sửa chúng.
+- Bấm nút mic để tắt không còn làm mất chữ của câu dài (mục 7).
 - "Xóa từ" / "xóa hai từ"…: xóa từ vừa nói trước nó. Nếu trước đó trong câu không còn từ nào thì
   xóa từ đã có sẵn trong ô nhập. Một dấu câu, hoặc một lần xuống dòng, cũng tính là một từ.
 - Tự viết hoa đầu câu và đầu dòng.
@@ -86,7 +91,7 @@ Các cách đã thử và hỏng:
 | So khớp chữ trong ô trước khi gõ bù | Khi ghi hẳn, Gboard có thể **đổi hoa/thường chữ đầu**, nên khớp hỏng ("line break skipped"). Phải so không phân biệt hoa thường |
 | Sửa ô nhập bằng `InputConnection` thường | Bộ theo dõi ô nhập của Gboard (InputContextChangeTracker) không biết, nên sau đó ghi đè hoặc nhảy con trỏ |
 
-### Cách đang dùng: tách dòng ngay (`trySplit`)
+### Cách đang dùng: ghi hẳn ngay (`trySplit`)
 
 Mọi lệnh sửa ô nhập đi **qua lớp bọc InputConnection của Gboard** và được gắn nhãn "IME tự sửa".
 Nhờ vậy Gboard vẫn theo dõi đúng ô nhập:
@@ -101,25 +106,33 @@ Nhờ vậy Gboard vẫn theo dõi đúng ô nhập:
 
 Các bước:
 
-1. Khi câu đã đổi có "\n", Gboard được gửi bản **không có "\n" cuối** (`withSeparators`). Nếu
-   "\n" nằm giữa câu thì gửi `U+2028`. Runtime ghi nhớ bản gửi (`sentVisible`) và bản thật
-   (`sentShown`), đồng thời đặt `splitArmed`.
-2. Khi `onUpdateSelection` cho thấy Gboard đang soạn **đúng** bản đã gửi (bỏ qua dấu cách đầu),
-   mở một batch: finishComposing, thay bằng chữ thật có "\n", rồi setComposingRegion cho phần sau
-   "\n" cuối (nếu có). Phần trước dòng mới coi như đã ghi hẳn.
-3. Nếu giả thuyết chỉ còn các "\n" thì Gboard không có gì để soạn. Khi đó gõ "\n" ngay tại con
+1. Với mỗi giả thuyết, `commitPoint` tìm **điểm ghi**:
+   - ngay sau dấu đã xác nhận cuối cùng: dấu đóng (". , : ?"…), xuống dòng hoặc dấu mở
+     (`Result.commitWords`: số từ gốc tới hết cụm đó; `Result.commitEnd`: vị trí trong chữ đã
+     đổi). Nếu một lệnh xóa ăn mất dấu cuối thì lấy dấu còn lại trước đó;
+   - hoặc, khi phần sau dấu cuối dài quá `EARLY_COMMIT_CHARS` (40) ký tự và chưa bị đổi gì
+     (`Result.tailVerbatim`): ngay trước `KEEP_COMPOSING_WORDS` (4) từ cuối (`earlyCommit`).
+   - Không bao giờ ghi tới cụm còn chờ ngừng nói (khóa chưa xác nhận trong `pendingKeys`).
+2. Khi câu đã đổi có "\n", Gboard được gửi bản **không có "\n" cuối** (`withSeparators`). Nếu
+   "\n" nằm giữa câu thì gửi `U+2028`. Runtime ghi nhớ bản gửi (`sentVisible`), bản thật
+   (`sentShown`) và điểm ghi (`armedCommitEnd`), đồng thời đặt `splitArmed`.
+3. Khi `onUpdateSelection` cho thấy Gboard đang soạn **đúng** bản đã gửi (bỏ qua dấu cách đầu),
+   mở một batch: finishComposing, thay bằng chữ thật có "\n" (chỉ khi khác), rồi
+   setComposingRegion cho phần sau điểm ghi (nếu có). Phần trước điểm ghi coi như đã ghi hẳn.
+4. Nếu giả thuyết chỉ còn các "\n" thì Gboard không có gì để soạn. Khi đó gõ "\n" ngay tại con
    trỏ, đúng chỗ chữ đáng lẽ hiện ra, và xóa một dấu cách thừa đứng ngay trước.
 
-## 6. Sau khi tách dòng: phần còn lại là "câu nói mới"
+## 6. Sau khi ghi hẳn: phần còn lại là "câu nói mới"
 
-Bộ nhận dạng **vẫn gửi cả câu từ đầu**, kể cả phần đã ghi hẳn. Cách làm hiện tại (bản +7):
+Bộ nhận dạng **vẫn gửi cả câu từ đầu**, kể cả phần đã ghi hẳn. Cách làm hiện tại:
 
-- Khi tách xong, ghi nhớ `splitWords` (số từ của câu gốc đã ghi), `splitPhrase` (cụm kết thúc
-  dòng, ví dụ "xuống dòng"), `splitRaw` (câu gốc lúc tách) và `splitCursor` (chỗ phần còn lại
-  bắt đầu trong ô).
+- Khi ghi xong (`committedLine`), ghi nhớ `splitWords` (số từ của câu gốc đã ghi), `splitPhrase`
+  (2 từ cuối đã ghi, `ANCHOR_WORDS`), `splitRaw` (câu gốc lúc ghi) và `splitCursor` (chỗ phần
+  còn lại bắt đầu trong ô). Con trỏ, vùng đang soạn và `handedText` được đặt ngay theo ô sau khi
+  sửa, không chờ `onUpdateSelection`.
 - Mỗi giả thuyết sau đó bị **cắt bỏ `splitWords` từ đầu** (`dropWords`). Phần còn lại được xử lý
-  như một câu mới. Chữ đứng trước nó là chữ trong ô, đã kết thúc bằng "\n", nên chữ đầu được viết
-  hoa.
+  như một câu mới. Chữ đứng trước nó là chữ trong ô: nếu chữ đó kết thúc bằng "\n" hoặc dấu kết
+  thúc câu thì chữ đầu được viết hoa.
 - Bộ nhận dạng có thể sửa từ ở phần đầu, làm số từ lệch đi. `lineEnd` tìm lại `splitPhrase` ở
   quanh vị trí cũ (±3 từ).
 - Khóa của các cụm đã xác nhận, chưa xác nhận hay lệnh xóa đều chứa vị trí từ, nên được **đánh số
@@ -127,9 +140,6 @@ Bộ nhận dạng **vẫn gửi cả câu từ đầu**, kể cả phần đã 
   `~` phía trước để không trùng khóa mới.
 - Nhờ vậy, nói "xóa từ" ngay sau khi xuống dòng sẽ xóa trong chữ đã ghi (trước hết là chính lần
   xuống dòng).
-
-Thông tin vị trí cụm tạo "\n" cuối cùng lấy từ `Result.breakWords` / `Result.breakPhrase` của
-`transform`. Nếu một lệnh xóa ăn mất "\n" cuối thì lấy "\n" còn lại trước đó.
 
 ### Lỗi "nói không ra chữ" (bản +6) và cách sửa
 
@@ -143,23 +153,50 @@ Thông tin vị trí cụm tạo "\n" cuối cùng lấy từ `Result.breakWords
   1. Giả thuyết trước là kết quả cuối, và giờ không còn chữ đang soạn.
   2. Không còn chữ đang soạn, và con trỏ không còn ở `splitCursor` (đã gửi tin, sửa tay, chạm chỗ
      khác). Sau khi chính runtime xóa từ, `splitCursor` được cập nhật theo.
-  3. Giả thuyết mới không phải câu cũ nói tiếp (`continuesUtterance`): cụm kết thúc dòng không còn
-     ở chỗ cũ, và chưa tới một nửa số từ cũ còn theo đúng thứ tự (so bằng dãy con chung dài nhất).
+  3. Giả thuyết mới không phải câu cũ nói tiếp (`continuesUtterance`): các từ cuối đã ghi
+     (`splitPhrase`) không còn ở chỗ cũ, và chưa tới một nửa số từ cũ còn theo đúng thứ tự (so bằng dãy con chung dài nhất).
   4. Mic bật lại: hình động mic không được vẽ hơn 1 giây rồi vẽ lại, và 1,5 giây qua không có giả
      thuyết nào (`onMicStarted`, gọi từ `GboardVoiceMicIcon.draw`).
   5. Phiên nhập kết thúc: bàn phím ẩn đi hoặc đổi bàn phím (`onSessionEnded`). Trước bản +7 chỉ có
      cách này, nên phải đổi sang bàn phím khác rồi đổi lại mới hết lỗi.
 
-## 7. Gạch chân rất dài khi nói
+## 7. Gạch chân, mất chữ khi tắt mic, viết hoa đầu dòng
 
-Gạch chân là **vùng chữ đang soạn** (composing). Gboard giữ cả câu nói ở trạng thái này cho tới
-khi có kết quả cuối, vì bộ nhận dạng còn có thể sửa bất kỳ từ nào trong câu. Đây chỉ là cách hiển
-thị: chữ nhìn thấy chính là chữ trong ô, không có gì ẩn bên dưới. Nếu gửi tin lúc chữ còn gạch chân
-thì app nhận đúng chữ đó. SwiftKey dùng bộ nhận dạng khác, ghi hẳn từng đoạn sớm hơn nên ít thấy
-gạch chân.
+Gạch chân là **vùng chữ đang soạn** (composing). Gboard gốc giữ cả câu nói ở trạng thái này tới
+khi có kết quả cuối, vì bộ nhận dạng còn có thể sửa bất kỳ từ nào trong câu. Chữ nhìn thấy chính
+là chữ trong ô. Từ bản +7 (lần 2), runtime ghi hẳn tới mỗi dấu đã xác nhận và ghi hẳn sớm chữ dài
+(mục 5), nên chỉ vài từ cuối còn gạch chân. Theo log, bộ nhận dạng thường chỉ sửa 1–2 từ cuối,
+có lần 4 từ, nên giữ 4 từ cuối đang soạn là đủ.
 
-Có thể làm gạch chân ngắn lại bằng cách ghi hẳn tới mỗi dấu kết thúc câu đã xác nhận ("chấm", "chấm
-hỏi"…), giống cách tách dòng ở trên. Đổi lại, bộ nhận dạng không còn sửa được các từ đã ghi.
+### Mất chữ khi bấm nút mic để tắt
+
+- **Dấu hiệu** (bản +7 lần 1): nói một câu dài 3–4 dòng rồi bấm nút mic thì chỉ còn khoảng một
+  dòng cuối. Chạm vào văn bản để dừng mic thì không bị.
+- **Nguyên nhân**: khi bấm mic, Gboard báo hết giọng nói (`fI()` gửi `yvz` loại 3) cho bộ giải mã
+  native (`fzg` = Delight5DecoderWrapper → `Decoder.onVoiceTranscription`). Bộ giải mã thay cả
+  vùng đang soạn bằng chỉ khoảng 40 ký tự cuối (9–10 từ) rồi ghi hẳn. Việc này **không đi qua**
+  hook `onVoiceResult`. Trong log: `update sel=124,124 cand=0,124` rồi `update sel=42,42
+  cand=-1,-1`. Ba lần thử giữ lại 41–44 ký tự.
+- **Sửa**:
+  1. Ghi hẳn sớm (mục 5): vùng đang soạn ít khi dài quá 40 ký tự cộng 4 từ, nên gần như không
+     còn gì để mất.
+  2. `repairCommit`: khi `onUpdateSelection` cho thấy vùng đang soạn vừa được ghi hẳn và vùng cũ
+     dài đúng bằng chữ đã gửi Gboard (`handedText`, cho phép thêm 2 dấu cách đầu), đọc lại chữ
+     trong ô:
+     - chỉ còn phần cuối của chữ đã gửi: thay bằng chữ đã gửi đầy đủ. Không làm khi con trỏ
+       nằm giữa chữ đó (người dùng chạm vào văn bản);
+     - đủ chữ nhưng khác hoa/thường: đặt lại đúng chữ đã gửi.
+
+### Chữ đầu dòng không được viết hoa
+
+- **Nguyên nhân 1**: hai giả thuyết tới cách nhau khoảng 26 ms, trước khi `onUpdateSelection`
+  báo Gboard đã soạn giả thuyết đầu. Runtime đọc lại chữ trước vùng soạn (`before`) và thấy cả
+  từ vừa soạn (`before=[…cùng, Toàn]`), nên tưởng đang giữa câu và không viết hoa.
+  **Sửa**: `handedSinceUpdate`. Nếu đã gửi giả thuyết mà chưa có `onUpdateSelection` thì coi như
+  Gboard đang soạn nó, giữ nguyên `before` cũ.
+- **Nguyên nhân 2**: khi tự ghi hẳn kết quả cuối, Gboard đổi chữ đầu dòng thành chữ thường. Đã
+  soạn "Ngoài ra…" sau "\n" nhưng trong ô còn "ngoài ra…". **Sửa**: `repairCommit` đặt lại chữ
+  đã gửi. Ghi hẳn sớm cũng giúp, vì runtime ghi bằng finishComposing, giữ nguyên chữ hoa.
 
 ## 8. Icon mic kiểu SwiftKey
 
@@ -182,8 +219,11 @@ hỏi"…), giống cách tách dòng ở trên. Đổi lại, bộ nhận dạn
   - `hyp#N segs=[ddd chữ gốc] cand=a,b before=[…] pending=… out=[chữ gửi Gboard] split=W`.
     Ba chữ số là cờ d/e/k của đoạn: `1` đầu tiên = kết quả cuối. `split=W` là số từ đã ghi hẳn.
   - `fire keys=[…] out=[…]`: đã ngừng nói, các khóa được xác nhận.
-  - `split line: committed […] composing […] words=W`: tách dòng thành công.
-  - `split waits: composing […] sent […]`: Gboard chưa soạn xong bản đã gửi, sẽ thử lại.
+  - `commit: committed […] composing […] words=W`: ghi hẳn thành công (tới dấu, xuống dòng hoặc
+    trước 4 từ cuối của chữ dài).
+  - `commit waits: composing […] sent […]`: Gboard chưa soạn xong bản đã gửi, sẽ thử lại.
+  - `repaired commit: […] -> […] viaGboard=…`: Gboard ghi hẳn thiếu chữ hoặc đổi hoa/thường, đã
+    đặt lại chữ đã gửi.
   - `new utterance (lý do)`: trạng thái câu nói được làm lại từ đầu.
   - `deleted N word(s) …`, `restored line breaks …`, `trimmed N space(s) …`.
 - Khi máy không cho xem giao diện (app riêng tư), chỉ dựa vào log này, không chụp màn hình.
@@ -208,3 +248,4 @@ hỏi"…), giống cách tách dòng ở trên. Đổi lại, bộ nhận dạn
 | +5 (`0b7fa04`) | "Xuống dòng" tách dòng ngay qua lớp bọc InputConnection của Gboard, mic không tắt; icon mic kiểu SwiftKey |
 | +6 | Icon mic to bằng nút mic, chấm và vạch màu xanh nhạt kiểu SwiftKey |
 | +7 | Sau khi xuống dòng, phần sau là câu mới (cắt theo từ, đánh số lại khóa). Làm lại trạng thái khi gửi tin, dời con trỏ, câu khác hẳn hoặc mic bật lại. Sửa lỗi nói không ra chữ |
+| +7 (lần 2) | Ghi hẳn chữ trước mỗi dấu đã xác nhận, ghi sớm chữ dài (chỉ 4 từ cuối còn gạch chân). Sửa mất chữ khi bấm tắt mic (`repairCommit`), chữ đầu dòng không viết hoa |
