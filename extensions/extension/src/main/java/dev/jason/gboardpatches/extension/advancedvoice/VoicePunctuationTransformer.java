@@ -129,6 +129,34 @@ final class VoicePunctuationTransformer {
         return new int[] {first, end};
     }
 
+    /**
+     * ours, the text Gboard was handed, with each letter in the case Gboard shows it in (theirs:
+     * the same text but for case, maybe shorter), but for the first letter of the text and of
+     * each sentence or line, where ours decides. Gboard re-cases voice text as it composes it: it
+     * lowercases the capitals the recognizer gives words it takes for sentence starts, and cases
+     * the first word by its own reading of the text before, which misses line breaks.
+     */
+    static String caseFrom(String theirs, String ours) {
+        if (theirs == null || ours == null) return ours;
+        char[] chars = ours.toCharArray();
+        boolean first = true;
+        for (int index = 0; index < chars.length; index++) {
+            char c = chars[index];
+            if (!Character.isLetter(c)) continue;
+            boolean wordStart = index == 0 || Character.isWhitespace(chars[index - 1])
+                    || VoicePunctuationRules.isOpening(chars[index - 1]);
+            boolean ourCase = first || (wordStart && startsSentence(chars, index, null));
+            first = false;
+            if (ourCase || index >= theirs.length()) continue;
+            char their = theirs.charAt(index);
+            if (Character.toLowerCase(their) == Character.toLowerCase(c)
+                    || Character.toUpperCase(their) == Character.toUpperCase(c)) {
+                chars[index] = their;
+            }
+        }
+        return new String(chars);
+    }
+
     /** The last count words of raw's first words words, normalized. */
     static String[] lastWords(String raw, int words, int count) {
         List<Token> tokens = tokenize(raw == null ? "" : raw);
@@ -566,7 +594,7 @@ final class VoicePunctuationTransformer {
         int cursor = index - 1;
         while (cursor >= 0) {
             char c = chars[cursor];
-            if (c == '\n') return true;
+            if (c == '\n' || c == '\u2028') return true;
             if (Character.isWhitespace(c)) {
                 sawSpace = true;
             } else if (!VoicePunctuationRules.isOpening(c)) {
@@ -577,7 +605,7 @@ final class VoicePunctuationTransformer {
         if (before == null) return false;
         for (int at = before.length() - 1; at >= 0; at--) {
             char c = before.charAt(at);
-            if (c == '\n') return true;
+            if (c == '\n' || c == '\u2028') return true;
             if (Character.isWhitespace(c)) {
                 sawSpace = true;
             } else if (!VoicePunctuationRules.isOpening(c)) {

@@ -430,10 +430,13 @@ public final class GboardVoicePunctuationRuntime {
             if (read == null) return;
             String text = read.toString();
             String tail = lastOutput == null ? "" : lastOutput;
-            if (!text.endsWith(tail)) {
+            // Gboard may have changed the case of letters: the field's own text is kept.
+            if (tail.length() > text.length() || !text.regionMatches(true,
+                    text.length() - tail.length(), tail, 0, tail.length())) {
                 debug("delete word skipped: field does not end with " + quote(tail));
                 return;
             }
+            tail = text.substring(text.length() - tail.length());
             String head = text.substring(0, text.length() - tail.length());
             String kept = head;
             for (int index = 0; index < count; index++) {
@@ -670,19 +673,26 @@ public final class GboardVoicePunctuationRuntime {
             }
             if (selEnd != candEnd) return;
             int length = candEnd - candStart;
-            CharSequence read = connection.getTextBeforeCursor(length, 0);
-            if (read == null || read.length() != length) return;
-            String composed = read.toString();
+            // One character more: whether the text composing starts a line.
+            CharSequence read = connection.getTextBeforeCursor(length + 1, 0);
+            if (read == null || read.length() < length) return;
+            String composed = read.toString().substring(read.length() - length);
+            boolean lineStarts = read.length() == length || read.charAt(0) == '\n'
+                    || read.charAt(0) == LINE_SEPARATOR;
             int lead = leadingSpaces(composed);
             int sentLead = leadingSpaces(visible);
-            if (!composed.substring(lead).equals(visible.substring(sentLead))) {
+            // Gboard changes the case of letters it composes: still the text it was handed.
+            if (!composed.substring(lead).equalsIgnoreCase(visible.substring(sentLead))) {
                 debug("commit waits: composing " + quote(composed) + " sent " + quote(visible));
                 return;
             }
             GboardIc ic = GboardIc.of(service);
             if (ic == null) return;
             splitArmed = false;
-            String wanted = composed.substring(0, lead) + shown.substring(sentLead);
+            // Gboard's case but where a sentence or line starts, and no space starting a line.
+            String wanted = (lineStarts ? "" : composed.substring(0, lead))
+                    + VoicePunctuationTransformer.caseFrom(composed.substring(lead),
+                            shown.substring(sentLead));
             int common = 0;
             int limit = Math.min(composed.length(), wanted.length());
             while (common < limit && composed.charAt(common) == wanted.charAt(common)) common++;
@@ -771,9 +781,12 @@ public final class GboardVoicePunctuationRuntime {
         try {
             InputConnection connection = service.getCurrentInputConnection();
             if (connection == null) return;
-            CharSequence read = connection.getTextBeforeCursor(length, 0);
-            if (read == null || read.length() != length) return;
-            String got = read.toString();
+            // One character more: whether the text starts a line, where no space goes before it.
+            CharSequence read = connection.getTextBeforeCursor(length + 1, 0);
+            if (read == null || read.length() < length) return;
+            String got = read.toString().substring(read.length() - length);
+            boolean lineStarts = read.length() == length || read.charAt(0) == '\n'
+                    || read.charAt(0) == LINE_SEPARATOR;
             // Gboard may have composed a space before the text it was handed.
             int lead = Math.max(0, oldLength - expected.length());
             String spaces = got.length() >= lead && got.substring(0, lead).trim().isEmpty()
@@ -783,9 +796,13 @@ public final class GboardVoicePunctuationRuntime {
             String text = got.substring(spaces.length());
             if (text.length() >= expected.length()) {
                 String head = text.substring(0, expected.length());
-                if (head.equals(expected) || !head.equalsIgnoreCase(expected)) return;
-                deleteCount = text.length();
-                replacement = expected + text.substring(expected.length());
+                if (!head.equalsIgnoreCase(expected)) return;
+                // Gboard's case but where a sentence or line starts.
+                String fixed = VoicePunctuationTransformer.caseFrom(head, expected);
+                boolean trim = lineStarts && !spaces.isEmpty();
+                if (fixed.equals(head) && !trim) return;
+                deleteCount = text.length() + (trim ? spaces.length() : 0);
+                replacement = fixed + text.substring(expected.length());
             } else {
                 // Only the end is left: Gboard dropped the start, the spaces before it too.
                 if (got.trim().isEmpty() || !expected.toLowerCase(Locale.ROOT)
@@ -800,8 +817,11 @@ public final class GboardVoicePunctuationRuntime {
                 }
                 deleteCount = got.length();
                 StringBuilder full = new StringBuilder();
-                for (int index = 0; index < lead; index++) full.append(' ');
-                replacement = full.append(expected).toString();
+                if (!lineStarts) for (int index = 0; index < lead; index++) full.append(' ');
+                // What Gboard kept keeps its case.
+                String seen = expected.substring(0, expected.length() - got.length()) + got;
+                replacement = full.append(VoicePunctuationTransformer.caseFrom(seen, expected))
+                        .toString();
             }
             boolean viaGboard = replaceViaGboard(service, deleteCount, replacement);
             debug("repaired commit: " + quote(got) + " -> " + quote(replacement)

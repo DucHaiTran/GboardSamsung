@@ -375,4 +375,25 @@ public class VoicePunctuationTransformerTest {
         assertEquals(java.util.Arrays.asList("~" + pending.get(0), delete, delete + "#1"),
                 shifted);
     }
+
+    @Test
+    public void takesGboardsCaseButWhereASentenceOrLineStarts() {
+        // Gboard lowercases the capitals the recognizer gives inside a sentence...
+        assertEquals("Không biết đã được chưa nhưng mà cứ nói đã:",
+                VoicePunctuationTransformer.caseFrom(
+                        "Không biết đã được chưa nhưng mà cứ nói đã:",
+                        "Không biết đã được chưa Nhưng mà cứ nói đã:"));
+        // ...but misses line starts, and cases the first word by its own reading.
+        assertEquals("Tiếp tục đi tôi không biết", VoicePunctuationTransformer.caseFrom(
+                "tiếp tục đi tôi không biết", "Tiếp tục đi Tôi không biết"));
+        assertEquals("phải sợ", VoicePunctuationTransformer.caseFrom("Phải sợ", "phải sợ"));
+        assertEquals("đã:\nVâng và",
+                VoicePunctuationTransformer.caseFrom("đã:\u2028vâng và", "đã:\nVâng và"));
+        assertEquals("đã:\u2028Vâng và",
+                VoicePunctuationTransformer.caseFrom("đã:\u2028vâng và", "đã:\u2028Vâng và"));
+        assertEquals("trời đẹp. Chúng ta đi", VoicePunctuationTransformer.caseFrom(
+                "trời đẹp. chúng ta đi", "trời đẹp. Chúng ta đi"));
+        // Text Gboard does not show yet keeps its own case.
+        assertEquals("Ok rồi\n", VoicePunctuationTransformer.caseFrom("ok", "Ok rồi\n"));
+    }
 }

@@ -14,8 +14,9 @@ cách gỡ lỗi. Mục đích là lần sau không phải dò lại từ đầu
 - Nói một cụm lệnh (ví dụ "chấm") rồi **ngừng một chút** (mặc định 0,75 giây, chỉnh trong cài
   đặt). Cụm đó đổi thành dấu. Nói liền không ngừng thì cụm vẫn là chữ. Vì vậy câu "tôi chấm điểm"
   không bị đổi nhầm.
-- "Xuống dòng": dòng hiện tại được ghi hẳn vào ô nhập ngay sau khi ngừng nói. Phần nói tiếp bắt
-  đầu ở dòng mới, viết hoa chữ đầu, không có dấu cách thừa ở đầu dòng. Mic **không tắt**.
+- "Xuống dòng": dòng hiện tại được ghi hẳn vào ô nhập ngay sau khi ngừng nói, nhanh như các dấu
+  khác. Phần nói tiếp bắt đầu ở dòng mới, viết hoa chữ đầu, không có dấu cách thừa ở đầu dòng.
+  Mic **không tắt**.
 - Dấu đã xác nhận (chấm, phẩy, hai chấm, chấm hỏi, xuống dòng…): toàn bộ chữ đứng trước dấu được
   ghi hẳn vào ô, hết gạch chân (mục 5).
 - Nói dài mà không có dấu: khi phần đang soạn dài quá 40 ký tự thì phần đầu được ghi hẳn, chỉ để
@@ -23,7 +24,8 @@ cách gỡ lỗi. Mục đích là lần sau không phải dò lại từ đầu
 - Bấm nút mic để tắt không còn làm mất chữ của câu dài (mục 7).
 - "Xóa từ" / "xóa hai từ"…: xóa từ vừa nói trước nó. Nếu trước đó trong câu không còn từ nào thì
   xóa từ đã có sẵn trong ô nhập. Một dấu câu, hoặc một lần xuống dòng, cũng tính là một từ.
-- Tự viết hoa đầu câu và đầu dòng.
+- Tự viết hoa đầu câu và đầu dòng. Chữ ở giữa câu giữ hoa/thường như Gboard hiện: Gboard hạ các
+  chữ hoa mà bộ nhận dạng tự đặt giữa câu ("Nhưng" → "nhưng").
 
 ## 2. File liên quan
 
@@ -31,7 +33,7 @@ cách gỡ lỗi. Mục đích là lần sau không phải dò lại từ đầu
 |---|---|
 | Đổi chữ thành dấu, không phụ thuộc Android (có unit test) | `VoicePunctuationTransformer.java` |
 | Danh sách cụm lệnh, loại dấu | `VoicePunctuationRules.java` |
-| Móc vào Gboard: nhận kết quả, gửi lại, tách dòng | `GboardVoicePunctuationRuntime.java` |
+| Móc vào Gboard: nhận kết quả, gửi lại, ghi hẳn (tới dấu, xuống dòng, chữ dài), sửa chữ Gboard ghi thiếu | `GboardVoicePunctuationRuntime.java` |
 | Cài đặt (bật/tắt, thời gian chờ, danh sách cụm) | `GboardVoiceExtrasSettings.java` |
 | Icon mic kiểu SwiftKey | `GboardVoiceMicIcon.java` |
 | Unit test | `extensions/extension/src/test/java/.../advancedvoice/VoicePunctuationTransformerTest.java` |
@@ -116,9 +118,12 @@ Các bước:
 2. Khi câu đã đổi có "\n", Gboard được gửi bản **không có "\n" cuối** (`withSeparators`). Nếu
    "\n" nằm giữa câu thì gửi `U+2028`. Runtime ghi nhớ bản gửi (`sentVisible`), bản thật
    (`sentShown`) và điểm ghi (`armedCommitEnd`), đồng thời đặt `splitArmed`.
-3. Khi `onUpdateSelection` cho thấy Gboard đang soạn **đúng** bản đã gửi (bỏ qua dấu cách đầu),
-   mở một batch: finishComposing, thay bằng chữ thật có "\n" (chỉ khi khác), rồi
-   setComposingRegion cho phần sau điểm ghi (nếu có). Phần trước điểm ghi coi như đã ghi hẳn.
+3. Khi `onUpdateSelection` cho thấy Gboard đang soạn bản đã gửi (bỏ qua dấu cách đầu, **không
+   phân biệt hoa/thường**: xem "Xuống dòng chậm" ở mục 7), mở một batch: finishComposing, thay
+   bằng chữ thật có "\n" (chỉ khi khác), rồi setComposingRegion cho phần sau điểm ghi (nếu có).
+   Phần trước điểm ghi coi như đã ghi hẳn. Chữ ghi hẳn giữ hoa/thường như Gboard đang hiện, trừ
+   chữ cái đầu tiên và chữ cái đầu câu, đầu dòng (`caseFrom`). Nếu ngay trước vùng soạn là
+   "\n" thì bỏ dấu cách Gboard thêm ở đầu dòng.
 4. Nếu giả thuyết chỉ còn các "\n" thì Gboard không có gì để soạn. Khi đó gõ "\n" ngay tại con
    trỏ, đúng chỗ chữ đáng lẽ hiện ra, và xóa một dấu cách thừa đứng ngay trước.
 
@@ -185,7 +190,9 @@ có lần 4 từ, nên giữ 4 từ cuối đang soạn là đủ.
      trong ô:
      - chỉ còn phần cuối của chữ đã gửi: thay bằng chữ đã gửi đầy đủ. Không làm khi con trỏ
        nằm giữa chữ đó (người dùng chạm vào văn bản);
-     - đủ chữ nhưng khác hoa/thường: đặt lại đúng chữ đã gửi.
+     - đủ chữ nhưng khác hoa/thường ở chữ cái đầu tiên hoặc đầu câu, đầu dòng: sửa lại theo
+       `caseFrom`. Các chữ khác giữ như Gboard hiện.
+     - Văn bản đứng ngay sau "\n" thì bỏ dấu cách Gboard thêm ở đầu.
 
 ### Chữ đầu dòng không được viết hoa
 
@@ -195,8 +202,22 @@ có lần 4 từ, nên giữ 4 từ cuối đang soạn là đủ.
   **Sửa**: `handedSinceUpdate`. Nếu đã gửi giả thuyết mà chưa có `onUpdateSelection` thì coi như
   Gboard đang soạn nó, giữ nguyên `before` cũ.
 - **Nguyên nhân 2**: khi tự ghi hẳn kết quả cuối, Gboard đổi chữ đầu dòng thành chữ thường. Đã
-  soạn "Ngoài ra…" sau "\n" nhưng trong ô còn "ngoài ra…". **Sửa**: `repairCommit` đặt lại chữ
-  đã gửi. Ghi hẳn sớm cũng giúp, vì runtime ghi bằng finishComposing, giữ nguyên chữ hoa.
+  soạn "Ngoài ra…" sau "\n" nhưng trong ô còn "ngoài ra…". **Sửa**: `repairCommit` và `trySplit`
+  viết hoa lại chữ cái đầu câu, đầu dòng (`caseFrom`).
+
+### "Xuống dòng" chậm 1–4 giây
+
+- **Dấu hiệu** (bản +7 lần 2): nói "xuống dòng" thì 1–4 giây sau mới xuống dòng. Các dấu khác
+  hiện ngay.
+- **Nguyên nhân**: Gboard **tự đổi hoa/thường** chữ nó đang soạn. Nó hạ chữ hoa mà bộ nhận dạng
+  đặt giữa câu ("Nhưng" → "nhưng", "Tôi" → "tôi"), và tự chọn hoa/thường cho chữ đầu theo cách
+  nó đọc chữ phía trước, không tính "\n": "Tôi" → "tôi" ở đầu dòng, "phải" → "Phải" ở giữa câu.
+  `trySplit` so khớp phân biệt hoa/thường nên cứ chờ (`commit waits`). Trong log, 79/103 lần chờ
+  chỉ khác nhau ở hoa/thường. Các dấu khác nằm sẵn trong chữ đang soạn nên vẫn hiện ngay. Riêng
+  "\n" chỉ được gõ khi ghi hẳn, nên phải đợi tới kết quả cuối (`restoreLineBreaks`).
+- **Sửa**: so khớp không phân biệt hoa/thường. Khi ghi hẳn, `caseFrom` giữ hoa/thường của Gboard
+  cho chữ giữa câu, dùng hoa/thường của runtime cho chữ cái đầu tiên và đầu câu, đầu dòng.
+  `applyCommittedDeletes` ("xóa từ") cũng so phần cuối ô nhập không phân biệt hoa/thường.
 
 ## 8. Icon mic kiểu SwiftKey
 
@@ -228,6 +249,20 @@ có lần 4 từ, nên giữ 4 từ cuối đang soạn là đủ.
   - `deleted N word(s) …`, `restored line breaks …`, `trimmed N space(s) …`.
 - Khi máy không cho xem giao diện (app riêng tư), chỉ dựa vào log này, không chụp màn hình.
 
+### Kịch bản thử trên máy sau mỗi lần sửa
+
+1. Nói một câu dài 3–4 dòng, không đọc dấu: chỉ vài từ cuối gạch chân. Bấm nút mic để tắt: câu
+   còn đủ.
+2. Nói "… chấm", "… phẩy", "… hai chấm" rồi ngừng: dấu hiện ra, chữ phía trước hết gạch chân.
+3. Nói "… xuống dòng" rồi ngừng: xuống dòng ngay (khoảng 0,75 giây), mic vẫn bật.
+4. Nói tiếp ở dòng mới: chữ đầu viết hoa, không có dấu cách ở đầu dòng. Bấm Enter tay rồi nói
+   cũng vậy.
+5. Câu có "nhưng", "tôi" ở giữa câu: vẫn viết thường.
+6. "Xóa từ" ngay sau một dấu hoặc sau "xuống dòng": xóa đúng dấu hoặc lần xuống dòng đó trước.
+7. Bấm gửi lúc chữ còn gạch chân, rồi nói câu mới: vẫn ra chữ.
+8. Chạm vào văn bản để dừng mic: chữ còn đủ, con trỏ ở chỗ chạm.
+9. Trong log không còn `commit waits` lặp lại nhiều lần cho cùng một câu.
+
 ## 10. Bẫy khi build tay
 
 - Bản cài thử được build bằng cách ghép smali (`smali-only`, các thư mục `smali`…`smali_classes8`).
@@ -249,3 +284,4 @@ có lần 4 từ, nên giữ 4 từ cuối đang soạn là đủ.
 | +6 | Icon mic to bằng nút mic, chấm và vạch màu xanh nhạt kiểu SwiftKey |
 | +7 | Sau khi xuống dòng, phần sau là câu mới (cắt theo từ, đánh số lại khóa). Làm lại trạng thái khi gửi tin, dời con trỏ, câu khác hẳn hoặc mic bật lại. Sửa lỗi nói không ra chữ |
 | +7 (lần 2) | Ghi hẳn chữ trước mỗi dấu đã xác nhận, ghi sớm chữ dài (chỉ 4 từ cuối còn gạch chân). Sửa mất chữ khi bấm tắt mic (`repairCommit`), chữ đầu dòng không viết hoa |
+| +7 (lần 3) | "Xuống dòng" xuống ngay: so khớp chữ đang soạn không phân biệt hoa/thường; giữ hoa/thường của Gboard trừ chữ đầu câu, đầu dòng (`caseFrom`); bỏ dấu cách ở đầu dòng khi ghi hẳn |
