@@ -18,16 +18,24 @@ import java.lang.reflect.Field;
  * ".voice-active-mic-circle") behind the mic glyph only while voice typing listens, and pulses its
  * radius with the sound level. Fields of this Gboard build: c the sound level (0 to 100), f the
  * resting radius, i the colour. The mic glyph on top (tag ".icon.for-voice-animation-icon") is
- * hidden while this draws.
+ * hidden while this draws. The circle is as big as the mic button shown when voice typing is off
+ * (tag ".background-icon.for-mic"), and is drawn in Gboard's colour for it; the dots and bars use
+ * SwiftKey's light blue on a dark circle.
  */
 public final class GboardVoiceMicIcon {
     private static final String GLYPH_TAG = "for-voice-animation-icon";
+    private static final String BUTTON_TAG = "background-icon.for-mic";
+    /** SwiftKey's dots and bars on its dark circle, and a deep blue for light themes. */
+    private static final int LIGHT_BLUE = 0xFFA2C2F7;
+    private static final int DEEP_BLUE = 0xFF0B57D0;
     private static final int ITEMS = 4;
     /** Bars move at different speeds so they do not rise and fall together. */
     private static final float[] SPEED = {11f, 15f, 9f, 13f};
     private static final float[] PHASE = {0f, 1.7f, 3.1f, 4.4f};
     private static final long SPEECH_HOLD_MS = 700L;
     private static final long LOUD_HOLD_MS = 350L;
+    /** Frames follow one another while the mic listens: a longer gap means it started again. */
+    private static final long RESTART_GAP_MS = 1000L;
 
     private static final Paint PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
     private static final RectF RECT = new RectF();
@@ -55,6 +63,7 @@ public final class GboardVoiceMicIcon {
         try {
             if (view == null || canvas == null || !lookUp(view)) return false;
             long now = SystemClock.uptimeMillis();
+            if (now - lastFrame > RESTART_GAP_MS) GboardVoicePunctuationRuntime.onMicStarted();
             if (view != lastView) {
                 lastView = view;
                 lastFrame = now;
@@ -67,7 +76,7 @@ public final class GboardVoiceMicIcon {
             }
             float seconds = Math.min(0.1f, Math.max(0f, (now - lastFrame) / 1000f));
             lastFrame = now;
-            hideGlyph(view);
+            View button = keyParts(view);
 
             int level = levelField.getInt(view);
             if (level != firstLevel) levelMoved = true;
@@ -88,23 +97,33 @@ public final class GboardVoiceMicIcon {
             float centerX = width / 2f;
             float centerY = height / 2f;
             float radius = radiusField.getFloat(view);
+            int buttonSize = button == null ? 0 : Math.min(button.getWidth(), button.getHeight());
+            if (buttonSize > 0) radius = buttonSize / 2f;
             float maxRadius = Math.min(width, height) / 2f;
-            if (radius <= 0f || radius > maxRadius) radius = maxRadius * 0.8f;
-            int color = colorField.getInt(view) | 0xFF000000;
+            if (radius <= 0f) radius = maxRadius * 0.8f;
+            if (radius > maxRadius && view.getParent() instanceof ViewGroup container
+                    && container.getClipChildren()) {
+                // The circle is wider than this view: let it draw past its edges.
+                container.setClipChildren(false);
+            }
+            int circle = colorField.getInt(view) | 0xFF000000;
+            int marks = luminance(circle) < 0.5f ? LIGHT_BLUE : DEEP_BLUE;
             if (now - loggedAt > 5000L) {
                 loggedAt = now;
                 GboardVoicePunctuationRuntime.log("mic icon level=" + level + " floor="
                         + Math.round(noiseFloor) + " speaking=" + speaking + " radius="
-                        + Math.round(radius) + " color=" + Integer.toHexString(color));
+                        + Math.round(radius) + " button=" + buttonSize + " view="
+                        + Math.round(width) + "x" + Math.round(height) + " color="
+                        + Integer.toHexString(circle));
             }
 
             PAINT.setStyle(Paint.Style.FILL);
-            PAINT.setColor((color & 0x00FFFFFF) | 0x4D000000);
+            PAINT.setColor(circle);
             canvas.drawCircle(centerX, centerY, radius, PAINT);
 
-            PAINT.setColor(color);
-            float dot = radius * 0.115f;
-            float gap = radius * 0.36f;
+            PAINT.setColor(marks);
+            float dot = radius * 0.105f;
+            float gap = radius * 0.30f;
             float time = now / 1000f;
             for (int index = 0; index < ITEMS; index++) {
                 float x = centerX + (index - (ITEMS - 1) / 2f) * gap;
@@ -149,19 +168,28 @@ public final class GboardVoiceMicIcon {
         return field;
     }
 
-    /** The mic glyph Gboard puts over the circle; the dots and bars replace it. */
-    private static void hideGlyph(View view) {
+    /**
+     * Hides the mic glyph Gboard puts over the circle (the dots and bars replace it) and returns
+     * the mic button's background circle, hidden while voice typing listens, for its size.
+     */
+    private static View keyParts(View view) {
         ViewParent container = view.getParent();
-        if (!(container instanceof View holder)) return;
+        if (!(container instanceof View holder)) return null;
         ViewParent key = holder.getParent();
-        if (!(key instanceof ViewGroup group)) return;
+        if (!(key instanceof ViewGroup group)) return null;
+        View button = null;
         for (int index = 0; index < group.getChildCount(); index++) {
             View child = group.getChildAt(index);
-            Object tag = child.getTag();
-            if (tag instanceof String text && text.contains(GLYPH_TAG) && child.getAlpha() != 0f) {
-                child.setAlpha(0f);
-            }
+            if (!(child.getTag() instanceof String text)) continue;
+            if (text.contains(GLYPH_TAG) && child.getAlpha() != 0f) child.setAlpha(0f);
+            if (text.contains(BUTTON_TAG)) button = child;
         }
+        return button;
+    }
+
+    private static float luminance(int color) {
+        return (0.299f * ((color >> 16) & 0xFF) + 0.587f * ((color >> 8) & 0xFF)
+                + 0.114f * (color & 0xFF)) / 255f;
     }
 
     private static float approach(float value, float target, float step) {

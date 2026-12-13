@@ -1,0 +1,210 @@
+# Ra lệnh dấu câu và "xuống dòng" bằng giọng nói
+
+Ghi chép kỹ thuật cho phần "Nhập liệu bằng giọng nói nâng cao" trên GboardSamsung 18.5.4
+(`18.5.4.993608717`): nói "chấm", "phẩy", "hai chấm", "xuống dòng", "xóa từ"… để gõ dấu hoặc
+sửa chữ. Phần "xuống dòng" đã phải sửa nhiều lần vì Gboard coi ký tự xuống dòng như phím Enter.
+Tài liệu này lưu lại cách Gboard xử lý giọng nói, các cách đã thử và hỏng, cách đang dùng, và
+cách gỡ lỗi. Mục đích là lần sau không phải dò lại từ đầu.
+
+> Tên lớp như `aaru`, `pdf`, `pcy`, `pdl`… là tên đã bị làm rối của **đúng bản 18.5.4** này.
+> Bản Gboard khác sẽ đổi tên.
+
+## 1. Hành vi
+
+- Nói một cụm lệnh (ví dụ "chấm") rồi **ngừng một chút** (mặc định 0,75 giây, chỉnh trong cài
+  đặt). Cụm đó đổi thành dấu. Nói liền không ngừng thì cụm vẫn là chữ. Vì vậy câu "tôi chấm điểm"
+  không bị đổi nhầm.
+- "Xuống dòng": dòng hiện tại được ghi hẳn vào ô nhập ngay sau khi ngừng nói. Phần nói tiếp bắt
+  đầu ở dòng mới, viết hoa chữ đầu, không có dấu cách thừa ở đầu dòng. Mic **không tắt**.
+- "Xóa từ" / "xóa hai từ"…: xóa từ vừa nói trước nó. Nếu trước đó trong câu không còn từ nào thì
+  xóa từ đã có sẵn trong ô nhập. Một dấu câu, hoặc một lần xuống dòng, cũng tính là một từ.
+- Tự viết hoa đầu câu và đầu dòng.
+
+## 2. File liên quan
+
+| Phần | Vị trí (trong `extensions/extension/src/main/java/dev/jason/gboardpatches/extension/advancedvoice/`) |
+|---|---|
+| Đổi chữ thành dấu, không phụ thuộc Android (có unit test) | `VoicePunctuationTransformer.java` |
+| Danh sách cụm lệnh, loại dấu | `VoicePunctuationRules.java` |
+| Móc vào Gboard: nhận kết quả, gửi lại, tách dòng | `GboardVoicePunctuationRuntime.java` |
+| Cài đặt (bật/tắt, thời gian chờ, danh sách cụm) | `GboardVoiceExtrasSettings.java` |
+| Icon mic kiểu SwiftKey | `GboardVoiceMicIcon.java` |
+| Unit test | `extensions/extension/src/test/java/.../advancedvoice/VoicePunctuationTransformerTest.java` |
+
+Điểm móc (xem `RuntimeAbi`):
+
+- Đầu hàm `LatinIme.j(aaru, sgm, String)` gọi `onVoiceResult(sink, result, options, extra)`.
+  Mọi kiểu nhập giọng nói của Gboard đều đưa kết quả qua hàm này. Hàm móc trả về kết quả mà
+  Gboard sẽ hiển thị, có thể đã sửa.
+- `onUpdateSelection` của bàn phím gọi `onUpdateSelection(...)` để biết con trỏ và vùng đang
+  soạn.
+- Đầu hàm `VoiceSolidPulsatingAnimationView.onDraw` gọi `GboardVoiceMicIcon.draw` (icon mic).
+- Khi phiên nhập kết thúc (bàn phím ẩn đi, hoặc đổi sang bàn phím khác) thì gọi `onSessionEnded()`
+  (qua `GboardSecondToolbarLifecycleRuntime.end`).
+
+## 3. Gboard nhận kết quả giọng nói thế nào
+
+- Bộ nhận dạng gửi liên tục các **giả thuyết** (hypothesis). Mỗi giả thuyết là **toàn bộ câu nói
+  từ đầu tới giờ**, không phải phần mới thêm. Nó có thể sửa lại cả những từ đã gửi trước đó.
+- Proto kết quả: `aaru`. Trường `b` là danh sách đoạn `aary`. Trong `aary`: `c` là chữ,
+  `b` là bit "có trường", `d` là cờ "kết quả cuối" (final). `aaln` là lớp gốc của message:
+  `o()` ra builder, `E(aamd)` chép danh sách. `aali` là builder: `t()` copyOnWrite, `b` là
+  instance, `o()` build. Hàm nhận `sgn.j(aaru, sgm, String)` dùng để gửi lại một giả thuyết đã
+  sửa (lớp `Proto` trong runtime).
+- Gboard hiển thị giả thuyết dưới dạng **chữ đang soạn** (composing text, có gạch chân). Chỉ khi
+  có kết quả cuối, hoặc khi mic tắt, Gboard mới ghi hẳn (commit) vào ô nhập.
+
+## 4. Chờ ngừng nói rồi mới đổi dấu
+
+1. Mỗi giả thuyết: `trailingKeys` tìm các cụm lệnh nằm **ở cuối** câu. Mỗi cụm có một khóa
+   `vị trí:cụm:từ đứng trước`, ví dụ `11:xuống dòng:chấm` (vị trí là số thứ tự từ).
+2. Nếu còn khóa chưa xác nhận thì hẹn `fire()` sau thời gian chờ. Giả thuyết mới đến sẽ huỷ hẹn
+   cũ và hẹn lại.
+3. `fire()` thêm các khóa vào `CONFIRMED`, đổi lại câu bằng `transform`, dựng lại proto
+   (`Proto.rebuild`), rồi gửi cho Gboard (`Proto.dispatch`). Trong lúc gửi, cờ `applying` bật
+   để hàm móc bỏ qua chính giả thuyết đó.
+4. Các giả thuyết sau vẫn còn chữ "chấm", nhưng khóa của nó đã có trong `CONFIRMED` nên được đổi
+   ngay.
+5. Nếu Gboard đã ghi hẳn câu trước khi hết thời gian chờ (ví dụ mic tắt) thì `rewriteCommitted`
+   sửa phần cuối của chữ đã ghi.
+
+"Xóa từ" không còn từ nào trước nó trong câu → `committedDeletes` → `DELETES_PENDING`. Lệnh
+này được làm khi không còn chữ đang soạn (`applyCommittedDeletes`), qua hàm thay chữ của Gboard.
+
+## 5. Vì sao "xuống dòng" khó
+
+**Gboard coi "\n" trong giả thuyết như phím Enter**: nó ghi hẳn câu và **tắt mic**. Vì vậy không
+thể đưa "\n" thẳng vào chữ đang soạn.
+
+Các cách đã thử và hỏng:
+
+| Cách | Hỏng thế nào |
+|---|---|
+| Thay "\n" bằng ký tự `U+2028` (LINE_SEPARATOR) trong chữ đang soạn | Nhiều app hiện nó thành một dấu gạch; dòng mới chỉ có thật sau khi Gboard ghi hẳn |
+| Bỏ "\n" ở cuối giả thuyết, gõ bù khi Gboard ghi hẳn câu (`restoreLineBreaks`) | Chỉ xuống dòng khi **hết câu nói**, chậm 1–5 giây, lâu hơn nhiều so với 0,75 giây đã cài |
+| Gõ bù "\n" rồi để Gboard soạn tiếp | Gboard chèn **dấu cách ở đầu dòng mới**. Phải xóa bằng `trimSpaceAfterLineBreak` |
+| So khớp chữ trong ô trước khi gõ bù | Khi ghi hẳn, Gboard có thể **đổi hoa/thường chữ đầu**, nên khớp hỏng ("line break skipped"). Phải so không phân biệt hoa thường |
+| Sửa ô nhập bằng `InputConnection` thường | Bộ theo dõi ô nhập của Gboard (InputContextChangeTracker) không biết, nên sau đó ghi đè hoặc nhảy con trỏ |
+
+### Cách đang dùng: tách dòng ngay (`trySplit`)
+
+Mọi lệnh sửa ô nhập đi **qua lớp bọc InputConnection của Gboard** và được gắn nhãn "IME tự sửa".
+Nhờ vậy Gboard vẫn theo dõi đúng ô nhập:
+
+- Lớp bọc: `pdf`, là trường kiểu `pdf` (tên `u` hoặc `q`) trên lớp `phr` (cha của LatinIme).
+- `pdf.g(pdl)` / `pdf.h(pdl)` = beginBatchEdit / endBatchEdit.
+- `pdf.s(pdl, int, int, CharSequence, boolean, boolean)` = replaceText (xóa n ký tự trước con
+  trỏ rồi chèn).
+- `pdf.j` (lớp `pcy`, InputConnectionAction): `e(pdl)` = finishComposingText,
+  `h(pdl, int, int)` = setComposingRegion, `b(pdl, CharSequence, int)` = commitText.
+- Nhãn: `pdl.a(pdk.b)` (thay đổi do IME).
+
+Các bước:
+
+1. Khi câu đã đổi có "\n", Gboard được gửi bản **không có "\n" cuối** (`withSeparators`). Nếu
+   "\n" nằm giữa câu thì gửi `U+2028`. Runtime ghi nhớ bản gửi (`sentVisible`) và bản thật
+   (`sentShown`), đồng thời đặt `splitArmed`.
+2. Khi `onUpdateSelection` cho thấy Gboard đang soạn **đúng** bản đã gửi (bỏ qua dấu cách đầu),
+   mở một batch: finishComposing, thay bằng chữ thật có "\n", rồi setComposingRegion cho phần sau
+   "\n" cuối (nếu có). Phần trước dòng mới coi như đã ghi hẳn.
+3. Nếu giả thuyết chỉ còn các "\n" thì Gboard không có gì để soạn. Khi đó gõ "\n" ngay tại con
+   trỏ, đúng chỗ chữ đáng lẽ hiện ra, và xóa một dấu cách thừa đứng ngay trước.
+
+## 6. Sau khi tách dòng: phần còn lại là "câu nói mới"
+
+Bộ nhận dạng **vẫn gửi cả câu từ đầu**, kể cả phần đã ghi hẳn. Cách làm hiện tại (bản +7):
+
+- Khi tách xong, ghi nhớ `splitWords` (số từ của câu gốc đã ghi), `splitPhrase` (cụm kết thúc
+  dòng, ví dụ "xuống dòng"), `splitRaw` (câu gốc lúc tách) và `splitCursor` (chỗ phần còn lại
+  bắt đầu trong ô).
+- Mỗi giả thuyết sau đó bị **cắt bỏ `splitWords` từ đầu** (`dropWords`). Phần còn lại được xử lý
+  như một câu mới. Chữ đứng trước nó là chữ trong ô, đã kết thúc bằng "\n", nên chữ đầu được viết
+  hoa.
+- Bộ nhận dạng có thể sửa từ ở phần đầu, làm số từ lệch đi. `lineEnd` tìm lại `splitPhrase` ở
+  quanh vị trí cũ (±3 từ).
+- Khóa của các cụm đã xác nhận, chưa xác nhận hay lệnh xóa đều chứa vị trí từ, nên được **đánh số
+  lại** (`shiftKeys`). Khóa thuộc phần đã ghi thì bỏ đi. Riêng lệnh xóa đang chờ thì giữ, thêm dấu
+  `~` phía trước để không trùng khóa mới.
+- Nhờ vậy, nói "xóa từ" ngay sau khi xuống dòng sẽ xóa trong chữ đã ghi (trước hết là chính lần
+  xuống dòng).
+
+Thông tin vị trí cụm tạo "\n" cuối cùng lấy từ `Result.breakWords` / `Result.breakPhrase` của
+`transform`. Nếu một lệnh xóa ăn mất "\n" cuối thì lấy "\n" còn lại trước đó.
+
+### Lỗi "nói không ra chữ" (bản +6) và cách sửa
+
+- **Dấu hiệu**: sau khi đã xuống dòng, gửi tin nhắn (hoặc sửa tay, hoặc tắt mic), rồi nói câu mới
+  thì không hiện chữ nào. Bật tắt mic cũng không được, phải đổi sang bàn phím khác rồi đổi lại.
+  Trong log có dạng `hyp#119 segs=[000 hãy] ... out=[] split=4`.
+- **Nguyên nhân**: trạng thái tách dòng chỉ được xóa khi có kết quả cuối, hoặc khi bàn phím đóng.
+  Gboard **không phải lúc nào cũng gửi kết quả cuối**, ví dụ khi bấm gửi lúc chữ còn đang soạn. Câu
+  mới vì vậy vẫn bị cắt bỏ số từ của câu cũ, nên thành rỗng.
+- **Sửa** (`resetUtterance`): bắt đầu lại từ đầu khi gặp một trong các trường hợp sau.
+  1. Giả thuyết trước là kết quả cuối, và giờ không còn chữ đang soạn.
+  2. Không còn chữ đang soạn, và con trỏ không còn ở `splitCursor` (đã gửi tin, sửa tay, chạm chỗ
+     khác). Sau khi chính runtime xóa từ, `splitCursor` được cập nhật theo.
+  3. Giả thuyết mới không phải câu cũ nói tiếp (`continuesUtterance`): cụm kết thúc dòng không còn
+     ở chỗ cũ, và chưa tới một nửa số từ cũ còn theo đúng thứ tự (so bằng dãy con chung dài nhất).
+  4. Mic bật lại: hình động mic không được vẽ hơn 1 giây rồi vẽ lại, và 1,5 giây qua không có giả
+     thuyết nào (`onMicStarted`, gọi từ `GboardVoiceMicIcon.draw`).
+  5. Phiên nhập kết thúc: bàn phím ẩn đi hoặc đổi bàn phím (`onSessionEnded`). Trước bản +7 chỉ có
+     cách này, nên phải đổi sang bàn phím khác rồi đổi lại mới hết lỗi.
+
+## 7. Gạch chân rất dài khi nói
+
+Gạch chân là **vùng chữ đang soạn** (composing). Gboard giữ cả câu nói ở trạng thái này cho tới
+khi có kết quả cuối, vì bộ nhận dạng còn có thể sửa bất kỳ từ nào trong câu. Đây chỉ là cách hiển
+thị: chữ nhìn thấy chính là chữ trong ô, không có gì ẩn bên dưới. Nếu gửi tin lúc chữ còn gạch chân
+thì app nhận đúng chữ đó. SwiftKey dùng bộ nhận dạng khác, ghi hẳn từng đoạn sớm hơn nên ít thấy
+gạch chân.
+
+Có thể làm gạch chân ngắn lại bằng cách ghi hẳn tới mỗi dấu kết thúc câu đã xác nhận ("chấm", "chấm
+hỏi"…), giống cách tách dòng ở trên. Đổi lại, bộ nhận dạng không còn sửa được các từ đã ghi.
+
+## 8. Icon mic kiểu SwiftKey
+
+- `VoiceSolidPulsatingAnimationView` (nhãn `.voice-active-mic-circle`) chỉ hiện khi mic đang
+  nghe. Các trường: `c` mức âm (0–100, bắt đầu ở 100), `f` bán kính nghỉ, `i` màu.
+- Hàm móc tự vẽ: hình tròn to bằng nút mic lúc chưa bật (nhãn `.background-icon.for-mic`), bên
+  trong có 4 chấm gợn sóng khi đang nghe. Các chấm thành 4 vạch nhảy theo giọng khi đang nói (mức
+  âm vượt nền ồn, hoặc vừa có giả thuyết). Glyph mic của Gboard (`.icon.for-voice-animation-icon`)
+  bị ẩn.
+- Màu: hình tròn lấy màu `i` của Gboard. Chấm và vạch màu xanh nhạt `#A2C2F7` trên nền tối, xanh
+  đậm `#0B57D0` trên nền sáng. Hình vẽ bằng code, không chép tài nguyên của SwiftKey.
+- Mỗi 5 giây ghi log `mic icon level=… speaking=… radius=… button=…`.
+
+## 9. Gỡ lỗi
+
+- Log: `/sdcard/Android/data/gboardsamsung.com.google.android.inputmethod.latin/files/voice-punct.log`
+  (quá 1 MB thì tự xóa). Lấy về bằng
+  `timeout 60 adb -s <máy> shell cat <đường dẫn trên>`.
+- Các dòng quan trọng:
+  - `hyp#N segs=[ddd chữ gốc] cand=a,b before=[…] pending=… out=[chữ gửi Gboard] split=W`.
+    Ba chữ số là cờ d/e/k của đoạn: `1` đầu tiên = kết quả cuối. `split=W` là số từ đã ghi hẳn.
+  - `fire keys=[…] out=[…]`: đã ngừng nói, các khóa được xác nhận.
+  - `split line: committed […] composing […] words=W`: tách dòng thành công.
+  - `split waits: composing […] sent […]`: Gboard chưa soạn xong bản đã gửi, sẽ thử lại.
+  - `new utterance (lý do)`: trạng thái câu nói được làm lại từ đầu.
+  - `deleted N word(s) …`, `restored line breaks …`, `trimmed N space(s) …`.
+- Khi máy không cho xem giao diện (app riêng tư), chỉ dựa vào log này, không chụp màn hình.
+
+## 10. Bẫy khi build tay
+
+- Bản cài thử được build bằng cách ghép smali (`smali-only`, các thư mục `smali`…`smali_classes8`).
+  Khi chép smali mới của extension, **đừng dùng glob `smali*` của zsh mà không kiểm tra**. Có lần
+  dòng báo lỗi "no matches found" bị lấy làm tên thư mục đích, nên nhiều lớp không được chép. Hậu
+  quả là `NoClassDefFoundError …$$ExternalSyntheticBackport0` và màn hình "Nhập liệu bằng giọng nói
+  nâng cao" báo không khả dụng. Cách tránh: kiểm tra từng thư mục bằng `[ -e ]`, so file bằng
+  `cmp`, in danh sách CHANGED/ADDED.
+- Móc `onDraw` của mic nằm trong `smali_classes2`. Sửa móc đó thì phải dựng lại `classes2.dex`.
+- Version hiển thị (`4.22.0+N`) nằm ở 3 chỗ: `gradle.properties` (`patchRevision`),
+  `GboardPatchesSettingsActivity.smali` (sửa tay) và `res/xml/setting_about.xml`.
+
+## 11. Lịch sử
+
+| Bản | Thay đổi |
+|---|---|
+| +1, +2 | Đổi cụm thành dấu sau khi ngừng nói, "xóa từ" |
+| +5 (`0b7fa04`) | "Xuống dòng" tách dòng ngay qua lớp bọc InputConnection của Gboard, mic không tắt; icon mic kiểu SwiftKey |
+| +6 | Icon mic to bằng nút mic, chấm và vạch màu xanh nhạt kiểu SwiftKey |
+| +7 | Sau khi xuống dòng, phần sau là câu mới (cắt theo từ, đánh số lại khóa). Làm lại trạng thái khi gửi tin, dời con trỏ, câu khác hẳn hoặc mic bật lại. Sửa lỗi nói không ra chữ |

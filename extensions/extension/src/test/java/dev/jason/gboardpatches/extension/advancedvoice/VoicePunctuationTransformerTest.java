@@ -228,4 +228,97 @@ public class VoicePunctuationTransformerTest {
         String saved = VoicePunctuationRules.serialize(legacy);
         assertEquals(1, VoicePunctuationRules.parse(saved).size());
     }
+
+    @Test
+    public void reportsWhereTheLastLineBreakPhraseEnds() {
+        Set<String> confirmed = new HashSet<>(
+                VoicePunctuationTransformer.trailingKeys("ok rồi xuống dòng", RULES));
+        VoicePunctuationTransformer.Result result = VoicePunctuationTransformer.transform(
+                new String[] {"ok rồi xuống dòng bắt đầu"}, "", RULES, confirmed, true);
+        assertEquals("Ok rồi\nBắt đầu", result.text);
+        assertEquals(4, result.breakWords);
+        assertArrayEquals(new String[] {"xuống", "dòng"}, result.breakPhrase);
+
+        VoicePunctuationTransformer.Result plain = VoicePunctuationTransformer.transform(
+                new String[] {"ok rồi"}, "", RULES, confirmed, true);
+        assertEquals(-1, plain.breakWords);
+        assertNull(plain.breakPhrase);
+    }
+
+    @Test
+    public void lastLineBreakIsOneADeleteLeft() {
+        String raw = "a xuống dòng b xuống dòng xóa từ";
+        Set<String> confirmed = new HashSet<>(
+                VoicePunctuationTransformer.trailingKeys("a xuống dòng", RULES));
+        confirmed.addAll(VoicePunctuationTransformer.trailingKeys(raw, RULES));
+        VoicePunctuationTransformer.Result result = VoicePunctuationTransformer.transform(
+                new String[] {raw}, "", RULES, confirmed, true);
+        assertEquals("A\nB", result.text);
+        assertEquals(3, result.breakWords);
+    }
+
+    @Test
+    public void findsTheEndOfACommittedLineAfterRewrites() {
+        String[] phrase = {"xuống", "dòng"};
+        assertEquals(4, VoicePunctuationTransformer.lineEnd(
+                "ok rồi xuống dòng bắt đầu", 4, phrase));
+        // The recognizer merged two words before the phrase, or split one.
+        assertEquals(3, VoicePunctuationTransformer.lineEnd("okay xuống dòng bắt đầu", 4, phrase));
+        assertEquals(5, VoicePunctuationTransformer.lineEnd("ok à rồi xuống dòng bắt", 4, phrase));
+        assertEquals(-1, VoicePunctuationTransformer.lineEnd("hãy lưu nội dung", 4, phrase));
+    }
+
+    @Test
+    public void dropsTheWordsOfACommittedLine() {
+        assertArrayEquals(new String[] {"bắt đầu"}, VoicePunctuationTransformer.dropWords(
+                new String[] {"ok rồi xuống dòng bắt đầu"}, 4));
+        assertArrayEquals(new String[] {"", "đi"}, VoicePunctuationTransformer.dropWords(
+                new String[] {"ok xuống dòng ", "đi"}, 3));
+        assertArrayEquals(new String[] {"", "đi"}, VoicePunctuationTransformer.dropWords(
+                new String[] {"ok xuống", " dòng đi"}, 3));
+        assertArrayEquals(new String[] {""}, VoicePunctuationTransformer.dropWords(
+                new String[] {"ok xuống dòng"}, 3));
+        assertArrayEquals(new String[] {"ok"}, VoicePunctuationTransformer.dropWords(
+                new String[] {"ok"}, 0));
+    }
+
+    @Test
+    public void tellsANewUtteranceFromTheSameOne() {
+        String[] phrase = {"xuống", "dòng"};
+        String then = "ok rồi xuống dòng";
+        assertFalse(VoicePunctuationTransformer.continuesUtterance("hãy", then, 4, phrase));
+        assertFalse(VoicePunctuationTransformer.continuesUtterance(
+                "hãy lưu nội dung sửa", then, 4, phrase));
+        assertFalse(VoicePunctuationTransformer.continuesUtterance("ok", then, 4, phrase));
+        assertTrue(VoicePunctuationTransformer.continuesUtterance(
+                "ok rồi xuống dòng", then, 4, phrase));
+        assertTrue(VoicePunctuationTransformer.continuesUtterance(
+                "okay xuống dòng bắt đầu", then, 4, phrase));
+        // The phrase itself rewritten: most words are still there.
+        assertTrue(VoicePunctuationTransformer.continuesUtterance(
+                "ok rồi xuống đồng bắt đầu", then, 4, phrase));
+        assertFalse(VoicePunctuationTransformer.continuesUtterance(
+                "thể hiện một đoạn tin nhắn mới",
+                "khi một lúc lâu mới mở lại thì nó hai chấm xuống dòng", 12, phrase));
+    }
+
+    @Test
+    public void renumbersKeysAfterACommittedLine() {
+        String raw = "ok xuống dòng bắt đầu chấm";
+        List<String> keys = new ArrayList<>(
+                VoicePunctuationTransformer.trailingKeys("ok xuống dòng", RULES));
+        keys.addAll(VoicePunctuationTransformer.trailingKeys(raw, RULES));
+        assertEquals(VoicePunctuationTransformer.trailingKeys("bắt đầu chấm", RULES),
+                VoicePunctuationTransformer.shiftKeys(raw, 3, keys, RULES, false));
+
+        String deleting = "ok xuống dòng xóa từ";
+        List<String> pending = new ArrayList<>(
+                VoicePunctuationTransformer.trailingKeys(deleting, RULES));
+        pending.add(pending.get(pending.size() - 1) + "#1");
+        List<String> shifted = VoicePunctuationTransformer.shiftKeys(
+                deleting, 3, pending, RULES, true);
+        String delete = VoicePunctuationTransformer.trailingKeys("xóa từ", RULES).get(0);
+        assertEquals(java.util.Arrays.asList("~" + pending.get(0), delete, delete + "#1"),
+                shifted);
+    }
 }

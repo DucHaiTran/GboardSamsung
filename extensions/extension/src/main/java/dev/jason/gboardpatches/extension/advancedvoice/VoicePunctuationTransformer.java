@@ -33,6 +33,12 @@ final class VoicePunctuationTransformer {
         final boolean changed;
         /** Keys of "delete word" commands with no word before them here: theirs is committed. */
         final List<String> committedDeletes;
+        /**
+         * Words of the hypothesis through the phrase that gave the last line break of text, and
+         * that phrase; -1 and null when text holds no line break from a phrase.
+         */
+        int breakWords = -1;
+        String[] breakPhrase;
 
         Result(String text, String[] segments, boolean changed, List<String> committedDeletes) {
             this.text = text;
@@ -60,6 +66,9 @@ final class VoicePunctuationTransformer {
         final boolean verbatim;
         /** Raw offset whose segment gets a replaced piece: the phrase's last character. */
         final int anchor;
+        /** For a line break from a phrase: words of the hypothesis through it, and the phrase. */
+        int breakWords = -1;
+        String[] breakPhrase;
 
         Piece(int rawStart, int rawEnd, String text, boolean verbatim) {
             this(rawStart, rawEnd, text, verbatim, Math.max(rawStart, rawEnd - 1));
@@ -91,6 +100,124 @@ final class VoicePunctuationTransformer {
             }
         }
         return tokens;
+    }
+
+    /**
+     * Where the words a committed line took end in raw: at words, unless the recognizer has since
+     * rewritten words before them so that phrase, which ended that line, now ends a few words
+     * earlier or later. -1 when the phrase is not found there.
+     */
+    static int lineEnd(String raw, int words, String[] phrase) {
+        List<Token> tokens = tokenize(raw == null ? "" : raw);
+        if (phrase == null || phrase.length == 0) return words <= tokens.size() ? words : -1;
+        if (endsWith(tokens, words, phrase)) return words;
+        for (int delta = 1; delta <= 3; delta++) {
+            if (endsWith(tokens, words - delta, phrase)) return words - delta;
+            if (endsWith(tokens, words + delta, phrase)) return words + delta;
+        }
+        return -1;
+    }
+
+    /** The segments without their first words and the spaces after them; as many segments. */
+    static String[] dropWords(String[] segments, int words) {
+        StringBuilder joined = new StringBuilder();
+        for (String segment : segments) joined.append(segment == null ? "" : segment);
+        String raw = joined.toString();
+        List<Token> tokens = tokenize(raw);
+        int offset = words <= 0 ? 0 : words >= tokens.size() ? raw.length() : tokens.get(words).start;
+        String[] out = new String[segments.length];
+        int position = 0;
+        for (int index = 0; index < segments.length; index++) {
+            String segment = segments[index] == null ? "" : segments[index];
+            int start = Math.max(0, Math.min(segment.length(), offset - position));
+            out[index] = segment.substring(start);
+            position += segment.length();
+        }
+        return out;
+    }
+
+    private static boolean endsWith(List<Token> tokens, int end, String[] phrase) {
+        int first = end - phrase.length;
+        if (first < 0 || end > tokens.size()) return false;
+        for (int index = 0; index < phrase.length; index++) {
+            if (!phrase[index].equals(tokens.get(first + index).norm)) return false;
+        }
+        return true;
+    }
+
+    /**
+     * Whether raw goes on with the utterance whose first words words were committed as lines
+     * from splitRaw, the last ending with phrase: that phrase is still about there, or half of
+     * those words are, in that order. A new utterance starts with other words, and fewer.
+     */
+    static boolean continuesUtterance(String raw, String splitRaw, int words, String[] phrase) {
+        if (words <= 0) return true;
+        if (phrase != null && phrase.length > 0 && lineEnd(raw, words, phrase) >= 0) return true;
+        List<Token> now = tokenize(raw == null ? "" : raw);
+        List<Token> then = tokenize(splitRaw == null ? "" : splitRaw);
+        int thenSize = Math.min(words, then.size());
+        int nowSize = Math.min(now.size(), words + 3);
+        int need = Math.max(1, (int) Math.ceil(thenSize * 0.5));
+        if (nowSize < need) return false;
+        // The longest common subsequence of the two word lists.
+        int[] previous = new int[nowSize + 1];
+        int[] current = new int[nowSize + 1];
+        for (int i = 1; i <= thenSize; i++) {
+            for (int j = 1; j <= nowSize; j++) {
+                current[j] = then.get(i - 1).norm.equals(now.get(j - 1).norm)
+                        ? previous[j - 1] + 1
+                        : Math.max(previous[j], current[j - 1]);
+            }
+            int[] swap = previous;
+            previous = current;
+            current = swap;
+        }
+        return previous[nowSize] >= need;
+    }
+
+    /**
+     * Keys (made by key, maybe with a "#n" suffix) of phrases after the first words words of
+     * raw, renumbered for raw without those words (see dropWords). Keys of phrases within those
+     * words are left out, or with keepDropped kept with a "~" in front, so they match no key.
+     */
+    static List<String> shiftKeys(String raw, int words, Collection<String> keys,
+            List<VoicePunctuationRules.Rule> active, boolean keepDropped) {
+        List<Token> tokens = tokenize(raw == null ? "" : raw);
+        int cut = Math.max(0, Math.min(words, tokens.size()));
+        List<Token> rest = tokens.subList(cut, tokens.size());
+        List<String> out = new ArrayList<>();
+        for (String key : keys) {
+            String shifted = shiftKey(tokens, rest, cut, key, "", active);
+            int hash = key.lastIndexOf('#');
+            if (shifted == null && hash > 0) {
+                shifted = shiftKey(tokens, rest, cut, key.substring(0, hash),
+                        key.substring(hash), active);
+            }
+            if (shifted != null && !shifted.isEmpty()) {
+                out.add(shifted);
+            } else if (keepDropped) {
+                out.add("~" + key);
+            }
+        }
+        return out;
+    }
+
+    /** The renumbered key; "" when its phrase is within the first cut words; null when none. */
+    private static String shiftKey(List<Token> tokens, List<Token> rest, int cut, String key,
+            String suffix, List<VoicePunctuationRules.Rule> active) {
+        int colon = key.indexOf(':');
+        if (colon <= 0) return null;
+        int first;
+        try {
+            first = Integer.parseInt(key.substring(0, colon));
+        } catch (NumberFormatException failure) {
+            return null;
+        }
+        for (VoicePunctuationRules.Rule rule : active) {
+            if (!matches(tokens, first, rule) || !key(tokens, first, rule).equals(key)) continue;
+            return first < cut ? "" : key(rest, first - cut, rule) + suffix;
+        }
+        return null;
     }
 
     /** Identifies one phrase occurrence across the recognizer's successive hypotheses. */
@@ -254,7 +381,12 @@ final class VoicePunctuationTransformer {
                     text = occurrence.rule.mark;
                     break;
             }
-            pieces.add(new Piece(replaceFrom, after, text, false, lastToken.end - 1));
+            Piece piece = new Piece(replaceFrom, after, text, false, lastToken.end - 1);
+            if (kind == VoicePunctuationRules.Kind.NEWLINE) {
+                piece.breakWords = occurrence.first + occurrence.rule.words.length;
+                piece.breakPhrase = occurrence.rule.words;
+            }
+            pieces.add(piece);
             pos = after;
         }
         if (pos < raw.length()) {
@@ -267,7 +399,19 @@ final class VoicePunctuationTransformer {
         for (Piece piece : pieces) out.append(piece.text);
         String text = out.toString();
         String[] result = split(pieces, segments, raw.length());
-        return new Result(text, result, !text.equals(raw), committedDeletes);
+        Result converted = new Result(text, result, !text.equals(raw), committedDeletes);
+        int lastBreak = text.lastIndexOf('\n');
+        int offset = 0;
+        for (Piece piece : pieces) {
+            int size = piece.text.length();
+            if (lastBreak >= offset && lastBreak < offset + size) {
+                converted.breakWords = piece.breakWords;
+                converted.breakPhrase = piece.breakPhrase;
+                break;
+            }
+            offset += size;
+        }
+        return converted;
     }
 
     private static String joined(List<Piece> pieces) {
