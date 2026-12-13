@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -66,12 +67,31 @@ public final class GboardVoicePunctuationRuntime {
     private static int lineStart = -1;
     /**
      * Gboard ends dictation as soon as a hypothesis holds "\n" (it commits the text as if Enter
-     * were pressed). Hypotheses carry LINE_SEPARATOR instead; once the text is committed it is
-     * turned back into "\n". True while the field may still hold one.
+     * were pressed). Hypotheses carry LINE_SEPARATOR instead, and leave out a "\n" at the end;
+     * trySplit types them as soon as Gboard composes the hypothesis. Should that fail, they are
+     * typed once the text is committed. True while the field may still hold one.
      */
     private static boolean separatorsPending;
+    /** Line breaks that ended the last hypothesis, left out of what Gboard was shown. */
+    private static int trailingNewlines;
+    /** The hypothesis text those line breaks follow. */
+    private static String trailingExpected;
+    /**
+     * Saying "xuống dòng" commits the utterance so far with its line break right away (see
+     * trySplit). That part of the utterance is left out of later hypotheses: splitDone is the
+     * converted text committed so far, holding splitBreaks line breaks.
+     */
+    private static String splitDone = "";
+    private static int splitBreaks;
+    /** The last hypothesis Gboard was handed, as shown (sentVisible) and as meant (sentShown). */
+    private static String sentVisible;
+    private static String sentShown;
+    /** sentShown holds a line break still to be typed. */
+    private static boolean splitArmed;
     static final char LINE_SEPARATOR = '\u2028';
     private static final Runnable FIRE = GboardVoicePunctuationRuntime::fire;
+    /** When the recognizer last sent a hypothesis; the mic icon shows speech from it. */
+    private static volatile long hypothesisAt = -1L;
 
     private GboardVoicePunctuationRuntime() {}
 
@@ -83,6 +103,7 @@ public final class GboardVoicePunctuationRuntime {
     public static Object onVoiceResult(Object sink, Object result, Object options, String extra) {
         try {
             if (result == null || applying) return result;
+            hypothesisAt = SystemClock.uptimeMillis();
             InputMethodService service = serviceRef.get();
             if (service != null) GboardVoiceExtrasSettings.refresh(service, false);
             boolean punctuation = GboardVoiceExtrasSettings.spokenPunctuationEnabled();
@@ -105,6 +126,8 @@ public final class GboardVoicePunctuationRuntime {
                 // A new utterance: word positions start over.
                 CONFIRMED.clear();
                 DELETES_DONE.clear();
+                splitDone = "";
+                splitBreaks = 0;
             }
             lastFinal = proto.isFinal(result);
             if (!composing || !beforeKnown) {
@@ -126,18 +149,26 @@ public final class GboardVoicePunctuationRuntime {
             }
             VoicePunctuationTransformer.Result converted = VoicePunctuationTransformer.transform(
                     segments, beforeKnown ? utteranceBefore : null, rules, CONFIRMED, capitalize);
+            String[] shownSegments = afterSplit(converted.segments);
+            String shown = String.join("", shownSegments);
             debug("hyp#" + sequence + (Looper.myLooper() == Looper.getMainLooper() ? "" : " bg")
                     + " " + proto.describe(result) + " cand=" + candStart + ","
                     + candEnd + " before=" + quote(tail(utteranceBefore)) + " pending="
-                    + (pendingKeys != null) + " out=" + quote(converted.text)
+                    + (pendingKeys != null) + " out=" + quote(shown)
+                    + (splitBreaks > 0 ? " split=" + splitBreaks : "")
                     + (converted.committedDeletes.isEmpty() ? ""
                             : " deletes=" + converted.committedDeletes));
-            lastOutput = converted.text;
+            lastOutput = shown;
             noteCommittedDeletes(converted.committedDeletes);
-            if (!converted.changed) return result;
-            noteNewline(converted.text);
-            Object rebuilt = proto.rebuild(result, withSeparators(converted.segments));
-            return rebuilt != null ? rebuilt : result;
+            if (!converted.changed && splitBreaks == 0) {
+                splitArmed = false;
+                return result;
+            }
+            String[] sent = withSeparators(shownSegments);
+            Object rebuilt = proto.rebuild(result, sent);
+            if (rebuilt == null) return result;
+            armSplit(sent, shown);
+            return rebuilt;
         } catch (Throwable failure) {
             debug("voice result failed " + failure);
             return result;
@@ -176,8 +207,15 @@ public final class GboardVoicePunctuationRuntime {
             if (!composing && lineStart >= 0) {
                 MAIN.post(() -> trimSpaceAfterLineBreak(service));
             }
+            if (composing && splitArmed) {
+                MAIN.post(() -> trySplit(service));
+            }
         } catch (Throwable ignored) {
         }
+    }
+
+    static long lastHypothesisAt() {
+        return hypothesisAt;
     }
 
     public static void onSessionEnded() {
@@ -191,6 +229,9 @@ public final class GboardVoicePunctuationRuntime {
         beforeKnown = false;
         lineStart = -1;
         CONFIRMED.clear();
+        splitDone = "";
+        splitBreaks = 0;
+        splitArmed = false;
         InputMethodService service = serviceRef.get();
         if (separatorsPending && service != null) MAIN.post(() -> restoreLineBreaks(service));
         DELETES_PENDING.clear();
@@ -227,14 +268,18 @@ public final class GboardVoicePunctuationRuntime {
                     segments, beforeKnown ? utteranceBefore : null,
                     GboardVoiceExtrasSettings.activeRules(), CONFIRMED,
                     GboardVoiceExtrasSettings.autoCapitalizeEnabled());
-            debug("fire keys=" + keys + " out=" + quote(converted.text)
+            String[] shownSegments = afterSplit(converted.segments);
+            String shown = String.join("", shownSegments);
+            debug("fire keys=" + keys + " out=" + quote(shown)
+                    + (splitBreaks > 0 ? " split=" + splitBreaks : "")
                     + (converted.committedDeletes.isEmpty() ? ""
                             : " deletes=" + converted.committedDeletes));
-            if (!converted.changed) return;
-            Object rebuilt = proto.rebuild(result, withSeparators(converted.segments));
+            if (!converted.changed && splitBreaks == 0) return;
+            String[] sent = withSeparators(shownSegments);
+            Object rebuilt = proto.rebuild(result, sent);
             if (rebuilt == null) return;
-            noteNewline(converted.text);
-            lastOutput = converted.text;
+            armSplit(sent, shown);
+            lastOutput = shown;
             noteCommittedDeletes(converted.committedDeletes);
             applying = true;
             try {
@@ -244,6 +289,7 @@ public final class GboardVoicePunctuationRuntime {
             }
             // An emptied hypothesis may leave nothing composing: the word can go right away.
             MAIN.post(() -> applyCommittedDeletes(service));
+            if (splitArmed) MAIN.post(() -> trySplit(service));
         } catch (Throwable failure) {
             applying = false;
             debug("fire failed " + failure);
@@ -352,10 +398,32 @@ public final class GboardVoicePunctuationRuntime {
         }
     }
 
-    /** The segments for Gboard, with each "\n" as LINE_SEPARATOR (see separatorsPending). */
+    /**
+     * The segments for Gboard. A "\n" at the very end is left out (shown as nothing rather than
+     * as a placeholder glyph) and typed once the text is committed; any other "\n" becomes
+     * LINE_SEPARATOR (see separatorsPending).
+     */
     private static String[] withSeparators(String[] segments) {
         if (segments == null) return null;
         String[] out = segments.clone();
+        trailingNewlines = 0;
+        int last = out.length - 1;
+        while (last >= 0 && (out[last] == null || out[last].isEmpty())) last--;
+        if (last >= 0) {
+            String tail = out[last];
+            int end = tail.length();
+            while (end > 0 && tail.charAt(end - 1) == '\n') end--;
+            if (end < tail.length()) {
+                trailingNewlines = tail.length() - end;
+                out[last] = tail.substring(0, end);
+                StringBuilder expected = new StringBuilder();
+                for (int index = 0; index <= last; index++) {
+                    if (out[index] != null) expected.append(out[index]);
+                }
+                trailingExpected = expected.toString();
+                separatorsPending = true;
+            }
+        }
         for (int index = 0; index < out.length; index++) {
             if (out[index] != null && out[index].indexOf('\n') >= 0) {
                 out[index] = out[index].replace('\n', LINE_SEPARATOR);
@@ -365,27 +433,51 @@ public final class GboardVoicePunctuationRuntime {
         return out;
     }
 
-    /** Nothing composing any more: turn the LINE_SEPARATORs voice typing left into "\n". */
+    /**
+     * Nothing composing any more: turn the LINE_SEPARATORs voice typing left into "\n" and type
+     * the line break that ended the hypothesis.
+     */
     private static void restoreLineBreaks(InputMethodService service) {
         if (!separatorsPending || service == null) return;
         if ((candStart >= 0 && candEnd > candStart) || selStart != selEnd) return;
+        int newlines = trailingNewlines;
+        String expected = trailingExpected;
+        separatorsPending = false;
+        trailingNewlines = 0;
         try {
             InputConnection connection = service.getCurrentInputConnection();
             if (connection == null) return;
             CharSequence read = connection.getTextBeforeCursor(4000, 0);
-            separatorsPending = false;
             if (read == null) return;
             String text = read.toString();
-            int first = text.indexOf(LINE_SEPARATOR);
-            if (first < 0) return;
-            String replacement = text.substring(first).replace(LINE_SEPARATOR, '\n');
-            int deleteCount = text.length() - first;
+            String fixed = text.replace(LINE_SEPARATOR, '\n');
+            if (newlines > 0 && expected != null) {
+                // Gboard may change the case of the first letter when it commits.
+                String wanted = expected.replace(LINE_SEPARATOR, '\n').toLowerCase(Locale.ROOT);
+                String lower = fixed.toLowerCase(Locale.ROOT);
+                StringBuilder breaks = new StringBuilder();
+                for (int index = 0; index < newlines; index++) breaks.append('\n');
+                if (lower.endsWith(wanted + " ")) {
+                    fixed = fixed.substring(0, fixed.length() - 1) + breaks;
+                } else if (lower.endsWith(wanted)) {
+                    fixed = fixed + breaks;
+                } else {
+                    debug("line break skipped: field does not end with " + quote(tail(wanted)));
+                }
+                lineStart = selEnd - text.length() + fixed.length();
+            }
+            if (fixed.equals(text)) return;
+            int common = 0;
+            int limit = Math.min(text.length(), fixed.length());
+            while (common < limit && text.charAt(common) == fixed.charAt(common)) common++;
+            int deleteCount = text.length() - common;
+            String replacement = fixed.substring(common);
             boolean viaGboard = replaceViaGboard(service, deleteCount, replacement);
             if (!viaGboard) {
                 applying = true;
                 connection.beginBatchEdit();
                 try {
-                    if (connection.deleteSurroundingText(deleteCount, 0)) {
+                    if (deleteCount == 0 || connection.deleteSurroundingText(deleteCount, 0)) {
                         connection.commitText(replacement, 1);
                     }
                 } finally {
@@ -393,16 +485,141 @@ public final class GboardVoicePunctuationRuntime {
                     applying = false;
                 }
             }
-            debug("restored line breaks over " + deleteCount + " chars viaGboard=" + viaGboard);
+            debug("restored line breaks: replaced " + deleteCount + " chars with "
+                    + quote(replacement) + " viaGboard=" + viaGboard);
         } catch (Throwable failure) {
             applying = false;
             debug("restore line breaks failed " + failure);
         }
     }
 
-    private static void noteNewline(String text) {
-        int newline = text.lastIndexOf('\n');
-        if (newline >= 0 && utteranceStart >= 0) lineStart = utteranceStart + newline + 1;
+    /**
+     * The converted segments without the part of this utterance already committed by trySplit:
+     * everything up to its splitBreaks-th line break. Should the recognizer have rewritten that
+     * part so the line break is gone, as many words as were committed are left out instead.
+     */
+    private static String[] afterSplit(String[] segments) {
+        if (splitBreaks <= 0 || segments == null) return segments;
+        String joined = String.join("", segments);
+        int cut = -1;
+        int seen = 0;
+        for (int index = 0; index < joined.length(); index++) {
+            if (joined.charAt(index) == '\n' && ++seen == splitBreaks) {
+                cut = index + 1;
+                break;
+            }
+        }
+        if (cut < 0) cut = afterWords(joined, countWords(splitDone));
+        while (cut < joined.length() && joined.charAt(cut) == ' ') cut++;
+        String[] out = new String[segments.length];
+        int offset = 0;
+        for (int index = 0; index < segments.length; index++) {
+            String segment = segments[index] == null ? "" : segments[index];
+            int start = Math.max(0, Math.min(segment.length(), cut - offset));
+            out[index] = segment.substring(start);
+            offset += segment.length();
+        }
+        return out;
+    }
+
+    static int countWords(String text) {
+        int words = 0;
+        boolean inWord = false;
+        for (int index = 0; index < text.length(); index++) {
+            boolean space = Character.isWhitespace(text.charAt(index));
+            if (!space && !inWord) words++;
+            inWord = !space;
+        }
+        return words;
+    }
+
+    /** The offset just after the given number of words of text (its length if it has fewer). */
+    static int afterWords(String text, int words) {
+        int seen = 0;
+        boolean inWord = false;
+        for (int index = 0; index < text.length(); index++) {
+            boolean space = Character.isWhitespace(text.charAt(index));
+            if (space && inWord && seen == words) return index;
+            if (!space && !inWord) seen++;
+            inWord = !space;
+        }
+        return text.length();
+    }
+
+    private static void armSplit(String[] sent, String shown) {
+        sentVisible = String.join("", sent);
+        sentShown = shown;
+        splitArmed = shown.indexOf('\n') >= 0;
+    }
+
+    /**
+     * Once Gboard composes the hypothesis holding a line break (as LINE_SEPARATOR, or left out
+     * at the end), commit it up to that line break with real "\n"s, so the line break shows
+     * right away rather than when the utterance ends. What follows the last line break stays
+     * composing; later hypotheses of the utterance leave the committed part out (afterSplit).
+     * All edits go through Gboard's input connection wrapper so it keeps track of them.
+     */
+    private static void trySplit(InputMethodService service) {
+        if (!splitArmed || service == null) return;
+        if (candStart < 0 || candEnd <= candStart || selStart != selEnd || selEnd != candEnd) {
+            return;
+        }
+        String visible = sentVisible;
+        String shown = sentShown;
+        if (visible == null || shown == null) return;
+        try {
+            InputConnection connection = service.getCurrentInputConnection();
+            if (connection == null) return;
+            int length = candEnd - candStart;
+            CharSequence read = connection.getTextBeforeCursor(length, 0);
+            if (read == null || read.length() != length) return;
+            String composed = read.toString();
+            int lead = leadingSpaces(composed);
+            int sentLead = leadingSpaces(visible);
+            if (!composed.substring(lead).equals(visible.substring(sentLead))) {
+                debug("split waits: composing " + quote(composed) + " sent " + quote(visible));
+                return;
+            }
+            GboardIc ic = GboardIc.of(service);
+            if (ic == null) return;
+            splitArmed = false;
+            String wanted = composed.substring(0, lead) + shown.substring(sentLead);
+            int lastBreak = shown.lastIndexOf('\n');
+            String head = shown.substring(0, lastBreak + 1);
+            String rest = shown.substring(lastBreak + 1);
+            int common = 0;
+            int limit = Math.min(composed.length(), wanted.length());
+            while (common < limit && composed.charAt(common) == wanted.charAt(common)) common++;
+            int start = candStart;
+            int newLine = start + wanted.length() - rest.length();
+            ic.beginBatch();
+            try {
+                ic.finishComposing();
+                replaceViaGboard(service, composed.length() - common, wanted.substring(common));
+                if (!rest.isEmpty()) ic.setComposingRegion(newLine, start + wanted.length());
+            } finally {
+                ic.endBatch();
+            }
+            splitDone = splitDone + head.substring(Math.min(sentLead, head.length()));
+            for (int index = 0; index < head.length(); index++) {
+                if (head.charAt(index) == '\n') splitBreaks++;
+            }
+            separatorsPending = false;
+            trailingNewlines = 0;
+            lineStart = newLine;
+            beforeKnown = false;
+            debug("split line: committed " + quote(head) + " composing " + quote(rest)
+                    + " breaks=" + splitBreaks);
+        } catch (Throwable failure) {
+            applying = false;
+            debug("split failed " + failure);
+        }
+    }
+
+    private static int leadingSpaces(String text) {
+        int count = 0;
+        while (count < text.length() && text.charAt(count) == ' ') count++;
+        return count;
     }
 
     /** Voice typing may still put a space before the next words at a line start; drop it. */
@@ -497,6 +714,70 @@ public final class GboardVoicePunctuationRuntime {
             }
         }
         return null;
+    }
+
+    /**
+     * Gboard's input connection wrapper (pdf, the field of type pdf on phr) and its
+     * InputConnectionAction (pdf.j, a pcy), with every call tagged as an IME change (pdl for
+     * pdk.b), so Gboard's InputContextChangeTracker follows the edits. Names of this Gboard build.
+     */
+    private static final class GboardIc {
+        final Object wrapper;
+        final Object action;
+        final Object change;
+        final Method begin;
+        final Method end;
+        final Method finish;
+        final Method region;
+
+        private GboardIc(Object wrapper) throws Exception {
+            this.wrapper = wrapper;
+            ClassLoader loader = wrapper.getClass().getClassLoader();
+            Class<?> changeClass = Class.forName("pdl", false, loader);
+            Class<?> typeClass = Class.forName("pdk", false, loader);
+            Field imeField = typeClass.getDeclaredField("b");
+            imeField.setAccessible(true);
+            Method create = changeClass.getDeclaredMethod("a", typeClass);
+            create.setAccessible(true);
+            change = create.invoke(null, imeField.get(null));
+            Field actionField = wrapper.getClass().getDeclaredField("j");
+            actionField.setAccessible(true);
+            action = actionField.get(wrapper);
+            begin = wrapper.getClass().getDeclaredMethod("g", changeClass);
+            begin.setAccessible(true);
+            end = wrapper.getClass().getDeclaredMethod("h", changeClass);
+            end.setAccessible(true);
+            finish = action.getClass().getDeclaredMethod("e", changeClass);
+            finish.setAccessible(true);
+            region = action.getClass().getDeclaredMethod("h", changeClass, int.class, int.class);
+            region.setAccessible(true);
+        }
+
+        static GboardIc of(InputMethodService service) {
+            try {
+                Object wrapper = findWrapper(service);
+                return wrapper == null ? null : new GboardIc(wrapper);
+            } catch (Throwable failure) {
+                debug("gboard input connection lookup failed " + failure);
+                return null;
+            }
+        }
+
+        void beginBatch() throws Exception {
+            begin.invoke(wrapper, change);
+        }
+
+        void endBatch() throws Exception {
+            end.invoke(wrapper, change);
+        }
+
+        void finishComposing() throws Exception {
+            finish.invoke(action, change);
+        }
+
+        void setComposingRegion(int start, int stop) throws Exception {
+            region.invoke(action, change, start, stop);
+        }
     }
 
     /**

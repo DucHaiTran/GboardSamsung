@@ -49,9 +49,24 @@ private fun MutableMethod.applySecondToolbarSessionEnd() {
 /**
  * Voice language key (vec.aV / vec.aX) and spoken punctuation: onUpdateSelection, plus
  * LatinIme.j, where every voice typing path hands its hypothesis to the keyboard, so it can be
- * rewritten first.
+ * rewritten first. The mic circle shown while voice typing listens is drawn SwiftKey style.
  */
 private fun BytecodePatchContext.applyVoiceExtras() {
+    val micCircle = findMutableMethodOrThrow(GboardMethodTarget(
+        "Lcom/google/android/libraries/inputmethod/widgets/VoiceSolidPulsatingAnimationView;",
+        "onDraw", listOf("Landroid/graphics/Canvas;"), "V"))
+    val drawMic = RuntimeCallId.VOICE_MIC_ICON_DRAW
+    if (micCircle.implementation!!.instructions.none {
+            it.isMethodReference(RuntimeAbiCatalog.abi(drawMic).reference)
+        }) {
+        micCircle.addInstructionsWithLabels(0, """
+            ${RuntimeCallEmitter.invoke(drawMic, "p0, p1")}
+            move-result v0
+            if-eqz v0, :stock
+            return-void
+        """.trimIndent(), ExternalLabel("stock", micCircle.getInstruction(0)))
+    }
+
     val update = findMutableMethodOrThrow(
         GboardMethodTarget("Lphr;", "onUpdateSelection", List(6) { "I" }, "V"))
     update.addCallOnce(0, RuntimeCallId.VOICE_PUNCTUATION_ON_UPDATE_SELECTION, "p0 .. p6")

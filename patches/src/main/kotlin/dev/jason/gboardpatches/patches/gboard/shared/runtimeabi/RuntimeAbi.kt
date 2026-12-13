@@ -37,6 +37,7 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     PERIOD_SWIPE_PICK_SLIDE_POPUP("Ldev/jason/gboardpatches/extension/addsymbols/GboardPeriodSwipeRuntime;->pickSlidePopup(Ljava/lang/Object;Ljava/lang/Object;)V"),
     PERIOD_SWIPE_BLOCKS_GESTURE("Ldev/jason/gboardpatches/extension/addsymbols/GboardPeriodSwipeRuntime;->blocksGesture(Ljava/lang/Object;)Z"),
     VOICE_PUNCTUATION_ON_VOICE_RESULT("Ldev/jason/gboardpatches/extension/advancedvoice/GboardVoicePunctuationRuntime;->onVoiceResult(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;"),
+    VOICE_MIC_ICON_DRAW("Ldev/jason/gboardpatches/extension/advancedvoice/GboardVoiceMicIcon;->draw(Landroid/view/View;Landroid/graphics/Canvas;)Z"),
     VOICE_LANGUAGE_ON_KEYBOARD_CLOSED("Ldev/jason/gboardpatches/extension/advancedvoice/GboardVoiceLanguageRuntime;->onKeyboardClosed()V"),
     VOICE_LANGUAGE_OVERRIDE_PRIMARY("Ldev/jason/gboardpatches/extension/advancedvoice/GboardVoiceLanguageRuntime;->overridePrimary(Ljava/lang/Object;)Ljava/lang/Object;"),
     VOICE_LANGUAGE_SUPPRESS_SECONDARY("Ldev/jason/gboardpatches/extension/advancedvoice/GboardVoiceLanguageRuntime;->suppressSecondaryLanguages()Z"),
