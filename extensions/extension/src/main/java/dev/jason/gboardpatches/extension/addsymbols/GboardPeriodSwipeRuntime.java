@@ -9,10 +9,15 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Swipe the period key up or to the right for "?", as on SwiftKey. Gboard already handles slide
- * actions on keys (the Japanese flick keys use them); the period key just has none. This adds
- * SLIDE_UP and SLIDE_RIGHT actions to its definition, reusing the "?" entry of its long-press
- * popup, so Gboard types it like a "?" picked from that popup (space before it removed, etc.).
+ * A swipe on the period key opens its long-press popup ("! , . ?") at once, as on SwiftKey, so
+ * the finger picks a symbol without the long-press wait. Gboard already handles slide actions on
+ * keys (the Japanese flick keys use them); the period key just has none. This adds SLIDE_UP,
+ * SLIDE_LEFT and SLIDE_RIGHT actions to its definition; when Gboard switches to one of them
+ * (qin.n), {@link #openPopupForSlide} runs Gboard's own long-press handler instead. If that
+ * fails, the swipe types the "?" entry of the long-press popup.
+ *
+ * <p>Gboard hooks: qin.n calls openPopupForSlide, qin.G calls pickSlidePopup and
+ * LatinGestureMotionEventHandler.p calls blocksGesture.
  */
 public final class GboardPeriodSwipeRuntime {
     private static final int KEYCODE_PERIOD = 56;
@@ -95,17 +100,18 @@ public final class GboardPeriodSwipeRuntime {
         }
         Object metadataBuilder = handles.metadataBuilderConstructor.newInstance();
         handles.copyMetadata.invoke(metadataBuilder, metadata);
-        // Letter-row keys can come as NO_SLIDE (or LESS): Gboard then needs an endless swipe
-        // before it counts as one. The period key gets the normal flick distance.
+        // HIGH counts a swipe after about 21 px on the S25 (NORMAL needs 42, LESS 84), so the
+        // popup opens about as soon as the finger starts moving, as on SwiftKey.
         Object sensitivity = handles.builderSensitivity.get(metadataBuilder);
         String sensitivityName = sensitivity == null ? "null" : ((Enum<?>) sensitivity).name();
-        if (!"ABSOLUTE".equals(sensitivityName) && !"HIGH".equals(sensitivityName)
-                && !"NORMAL".equals(sensitivityName)) {
-            handles.builderSensitivity.set(metadataBuilder, handles.normalSensitivity);
+        if (!"ABSOLUTE".equals(sensitivityName) && !"HIGH".equals(sensitivityName)) {
+            handles.builderSensitivity.set(metadataBuilder, handles.highSensitivity);
         }
         handles.putAction.invoke(metadataBuilder, slide(handles, press, handles.slideUpType, question));
         handles.putAction.invoke(metadataBuilder,
                 slide(handles, press, handles.slideRightType, question));
+        handles.putAction.invoke(metadataBuilder,
+                slide(handles, press, handles.slideLeftType, question));
         Object patched = handles.buildMetadata.invoke(metadataBuilder);
         if (patched == null) {
             return metadata;
@@ -171,6 +177,50 @@ public final class GboardPeriodSwipeRuntime {
         }
     }
 
+    private static Field trackerLongPress;
+    private static Field trackerLongPressTask;
+    private static final ThreadLocal<Boolean> OPENING = new ThreadLocal<>();
+
+    /**
+     * Called at the start of Gboard's qin.n, which switches the touch to a new action while the
+     * finger moves. When that action is one of the period key's swipes, open the key's
+     * long-press popup right away instead, as SwiftKey does: the finger then picks "!", ",",
+     * "." or "?" by where it goes, the same as after a long press. Returns true when the popup
+     * took over, so qin.n skips the swipe.
+     */
+    public static boolean openPopupForSlide(Object tracker, Object action) {
+        if (tracker == null || action == null || Boolean.TRUE.equals(OPENING.get())) {
+            return false;
+        }
+        synchronized (SLIDES) {
+            if (!SLIDES.containsKey(action)) {
+                return false;
+            }
+        }
+        OPENING.set(Boolean.TRUE);
+        try {
+            if (trackerLongPress == null) {
+                Field task = tracker.getClass().getDeclaredField("A");
+                task.setAccessible(true);
+                Field runnable = tracker.getClass().getDeclaredField("L");
+                runnable.setAccessible(true);
+                trackerLongPressTask = task;
+                trackerLongPress = runnable;
+            }
+            Object pending = trackerLongPressTask.get(tracker);
+            if (pending instanceof java.util.concurrent.Future<?> future) {
+                future.cancel(false); // the long-press timer would open it a second time
+            }
+            ((Runnable) trackerLongPress.get(tracker)).run();
+            return true;
+        } catch (Throwable error) {
+            log("period swipe popup failed " + error);
+            return false; // the swipe still types "?"
+        } finally {
+            OPENING.set(Boolean.FALSE);
+        }
+    }
+
     public static void pickSlidePopup(Object tracker, Object popup) {
         if (tracker == null || popup == null) {
             return;
@@ -204,178 +254,9 @@ public final class GboardPeriodSwipeRuntime {
             if (pick == null) {
                 popupPick.set(popup, entry);
             }
-            log("period swipe lifted, popup pick was " + pick);
         } catch (Throwable error) {
             log("period swipe pick failed " + error);
         }
-    }
-
-    private static final ThreadLocal<Boolean> TRACING = new ThreadLocal<>();
-    private static Method traceDirection;
-    private static Field traceKeyView;
-    private static Field traceKeyDef;
-    private static Field[] traceFloats;
-    private static int traceCount;
-    private static boolean thresholdsLogged;
-
-    /**
-     * Diagnostics, called at the start of Gboard's slide direction check (qin.h): logs the
-     * movement and what Gboard decides for the period key.
-     */
-    public static void traceSlide(Object tracker, float x, float y, Object current) {
-        if (tracker == null || Boolean.TRUE.equals(TRACING.get()) || traceCount > 5000) {
-            return;
-        }
-        try {
-            Class<?> type = tracker.getClass();
-            if (traceDirection == null) {
-                traceKeyView = type.getDeclaredField("m");
-                traceKeyView.setAccessible(true);
-                traceFloats = new Field[] {type.getDeclaredField("b"), type.getDeclaredField("c")};
-                for (Field field : traceFloats) {
-                    field.setAccessible(true);
-                }
-                traceDirection = type.getDeclaredMethod("h", float.class, float.class,
-                        current != null ? current.getClass() : Class.forName("qae", false,
-                                type.getClassLoader()));
-                traceDirection.setAccessible(true);
-            }
-            Object view = traceKeyView.get(tracker);
-            if (view == null) {
-                return;
-            }
-            if (traceKeyDef == null) {
-                traceKeyDef = view.getClass().getDeclaredField("e");
-                traceKeyDef.setAccessible(true);
-            }
-            Object def = traceKeyDef.get(view);
-            if (def == null || !String.valueOf(def).contains("PERIOD")) {
-                return;
-            }
-            periodSeenAt = android.os.SystemClock.uptimeMillis();
-            TRACING.set(Boolean.TRUE);
-            Object result;
-            try {
-                result = traceDirection.invoke(tracker, x, y, current);
-            } finally {
-                TRACING.set(Boolean.FALSE);
-            }
-            periodSeenAt = android.os.SystemClock.uptimeMillis();
-            if (result == current && traceCount > 0) {
-                return;
-            }
-            traceCount++;
-            if (!thresholdsLogged) {
-                thresholdsLogged = true;
-                try {
-                    Field owner = type.getDeclaredField("r");
-                    owner.setAccessible(true);
-                    Object bundle = owner.get(tracker);
-                    StringBuilder values = new StringBuilder("slide thresholds");
-                    for (String name : new String[] {"e", "f", "g", "h", "i"}) {
-                        Field field = bundle.getClass().getDeclaredField(name);
-                        field.setAccessible(true);
-                        values.append(' ').append(name).append('=').append(field.get(bundle));
-                    }
-                    log(values.toString());
-                } catch (Throwable error) {
-                    log("slide thresholds unknown " + error);
-                }
-            }
-            float startX = traceFloats[0].getFloat(tracker);
-            float startY = traceFloats[1].getFloat(tracker);
-            log("slide check dx=" + (x - startX) + " dy=" + (y - startY) + " current=" + current
-                    + " -> " + result);
-        } catch (Throwable error) {
-            traceCount = 1000;
-            log("slide trace failed " + error);
-        }
-    }
-
-    private static volatile long periodSeenAt;
-    private static int eventCount;
-
-    /** Diagnostics: touch events after a period-key touch (removed once the swipe works). */
-    public static void traceUp(Object tracker, Object event) {
-        traceEvent("up(qil)", tracker, event);
-    }
-
-    public static void traceG(Object tracker, Object event) {
-        traceEvent("G", tracker, null);
-    }
-
-    public static void traceFire(Object tracker, Object action) {
-        traceEvent("fire", tracker, action);
-    }
-
-    public static void traceSwitch(Object tracker, Object view) {
-        traceEvent("switch-key", tracker, view == null ? "null" : view.getClass().getSimpleName()
-                + "@" + Integer.toHexString(System.identityHashCode(view)));
-    }
-
-    public static void traceReset(Object tracker) {
-        traceEvent("reset", tracker, null);
-    }
-
-    public static void traceMotion(Object handler, Object event) {
-        if (!(event instanceof android.view.MotionEvent motion)
-                || motion.getActionMasked() == android.view.MotionEvent.ACTION_MOVE) {
-            return;
-        }
-        traceEvent("motion " + android.view.MotionEvent.actionToString(motion.getActionMasked())
-                + " handler=" + handler.getClass().getSimpleName(), null, null);
-    }
-
-    private static void traceEvent(String tag, Object tracker, Object extra) {
-        if (android.os.SystemClock.uptimeMillis() - periodSeenAt > 3000 || eventCount > 5000) {
-            return;
-        }
-        eventCount++;
-        StringBuilder line = new StringBuilder("evt ").append(tag);
-        try {
-            if (tracker != null) {
-                line.append(" t=").append(Integer.toHexString(System.identityHashCode(tracker)));
-                Object view = traceKeyView == null ? null : traceKeyView.get(tracker);
-                Object def = view == null || traceKeyDef == null ? null : traceKeyDef.get(view);
-                line.append(" key=").append(def == null ? "null"
-                        : String.valueOf(def).contains("PERIOD") ? "PERIOD"
-                        : "other@" + Integer.toHexString(System.identityHashCode(view)));
-                Field current = tracker.getClass().getDeclaredField("n");
-                current.setAccessible(true);
-                Object action = current.get(tracker);
-                line.append(" cur=").append(action == null ? "null" : typeOf(action));
-                Field popupField = tracker.getClass().getDeclaredField("q");
-                popupField.setAccessible(true);
-                Object popup = popupField.get(tracker);
-                if (popup == null) {
-                    line.append(" popup=null");
-                } else {
-                    Method showing = popup.getClass().getDeclaredMethod("b");
-                    showing.setAccessible(true);
-                    line.append(" popup=").append(showing.invoke(popup));
-                }
-                synchronized (SLIDES) {
-                    line.append(" slides=").append(SLIDES.size());
-                    if (action != null) {
-                        line.append(" ours=").append(SLIDES.containsKey(action));
-                    }
-                }
-            }
-            if (extra != null) {
-                String text = extra.getClass().getSimpleName().equals("ActionDef")
-                        ? typeOf(extra) + " " + extra : String.valueOf(extra);
-                line.append(" extra=").append(text.length() > 220 ? text.substring(0, 220) : text);
-            }
-        } catch (Throwable error) {
-            line.append(" !").append(error);
-        }
-        log(line.toString());
-    }
-
-    private static String typeOf(Object action) throws Exception {
-        Field type = action.getClass().getDeclaredField("e");
-        type.setAccessible(true);
-        return String.valueOf(type.get(action));
     }
 
     private static void log(String message) {
@@ -419,8 +300,9 @@ public final class GboardPeriodSwipeRuntime {
         final Object longPressType;
         final Object slideUpType;
         final Object slideRightType;
+        final Object slideLeftType;
         final Field builderSensitivity;
-        final Object normalSensitivity;
+        final Object highSensitivity;
 
         Handles(ClassLoader loader) throws Throwable {
             Class<?> softKeyDef = Class.forName(
@@ -458,8 +340,9 @@ public final class GboardPeriodSwipeRuntime {
             longPressType = value(actionType, "LONG_PRESS");
             slideUpType = value(actionType, "SLIDE_UP");
             slideRightType = value(actionType, "SLIDE_RIGHT");
+            slideLeftType = value(actionType, "SLIDE_LEFT");
             builderSensitivity = field(metadataBuilder, "l");
-            normalSensitivity = value(builderSensitivity.getType(), "NORMAL");
+            highSensitivity = value(builderSensitivity.getType(), "HIGH");
         }
 
         Object[] entries(Object action) throws IllegalAccessException {
