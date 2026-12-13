@@ -17,7 +17,8 @@ import java.util.WeakHashMap;
  * fails, the swipe types the "?" entry of the long-press popup.
  *
  * <p>Gboard hooks: qin.n calls openPopupForSlide, qin.G calls pickSlidePopup and
- * LatinGestureMotionEventHandler.p calls blocksGesture.
+ * LatinGestureMotionEventHandler.p calls blocksGesture. How Gboard's touch handling works and
+ * why each hook is needed: docs/dev/period-key-swipe.md.
  */
 public final class GboardPeriodSwipeRuntime {
     private static final int KEYCODE_PERIOD = 56;

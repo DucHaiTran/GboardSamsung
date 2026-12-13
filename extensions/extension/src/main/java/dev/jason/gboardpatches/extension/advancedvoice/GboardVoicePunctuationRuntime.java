@@ -64,6 +64,13 @@ public final class GboardVoicePunctuationRuntime {
     private static int utteranceStart = -1;
     /** Absolute offset just after a newline this runtime produced; -1 when none. */
     private static int lineStart = -1;
+    /**
+     * Gboard ends dictation as soon as a hypothesis holds "\n" (it commits the text as if Enter
+     * were pressed). Hypotheses carry LINE_SEPARATOR instead; once the text is committed it is
+     * turned back into "\n". True while the field may still hold one.
+     */
+    private static boolean separatorsPending;
+    static final char LINE_SEPARATOR = '\u2028';
     private static final Runnable FIRE = GboardVoicePunctuationRuntime::fire;
 
     private GboardVoicePunctuationRuntime() {}
@@ -129,7 +136,7 @@ public final class GboardVoicePunctuationRuntime {
             noteCommittedDeletes(converted.committedDeletes);
             if (!converted.changed) return result;
             noteNewline(converted.text);
-            Object rebuilt = proto.rebuild(result, converted.segments);
+            Object rebuilt = proto.rebuild(result, withSeparators(converted.segments));
             return rebuilt != null ? rebuilt : result;
         } catch (Throwable failure) {
             debug("voice result failed " + failure);
@@ -149,6 +156,9 @@ public final class GboardVoicePunctuationRuntime {
             if (applying) return;
             boolean composing = candidatesStart >= 0 && candidatesEnd > candidatesStart;
             if (!composing) beforeKnown = false;
+            if (!composing && separatorsPending) {
+                MAIN.post(() -> restoreLineBreaks(service));
+            }
             if (!composing && !DELETES_PENDING.isEmpty()) {
                 MAIN.post(() -> applyCommittedDeletes(service));
             }
@@ -181,6 +191,8 @@ public final class GboardVoicePunctuationRuntime {
         beforeKnown = false;
         lineStart = -1;
         CONFIRMED.clear();
+        InputMethodService service = serviceRef.get();
+        if (separatorsPending && service != null) MAIN.post(() -> restoreLineBreaks(service));
         DELETES_PENDING.clear();
         DELETES_DONE.clear();
         lastOutput = "";
@@ -219,7 +231,7 @@ public final class GboardVoicePunctuationRuntime {
                     + (converted.committedDeletes.isEmpty() ? ""
                             : " deletes=" + converted.committedDeletes));
             if (!converted.changed) return;
-            Object rebuilt = proto.rebuild(result, converted.segments);
+            Object rebuilt = proto.rebuild(result, withSeparators(converted.segments));
             if (rebuilt == null) return;
             noteNewline(converted.text);
             lastOutput = converted.text;
@@ -340,6 +352,54 @@ public final class GboardVoicePunctuationRuntime {
         }
     }
 
+    /** The segments for Gboard, with each "\n" as LINE_SEPARATOR (see separatorsPending). */
+    private static String[] withSeparators(String[] segments) {
+        if (segments == null) return null;
+        String[] out = segments.clone();
+        for (int index = 0; index < out.length; index++) {
+            if (out[index] != null && out[index].indexOf('\n') >= 0) {
+                out[index] = out[index].replace('\n', LINE_SEPARATOR);
+                separatorsPending = true;
+            }
+        }
+        return out;
+    }
+
+    /** Nothing composing any more: turn the LINE_SEPARATORs voice typing left into "\n". */
+    private static void restoreLineBreaks(InputMethodService service) {
+        if (!separatorsPending || service == null) return;
+        if ((candStart >= 0 && candEnd > candStart) || selStart != selEnd) return;
+        try {
+            InputConnection connection = service.getCurrentInputConnection();
+            if (connection == null) return;
+            CharSequence read = connection.getTextBeforeCursor(4000, 0);
+            separatorsPending = false;
+            if (read == null) return;
+            String text = read.toString();
+            int first = text.indexOf(LINE_SEPARATOR);
+            if (first < 0) return;
+            String replacement = text.substring(first).replace(LINE_SEPARATOR, '\n');
+            int deleteCount = text.length() - first;
+            boolean viaGboard = replaceViaGboard(service, deleteCount, replacement);
+            if (!viaGboard) {
+                applying = true;
+                connection.beginBatchEdit();
+                try {
+                    if (connection.deleteSurroundingText(deleteCount, 0)) {
+                        connection.commitText(replacement, 1);
+                    }
+                } finally {
+                    connection.endBatchEdit();
+                    applying = false;
+                }
+            }
+            debug("restored line breaks over " + deleteCount + " chars viaGboard=" + viaGboard);
+        } catch (Throwable failure) {
+            applying = false;
+            debug("restore line breaks failed " + failure);
+        }
+    }
+
     private static void noteNewline(String text) {
         int newline = text.lastIndexOf('\n');
         if (newline >= 0 && utteranceStart >= 0) lineStart = utteranceStart + newline + 1;
@@ -357,7 +417,10 @@ public final class GboardVoicePunctuationRuntime {
             InputConnection connection = service.getCurrentInputConnection();
             if (connection == null) return;
             CharSequence line = connection.getTextBeforeCursor(distance + 1, 0);
-            if (line == null || line.length() != distance + 1 || line.charAt(0) != '\n') return;
+            if (line == null || line.length() != distance + 1
+                    || (line.charAt(0) != '\n' && line.charAt(0) != LINE_SEPARATOR)) {
+                return;
+            }
             int spaces = 0;
             while (spaces < distance && (line.charAt(1 + spaces) == ' '
                     || line.charAt(1 + spaces) == ' ')) {
@@ -378,13 +441,15 @@ public final class GboardVoicePunctuationRuntime {
             if (connection == null) return null;
             if (!composing) {
                 CharSequence before = connection.getTextBeforeCursor(64, 0);
-                return before == null ? null : before.toString();
+                return before == null ? null
+                        : before.toString().replace(LINE_SEPARATOR, '\n');
             }
             int composed = selEnd - candStart;
             if (composed < 0 || selStart != selEnd) return null;
             CharSequence text = connection.getTextBeforeCursor(composed + 64, 0);
             if (text == null || text.length() < composed) return null;
-            return text.subSequence(0, text.length() - composed).toString();
+            return text.subSequence(0, text.length() - composed).toString()
+                    .replace(LINE_SEPARATOR, '\n');
         } catch (Throwable ignored) {
             return null;
         }
