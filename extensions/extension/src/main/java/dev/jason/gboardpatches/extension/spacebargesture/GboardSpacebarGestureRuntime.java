@@ -69,6 +69,11 @@ public final class GboardSpacebarGestureRuntime {
             }
             float rawX = getRawX(event, 0);
             float rawY = getRawY(event, 0);
+            String symbolKey = GboardSpacebarKeyHitTester.describeSymbolKeyAt(holder, rawX, rawY);
+            if (symbolKey != null) {
+                dev.jason.gboardpatches.extension.advancedvoice.GboardVoicePunctuationRuntime
+                        .log(symbolKey);
+            }
             if (!holder.isAttachedToWindow()
                     || !holder.isShown()
                     || !GboardSpacebarKeyHitTester.isSpaceKeyAt(holder, rawX, rawY)) {

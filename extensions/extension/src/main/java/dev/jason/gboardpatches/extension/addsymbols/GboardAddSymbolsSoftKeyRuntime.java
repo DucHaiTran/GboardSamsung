@@ -78,6 +78,8 @@ public final class GboardAddSymbolsSoftKeyRuntime {
         if (softKeyView == null || metadata == null) {
             return metadata;
         }
+        // The period key gets its swipe-for-"?" first; the comma patch below leaves it alone.
+        metadata = GboardPeriodSwipeRuntime.patch(softKeyView, metadata);
         try {
             ClassLoader classLoader = softKeyView.getClass().getClassLoader();
             if (classLoader == null) {

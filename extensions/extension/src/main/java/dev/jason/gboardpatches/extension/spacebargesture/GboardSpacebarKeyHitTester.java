@@ -45,6 +45,53 @@ public final class GboardSpacebarKeyHitTester {
         return isSpaceSoftKeyView(softKeyView);
     }
 
+    /** Diagnostics: the key under the finger when it is not a letter or digit key. */
+    public static String describeSymbolKeyAt(View holder, float rawX, float rawY) {
+        try {
+            int[] location = new int[2];
+            View view = findSoftKeyViewAt(holder, true, rawX, rawY, location);
+            if (view == null) {
+                return null;
+            }
+            MetadataHandles handles = resolveHandles(view.getClass().getClassLoader());
+            Object def = handles.softKeyMetadataField.get(view);
+            if (def == null) {
+                return null;
+            }
+            Object press = handles.exactActionLookupMethod.invoke(def, handles.pressActionType);
+            Object data = press == null ? null : handles.firstData(press);
+            String text = data == null ? "" : data.toString();
+            if (!".".equals(text)) {
+                return null;
+            }
+            Object slideUp = handles.exactActionLookupMethod.invoke(def, handles.slideUpActionType);
+            String id;
+            try {
+                id = view.getId() == View.NO_ID ? "none"
+                        : view.getResources().getResourceEntryName(view.getId());
+            } catch (Throwable ignored) {
+                id = Integer.toHexString(view.getId());
+            }
+            String described = String.valueOf(def);
+            int compose = described.indexOf("compose=");
+            described = compose >= 0
+                    ? described.substring(compose, Math.min(described.length(), compose + 200))
+                    : described.substring(0, Math.min(described.length(), 200));
+            StringBuilder actions = new StringBuilder();
+            java.util.regex.Matcher matcher = java.util.regex.Pattern
+                    .compile("action=([A-Z_]+)").matcher(String.valueOf(def));
+            while (matcher.find()) {
+                actions.append(matcher.group(1)).append(' ');
+            }
+            described = "actions=[" + actions.toString().trim() + "] " + described;
+            return "key id=" + id + " data=" + text + " keycode="
+                    + (press == null ? 0 : handles.extractFirstKeycode(press))
+                    + " slideUp=" + (slideUp != null) + " def=" + described;
+        } catch (Throwable error) {
+            return "key describe failed " + error;
+        }
+    }
+
     static boolean isSpaceSoftKeyView(View softKeyView) {
         return extractPressKeycode(softKeyView) == KeyEvent.KEYCODE_SPACE;
     }
@@ -151,6 +198,8 @@ public final class GboardSpacebarKeyHitTester {
         final Field actionEntriesField;
         final Field entryKeycodeField;
         final Object pressActionType;
+        final Object slideUpActionType;
+        final Field entryDataField;
 
         @SuppressWarnings({"rawtypes", "unchecked"})
         MetadataHandles(ClassLoader classLoader) throws Throwable {
@@ -172,6 +221,21 @@ public final class GboardSpacebarKeyHitTester {
 
             pressActionType = Enum.valueOf(
                     (Class<? extends Enum>) actionTypeClass.asSubclass(Enum.class), "PRESS");
+            slideUpActionType = Enum.valueOf(
+                    (Class<? extends Enum>) actionTypeClass.asSubclass(Enum.class), "SLIDE_UP");
+            entryDataField = actionEntryClass.getDeclaredField("e");
+            entryDataField.setAccessible(true);
+        }
+
+        Object firstData(Object actionDef) throws IllegalAccessException {
+            Object rawEntries = actionEntriesField.get(actionDef);
+            Object firstEntry = null;
+            if (rawEntries instanceof List<?> list && !list.isEmpty()) {
+                firstEntry = list.get(0);
+            } else if (rawEntries instanceof Object[] array && array.length > 0) {
+                firstEntry = array[0];
+            }
+            return firstEntry == null ? null : entryDataField.get(firstEntry);
         }
 
         int extractFirstKeycode(Object actionDef) throws IllegalAccessException {
