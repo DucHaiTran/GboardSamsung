@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonObject
+import dev.jason.gboardpatches.patches.gboard.features.accesspointcount.gboardAccessPointBarAlignmentPatch
 import dev.jason.gboardpatches.patches.gboard.features.accesspointcount.gboardAccessPointCountFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.accesspointcount.gboardAccessPointCountFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.accesspointsmenu.gboardAccessPointsMenuFeatureMarkerPatch
@@ -564,6 +565,7 @@ val gboardAccessPointCountPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardAccessPointCountFeatureMarkerPatch,
         gboardAccessPointCountFlagValuePatch,
+        gboardAccessPointBarAlignmentPatch,
     )
 }
 

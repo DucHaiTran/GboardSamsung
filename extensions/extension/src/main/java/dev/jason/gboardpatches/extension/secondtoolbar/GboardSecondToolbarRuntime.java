@@ -2668,7 +2668,7 @@ public final class GboardSecondToolbarRuntime {
                         changed = true;
                     }
                 }
-                changed |= enforceBalance(holder, container, scope);
+                changed |= enforceBalance(holder, container, scope, onRight);
                 syncMenuProxy(menu);
                 if (scope.isShown()) {
                     centreReference = headerRow(holder, container, scope);
@@ -2760,7 +2760,8 @@ public final class GboardSecondToolbarRuntime {
          * typing (which shows its own key there), the slot holds the key chosen in the settings,
          * right next to the mic.
          */
-        private static boolean enforceBalance(View holder, LinearLayout container, View scope) {
+        private static boolean enforceBalance(View holder, LinearLayout container, View scope,
+                boolean menuOnRight) {
             View switcher = null;
             for (int index = 0; index < container.getChildCount(); index++) {
                 View child = container.getChildAt(index);
@@ -2784,12 +2785,16 @@ public final class GboardSecondToolbarRuntime {
                 current = container.indexOfChild(balance) > container.indexOfChild(switcher)
                         ? width : -width;
             }
-            int[] location = new int[2];
-            switcher.getLocationOnScreen(location);
-            float switcherCentre = location[0] + switcher.getWidth() / 2f;
-            reference.getLocationOnScreen(location);
-            float headerCentre = location[0] + reference.getWidth() / 2f;
-            int wanted = current + Math.round(2f * (switcherCentre - headerCentre));
+            if (!switcher.isShown() || !reference.isShown()) {
+                return false;
+            }
+            // Layout positions, not screen ones: while the keyboard hides, every view is at 0 on
+            // screen, and the slot would grow each pass until the toolbar is pushed out of sight.
+            View root = holder.getRootView();
+            float switcherCentre = layoutLeft(switcher, root) + switcher.getWidth() / 2f;
+            float headerCentre = layoutLeft(reference, root) + reference.getWidth() / 2f;
+            int wanted = balanceWidth(current, switcherCentre, headerCentre,
+                    reference.getWidth() / 2);
             if (Math.abs(wanted) < dp(context, 4)) {
                 wanted = 0;
             }
@@ -2814,13 +2819,39 @@ public final class GboardSecondToolbarRuntime {
             }
             dev.jason.gboardpatches.extension.advancedvoice.GboardVoiceExtrasSettings.refresh(
                     context, false);
-            String token = current > 0 && !isVoiceActive(holder)
+            // The key goes beside the mic: after the suggestions, or before them when the mic
+            // and the menu have swapped sides.
+            boolean besideMic = menuOnRight ? current < 0 : current > 0;
+            String token = besideMic && !isVoiceActive(holder)
                     ? dev.jason.gboardpatches.extension.advancedvoice.GboardVoiceExtrasSettings
                             .balanceKey()
                     : dev.jason.gboardpatches.extension.advancedvoice.GboardVoiceExtrasSettings
                             .BALANCE_KEY_NONE;
             changed |= setBalanceKey(balance, token, current > 0);
             return changed;
+        }
+
+        /** Signed slot width that puts the suggestions' centre on the header's, never wider than limit. */
+        static int balanceWidth(int current, float switcherCentre, float headerCentre, int limit) {
+            int wanted = current + Math.round(2f * (switcherCentre - headerCentre));
+            int bound = Math.max(0, limit);
+            return Math.max(-bound, Math.min(bound, wanted));
+        }
+
+        /** Left of view in root from layout positions (scroll counted, translation not). */
+        private static int layoutLeft(View view, View root) {
+            int left = 0;
+            View current = view;
+            while (current != null && current != root) {
+                left += current.getLeft();
+                if (current.getParent() instanceof View parent) {
+                    left -= parent.getScrollX();
+                    current = parent;
+                } else {
+                    current = null;
+                }
+            }
+            return left;
         }
 
         private static String lastBarLog = "";

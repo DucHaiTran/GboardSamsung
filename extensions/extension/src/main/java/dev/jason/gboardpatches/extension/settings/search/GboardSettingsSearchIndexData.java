@@ -191,6 +191,7 @@ final class GboardSettingsSearchIndexData {
             {26, R.string.gboard_patches_rounded_keyboard_bottom_radius_title, R.string.gboard_patches_rounded_keyboard_bottom_radius_summary, 0},
             {26, R.string.gboard_patches_rounded_keyboard_reset_title, R.string.gboard_patches_rounded_keyboard_reset_summary, 0},
             {27, R.string.gboard_patches_access_point_count_title, R.string.gboard_patches_access_point_count_summary, 1},
+            {27, R.string.gboard_patches_access_point_bar_alignment_title, R.string.gboard_patches_access_point_bar_alignment_summary, 0},
             {27, R.string.gboard_patches_access_point_count_enabled_title, R.string.gboard_patches_access_point_count_enabled_summary, 0},
             {27, R.string.gboard_patches_access_point_count_value_title, R.string.gboard_patches_access_point_count_value_summary, 0},
             {28, R.string.gboard_patches_second_toolbar_title, R.string.gboard_patches_second_toolbar_summary, 1},

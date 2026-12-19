@@ -31,6 +31,7 @@ public final class GboardAccessPointCountSettingsFeature
     private final String countSummary;
     private final String countDialogHint;
     private final String countDialogError;
+    private final AlignmentText alignmentText;
 
     public GboardAccessPointCountSettingsFeature(Context context) {
         this(
@@ -45,13 +46,27 @@ public final class GboardAccessPointCountSettingsFeature
                 text(context, R.string.gboard_patches_access_point_count_value_title),
                 text(context, R.string.gboard_patches_access_point_count_value_summary),
                 text(context, R.string.gboard_patches_access_point_count_value_hint),
-                text(context, R.string.gboard_patches_access_point_count_value_error));
+                text(context, R.string.gboard_patches_access_point_count_value_error),
+                new AlignmentText(
+                        text(context, R.string.gboard_patches_access_point_bar_alignment_title),
+                        text(context, R.string.gboard_patches_access_point_bar_alignment_summary),
+                        new String[] {
+                                text(context,
+                                        R.string.gboard_patches_access_point_bar_alignment_default),
+                                text(context,
+                                        R.string.gboard_patches_access_point_bar_alignment_left),
+                                text(context,
+                                        R.string.gboard_patches_access_point_bar_alignment_center),
+                                text(context,
+                                        R.string.gboard_patches_access_point_bar_alignment_right)
+                        }));
     }
 
     GboardAccessPointCountSettingsFeature(String entryTitle, String entrySummary,
             String headerBadge, String errorTitle, String errorSummary, String sectionTitle,
             String enabledTitle, String enabledSummary, String countTitle, String countSummary,
-            String countDialogHint, String countDialogError) {
+            String countDialogHint, String countDialogError, AlignmentText alignmentText) {
+        this.alignmentText = alignmentText;
         this.entryTitle = entryTitle;
         this.entrySummary = entrySummary;
         this.headerBadge = headerBadge;
@@ -97,7 +112,9 @@ public final class GboardAccessPointCountSettingsFeature
                     host,
                     GboardAccessPointCountSettings.read(preferences),
                     value -> GboardAccessPointCountSettings.writeEnabled(preferences, value),
-                    value -> GboardAccessPointCountSettings.writeCount(preferences, value));
+                    value -> GboardAccessPointCountSettings.writeCount(preferences, value),
+                    GboardAccessPointCountSettings.readAlignment(preferences),
+                    value -> GboardAccessPointCountSettings.writeAlignment(preferences, value));
         } catch (Throwable throwable) {
             Log.w(TAG, "Failed to render access point count settings", throwable);
             return buildErrorScreen();
@@ -108,7 +125,9 @@ public final class GboardAccessPointCountSettingsFeature
             GboardPatchesSettingsContract.FeatureHost host,
             GboardAccessPointCountSettings.Snapshot snapshot,
             GboardPatchesSettingsContract.ToggleAction toggleAction,
-            CountWriter countWriter) {
+            CountWriter countWriter,
+            String alignment,
+            AlignmentWriter alignmentWriter) {
         GboardAccessPointCountSettings.Snapshot safeSnapshot = snapshot == null
                 ? new GboardAccessPointCountSettings.Snapshot(
                         GboardAccessPointCountSettings.DEFAULT_ENABLED,
@@ -123,6 +142,7 @@ public final class GboardAccessPointCountSettingsFeature
                 Collections.singletonList(new GboardPatchesSettingsContract.Section(
                         sectionTitle,
                         Arrays.asList(
+                                alignmentRow(host, alignment, alignmentWriter),
                                 new GboardPatchesSettingsContract.ToggleRow(
                                         enabledTitle,
                                         enabledSummary,
@@ -143,6 +163,41 @@ public final class GboardAccessPointCountSettingsFeature
                                                 GboardAccessPointCountSettings.PREF_KEY_COUNT)))),
                 GboardPatchesSettingsContract.RefreshPolicy.none(),
                 GboardPatchesSettingsContract.PanelStyle.FLAT);
+    }
+
+    private GboardPatchesSettingsContract.SelectorRow alignmentRow(
+            GboardPatchesSettingsContract.FeatureHost host, String current,
+            AlignmentWriter writer) {
+        String[] values = {
+                GboardAccessPointCountSettings.ALIGNMENT_DEFAULT,
+                GboardAccessPointCountSettings.ALIGNMENT_LEFT,
+                GboardAccessPointCountSettings.ALIGNMENT_CENTER,
+                GboardAccessPointCountSettings.ALIGNMENT_RIGHT
+        };
+        String[] labels = alignmentText.labels;
+        String currentLabel = labels[0];
+        for (int index = 0; index < values.length; index++) {
+            if (values[index].equals(current)) {
+                currentLabel = labels[index];
+            }
+        }
+        return new GboardPatchesSettingsContract.SelectorRow(
+                alignmentText.title,
+                alignmentText.summary,
+                currentLabel,
+                true,
+                () -> GboardPatchesSettingsContract.showChoiceDialog(
+                        host,
+                        alignmentText.title,
+                        labels,
+                        values,
+                        current,
+                        null,
+                        null,
+                        selected -> {
+                            writer.write(selected);
+                            GboardPatchesSettingsContract.refresh(host);
+                        }));
     }
 
     int validateCount(int value) {
@@ -195,6 +250,23 @@ public final class GboardAccessPointCountSettingsFeature
 
     private static String text(Context context, int resourceId) {
         return GboardSettingsText.get(context, resourceId);
+    }
+
+    static final class AlignmentText {
+        final String title;
+        final String summary;
+        final String[] labels;
+
+        AlignmentText(String title, String summary, String[] labels) {
+            this.title = title;
+            this.summary = summary;
+            this.labels = labels;
+        }
+    }
+
+    @FunctionalInterface
+    interface AlignmentWriter {
+        boolean write(String value);
     }
 
     @FunctionalInterface

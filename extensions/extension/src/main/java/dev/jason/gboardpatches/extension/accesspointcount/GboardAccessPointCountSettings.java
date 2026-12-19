@@ -11,6 +11,13 @@ public final class GboardAccessPointCountSettings {
     public static final int DEFAULT_COUNT = 6;
     public static final int MIN_COUNT = 3;
     public static final int MAX_COUNT = 8;
+    public static final String PREF_KEY_ALIGNMENT = "pref_access_point_bar_alignment";
+    public static final String ALIGNMENT_DEFAULT = "default";
+    public static final String ALIGNMENT_LEFT = "left";
+    public static final String ALIGNMENT_CENTER = "center";
+    public static final String ALIGNMENT_RIGHT = "right";
+    /** Used until one is chosen; "default" is the choice for Gboard's own layout. */
+    public static final String DEFAULT_ALIGNMENT = ALIGNMENT_CENTER;
 
     private GboardAccessPointCountSettings() {
     }
@@ -82,6 +89,38 @@ public final class GboardAccessPointCountSettings {
         } catch (Throwable ignored) {
             return false;
         }
+    }
+
+    public static String readAlignment(SharedPreferences preferences) {
+        if (preferences == null) {
+            return DEFAULT_ALIGNMENT;
+        }
+        try {
+            return sanitizeAlignment(preferences.getString(PREF_KEY_ALIGNMENT, DEFAULT_ALIGNMENT));
+        } catch (Throwable ignored) {
+            return DEFAULT_ALIGNMENT;
+        }
+    }
+
+    public static boolean writeAlignment(SharedPreferences preferences, String alignment) {
+        if (preferences == null) {
+            return false;
+        }
+        try {
+            return preferences.edit()
+                    .putString(PREF_KEY_ALIGNMENT, sanitizeAlignment(alignment))
+                    .commit();
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    static String sanitizeAlignment(String value) {
+        if (ALIGNMENT_DEFAULT.equals(value) || ALIGNMENT_LEFT.equals(value)
+                || ALIGNMENT_RIGHT.equals(value)) {
+            return value;
+        }
+        return DEFAULT_ALIGNMENT;
     }
 
     public static boolean isValidCount(int count) {

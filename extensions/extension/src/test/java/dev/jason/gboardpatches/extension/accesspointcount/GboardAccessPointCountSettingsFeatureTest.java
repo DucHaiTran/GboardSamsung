@@ -12,32 +12,39 @@ import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract;
 
 public final class GboardAccessPointCountSettingsFeatureTest {
     @Test
-    public void screenMatchesTheRequestedTwoRowsAndCaptionlessPreview() {
+    public void screenMatchesTheRequestedThreeRowsAndCaptionlessPreview() {
         GboardAccessPointCountSettingsFeature feature = testFeature();
         GboardPatchesSettingsContract.Screen screen = feature.buildScreenForState(
                 null,
                 new GboardAccessPointCountSettings.Snapshot(false, 6),
                 value -> { },
+                value -> true,
+                "right",
                 value -> true);
 
-        Assert.assertEquals("Top Toolbar Item Count", feature.getEntryTitle());
+        Assert.assertEquals("Main toolbar", feature.getEntryTitle());
         Assert.assertEquals("", feature.getEntrySummary());
         Assert.assertEquals(GboardPatchesSettingsContract.PanelStyle.FLAT,
                 screen.getPanelStyle());
         List<GboardPatchesSettingsContract.Row> rows = screen.getRows();
-        Assert.assertEquals(2, rows.size());
-        Assert.assertTrue(rows.get(0) instanceof GboardPatchesSettingsContract.ToggleRow);
-        Assert.assertTrue(rows.get(1) instanceof GboardPatchesSettingsContract.SelectorRow);
+        Assert.assertEquals(3, rows.size());
+        Assert.assertTrue(rows.get(1) instanceof GboardPatchesSettingsContract.ToggleRow);
+        Assert.assertTrue(rows.get(2) instanceof GboardPatchesSettingsContract.SelectorRow);
+
+        GboardPatchesSettingsContract.SelectorRow alignment =
+                (GboardPatchesSettingsContract.SelectorRow) rows.get(0);
+        Assert.assertEquals("Button alignment", alignment.getTitle());
+        Assert.assertEquals("Right", alignment.getCurrentValue());
 
         GboardPatchesSettingsContract.ToggleRow toggle =
-                (GboardPatchesSettingsContract.ToggleRow) rows.get(0);
+                (GboardPatchesSettingsContract.ToggleRow) rows.get(1);
         Assert.assertEquals("Enable", toggle.getTitle());
         Assert.assertEquals("Force-stop and restart Gboard for the change to take effect.",
                 toggle.getSummary());
         Assert.assertFalse(toggle.isChecked());
 
         GboardPatchesSettingsContract.SelectorRow count =
-                (GboardPatchesSettingsContract.SelectorRow) rows.get(1);
+                (GboardPatchesSettingsContract.SelectorRow) rows.get(2);
         Assert.assertEquals("Count", count.getTitle());
         Assert.assertEquals("6", count.getCurrentValue());
         Assert.assertTrue(count.isEnabled());
@@ -76,16 +83,16 @@ public final class GboardAccessPointCountSettingsFeatureTest {
                 StandardCharsets.UTF_8);
 
         Assert.assertTrue(source.contains(
-                "<translation locale=\"ru\">Количество значков на верхней панели</translation>"));
+                "<translation locale=\"ru\">Главная панель инструментов</translation>"));
         Assert.assertTrue(source.contains(
                 "<translation locale=\"ru\">"
                         + "Принудительно остановите и перезапустите Gboard, чтобы изменение вступило в силу.</translation>"));
         Assert.assertTrue(source.contains(
-                "<translation locale=\"ru\">Количество</translation>"));
+                "<translation locale=\"ru\">Максимум значков</translation>"));
         Assert.assertTrue(source.contains(
-                "<translation locale=\"en\">Top Toolbar Item Count</translation>"));
+                "<translation locale=\"en\">Main toolbar</translation>"));
         Assert.assertTrue(source.contains(
-                "<translation locale=\"en\">Count</translation>"));
+                "<translation locale=\"en\">Maximum buttons</translation>"));
     }
 
     private static void assertRejected(GboardAccessPointCountSettingsFeature feature,
@@ -100,7 +107,7 @@ public final class GboardAccessPointCountSettingsFeatureTest {
 
     private static GboardAccessPointCountSettingsFeature testFeature() {
         return new GboardAccessPointCountSettingsFeature(
-                "Top Toolbar Item Count",
+                "Main toolbar",
                 "",
                 "Gboard",
                 "Error",
@@ -111,6 +118,10 @@ public final class GboardAccessPointCountSettingsFeatureTest {
                 "Count",
                 "Count summary",
                 "3-8",
-                "Count error");
+                "Count error",
+                new GboardAccessPointCountSettingsFeature.AlignmentText(
+                        "Button alignment",
+                        "Alignment summary",
+                        new String[] {"Default", "Left", "Center", "Right"}));
     }
 }

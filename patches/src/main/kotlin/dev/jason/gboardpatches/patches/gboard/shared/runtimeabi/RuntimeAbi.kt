@@ -42,6 +42,7 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     VOICE_LANGUAGE_OVERRIDE_PRIMARY("Ldev/jason/gboardpatches/extension/advancedvoice/GboardVoiceLanguageRuntime;->overridePrimary(Ljava/lang/Object;)Ljava/lang/Object;"),
     VOICE_LANGUAGE_SUPPRESS_SECONDARY("Ldev/jason/gboardpatches/extension/advancedvoice/GboardVoiceLanguageRuntime;->suppressSecondaryLanguages()Z"),
     ACCESS_POINT_COUNT_RUNTIME_APPLY_FLAG_VALUE("Ldev/jason/gboardpatches/extension/accesspointcount/GboardAccessPointCountRuntime;->applyFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
+    ACCESS_POINT_BAR_AFTER_LAYOUT("Ldev/jason/gboardpatches/extension/accesspointcount/GboardAccessPointBarRuntime;->afterLayout(Landroid/view/View;)V"),
     ACCESS_POINT_CONTRIBUTIONS_AFTER_CONTROLLER_CREATED("Ldev/jason/gboardpatches/extension/accesspoint/GboardAccessPointContributionsRuntime;->afterControllerCreated(Ljava/lang/Object;Landroid/content/Context;)V"),
     ACCESS_POINT_CONTRIBUTIONS_INCLUDE_ORDER_CATALOG("Ldev/jason/gboardpatches/extension/accesspoint/GboardAccessPointContributionsRuntime;->includeOrderCatalog(Landroid/content/Context;Ljava/lang/Object;)Ljava/lang/Object;"),
     ACCESS_POINTS_MENU_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE("Ldev/jason/gboardpatches/extension/accesspointsmenu/GboardAccessPointsMenuRuntime;->applyOverriddenFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
