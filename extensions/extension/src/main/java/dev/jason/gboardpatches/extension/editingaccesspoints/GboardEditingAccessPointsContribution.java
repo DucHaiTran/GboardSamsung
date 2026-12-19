@@ -59,10 +59,10 @@ public final class GboardEditingAccessPointsContribution {
                 // Reject missing/wrong resource types before admitting the descriptor.
                 if (!"drawable".equals(context.getResources().getResourceTypeName(icon))) continue;
                 String label = localizedLabel(context, action);
-                // Gboard's own select-all drawable is the resize frame; draw an A in a square.
-                android.graphics.drawable.Icon drawn = action == EditorAction.SELECT_ALL
-                        ? GboardEditingAccessPointIcons.createIcon(context, action.token)
-                        : null;
+                // Drawn like Samsung's Gboard: A in a framed square, a sheet with C, a
+                // clipboard with P and scissors, instead of Gboard's own drawables.
+                android.graphics.drawable.Icon drawn =
+                        GboardEditingAccessPointIcons.createIcon(context, action.token);
                 binding.register(controller, action, icon, drawn, label,
                         () -> GboardEditingAccessPointsRuntime.click(action));
             }

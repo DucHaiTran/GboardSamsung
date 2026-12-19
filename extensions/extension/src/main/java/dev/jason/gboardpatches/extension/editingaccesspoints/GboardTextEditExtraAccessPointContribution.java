@@ -87,6 +87,10 @@ public final class GboardTextEditExtraAccessPointContribution {
             case UNDO -> R.string.gboard_edit_ap_label_undo;
             case REDO -> R.string.gboard_edit_ap_label_redo;
             case SWITCH_KEYBOARD -> R.string.gboard_edit_ap_label_switch_keyboard;
+            case WORD_LEFT -> R.string.gboard_edit_ap_label_word_left;
+            case CHAR_LEFT -> R.string.gboard_edit_ap_label_arrow_left;
+            case CHAR_RIGHT -> R.string.gboard_edit_ap_label_arrow_right;
+            case WORD_RIGHT -> R.string.gboard_edit_ap_label_word_right;
         };
     }
 
@@ -97,6 +101,10 @@ public final class GboardTextEditExtraAccessPointContribution {
             case UNDO -> "Undo";
             case REDO -> "Redo";
             case SWITCH_KEYBOARD -> "Switch keyboard";
+            case WORD_LEFT -> "Previous word";
+            case CHAR_LEFT -> "Left";
+            case CHAR_RIGHT -> "Right";
+            case WORD_RIGHT -> "Next word";
         };
     }
 

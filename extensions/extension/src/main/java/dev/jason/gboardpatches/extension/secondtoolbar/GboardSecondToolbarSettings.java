@@ -197,19 +197,27 @@ public final class GboardSecondToolbarSettings {
     }
 
     static String migrateEditTokens(SharedPreferences preferences, String tokensRaw) {
+        String result = migrateTokens(preferences, tokensRaw,
+                GboardSecondToolbarConfig.PREF_KEY_EDIT_TOKENS_MIGRATED,
+                GboardSecondToolbarConfig.MIGRATION_EDIT_TOKENS);
+        return migrateTokens(preferences, result,
+                GboardSecondToolbarConfig.PREF_KEY_CLIPBOARD_CURSOR_TOKENS_MIGRATED,
+                GboardSecondToolbarConfig.MIGRATION_CLIPBOARD_CURSOR_TOKENS);
+    }
+
+    private static String migrateTokens(SharedPreferences preferences, String tokensRaw,
+            String doneKey, java.util.List<String> tokens) {
         try {
-            if (preferences.getBoolean(GboardSecondToolbarConfig.PREF_KEY_EDIT_TOKENS_MIGRATED, false)) {
+            if (preferences.getBoolean(doneKey, false)) {
                 return tokensRaw;
             }
             String migrated = tokensRaw;
             if (tokensRaw != null && !tokensRaw.trim().isEmpty()) {
                 migrated = GboardSecondToolbarConfig.serializeTokensJson(
                         GboardSecondToolbarConfig.appendMissing(
-                                GboardSecondToolbarConfig.parseTokensJson(tokensRaw),
-                                GboardSecondToolbarConfig.MIGRATION_EDIT_TOKENS));
+                                GboardSecondToolbarConfig.parseTokensJson(tokensRaw), tokens));
             }
-            SharedPreferences.Editor editor = preferences.edit()
-                    .putBoolean(GboardSecondToolbarConfig.PREF_KEY_EDIT_TOKENS_MIGRATED, true);
+            SharedPreferences.Editor editor = preferences.edit().putBoolean(doneKey, true);
             if (migrated != null && !migrated.equals(tokensRaw)) {
                 editor.putString(GboardSecondToolbarConfig.PREF_KEY_TOKENS_JSON, migrated);
             }

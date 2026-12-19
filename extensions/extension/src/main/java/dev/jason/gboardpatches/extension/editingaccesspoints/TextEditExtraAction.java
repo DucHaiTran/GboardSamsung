@@ -5,13 +5,17 @@ import android.os.SystemClock;
 import android.view.KeyEvent;
 import android.view.inputmethod.InputConnection;
 
-/** Toolbar buttons that edit text directly: delete word, delete all, undo, redo. */
+/** Toolbar buttons that edit text directly: delete word, delete all, undo, redo, cursor keys. */
 public enum TextEditExtraAction {
     DELETE_WORD("text_edit_delete_word"),
     DELETE_ALL("text_edit_delete_all"),
     UNDO("text_edit_undo"),
     REDO("text_edit_redo"),
-    SWITCH_KEYBOARD("text_edit_switch_keyboard");
+    SWITCH_KEYBOARD("text_edit_switch_keyboard"),
+    WORD_LEFT("text_edit_word_left"),
+    CHAR_LEFT("text_edit_arrow_left"),
+    CHAR_RIGHT("text_edit_arrow_right"),
+    WORD_RIGHT("text_edit_word_right");
 
     public final String token;
 
@@ -29,7 +33,9 @@ public enum TextEditExtraAction {
     /** Buttons that keep acting while held down, like the backspace key. */
     public static boolean repeatable(String token) {
         TextEditExtraAction action = fromToken(token);
-        return action == DELETE_WORD || action == UNDO || action == REDO;
+        return action == DELETE_WORD || action == UNDO || action == REDO
+                || action == WORD_LEFT || action == CHAR_LEFT || action == CHAR_RIGHT
+                || action == WORD_RIGHT;
     }
 
     public boolean perform(InputMethodService service) {
@@ -54,6 +60,17 @@ public enum TextEditExtraAction {
                 case REDO:
                     connection.finishComposingText();
                     return sendChord(connection, KeyEvent.KEYCODE_Z, true);
+                case CHAR_LEFT:
+                case CHAR_RIGHT:
+                    connection.finishComposingText();
+                    return sendKey(connection, this == CHAR_LEFT
+                            ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);
+                case WORD_LEFT:
+                case WORD_RIGHT:
+                    // Ctrl+arrow: a word at a time in text fields, browsers and terminals.
+                    connection.finishComposingText();
+                    return sendChord(connection, this == WORD_LEFT
+                            ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT, false);
                 default:
                     return false;
             }
@@ -124,6 +141,14 @@ public enum TextEditExtraAction {
         int type = Character.getType(cp);
         return type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK
                 || type == Character.ENCLOSING_MARK;
+    }
+
+    static boolean sendKey(InputConnection connection, int keyCode) {
+        long now = SystemClock.uptimeMillis();
+        boolean handled = connection.sendKeyEvent(
+                new KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0));
+        return connection.sendKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0))
+                && handled;
     }
 
     static boolean sendChord(InputConnection connection, int keyCode, boolean shift) {

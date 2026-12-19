@@ -235,6 +235,8 @@ final class GboardSecondToolbarEditorDialog {
             case "text_edit_tab" -> R.string.gboard_edit_ap_label_tab;
             case "text_edit_arrow_left" -> R.string.gboard_edit_ap_label_arrow_left;
             case "text_edit_arrow_right" -> R.string.gboard_edit_ap_label_arrow_right;
+            case "text_edit_word_left" -> R.string.gboard_edit_ap_label_word_left;
+            case "text_edit_word_right" -> R.string.gboard_edit_ap_label_word_right;
             case "text_edit_arrow_up" -> R.string.gboard_edit_ap_label_arrow_up;
             case "text_edit_arrow_down" -> R.string.gboard_edit_ap_label_arrow_down;
             case "text_edit_delete_word" -> R.string.gboard_edit_ap_label_delete_word;

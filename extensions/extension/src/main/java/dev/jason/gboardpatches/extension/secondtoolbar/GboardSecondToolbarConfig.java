@@ -108,6 +108,14 @@ public final class GboardSecondToolbarConfig {
     public static final String PREF_KEY_EDIT_TOKENS_MIGRATED =
             "pref_second_toolbar_edit_tokens_migrated";
 
+    /** Cut, Copy, Paste, Select all and the cursor keys, as on SwiftKey; added once. */
+    public static final List<String> MIGRATION_CLIPBOARD_CURSOR_TOKENS = Collections.unmodifiableList(
+            Arrays.asList("text_edit_cut", "text_edit_copy", "text_edit_paste",
+                    "text_edit_select_all", "text_edit_word_left", "text_edit_arrow_left",
+                    "text_edit_arrow_right", "text_edit_word_right"));
+    public static final String PREF_KEY_CLIPBOARD_CURSOR_TOKENS_MIGRATED =
+            "pref_second_toolbar_clipboard_cursor_tokens_migrated";
+
     /** Appends tokens that are missing, keeping the limit. */
     public static List<String> appendMissing(List<String> tokens, List<String> extra) {
         List<String> result = new ArrayList<>(tokens);

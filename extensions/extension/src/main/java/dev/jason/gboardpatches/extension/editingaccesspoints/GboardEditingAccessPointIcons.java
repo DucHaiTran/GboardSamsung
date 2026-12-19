@@ -21,42 +21,39 @@ public final class GboardEditingAccessPointIcons {
     private static final float VIEWPORT_960 = 960f;
     private static final float VIEWPORT_24 = 24f;
 
-    // Text box with solid corner handles and a rounded "A", so it reads differently
-    // from Gboard's dotted resize frame. Every sub-path winds clockwise.
-    private static final String PATH_SELECT_ALL =
-            "M156,120H234A36,36 0 0 1 270,156V234A36,36 0 0 1 234,270H156A36,36 0 0 1 120,234"
-                    + "V156A36,36 0 0 1 156,120Z"
-                    + "M726,120H804A36,36 0 0 1 840,156V234A36,36 0 0 1 804,270H726A36,36 0 0 1 690,234"
-                    + "V156A36,36 0 0 1 726,120Z"
-                    + "M726,690H804A36,36 0 0 1 840,726V804A36,36 0 0 1 804,840H726A36,36 0 0 1 690,804"
-                    + "V726A36,36 0 0 1 726,690Z"
-                    + "M156,690H234A36,36 0 0 1 270,726V804A36,36 0 0 1 234,840H156A36,36 0 0 1 120,804"
-                    + "V726A36,36 0 0 1 156,690Z"
-                    + "M270,159H690V231H270Z"
-                    + "M729,270H801V690H729Z"
-                    + "M270,729H690V801H270Z"
-                    + "M159,270H231V690H159Z"
-                    + "M517.4,349.1L402.4,654.1A40,40 0 0 1 327.6,625.9L442.6,320.9"
-                    + "A40,40 0 0 1 517.4,349.1Z"
-                    + "M517.4,320.9L632.4,625.9A40,40 0 0 1 557.6,654.1L442.6,349.1"
-                    + "A40,40 0 0 1 517.4,320.9Z"
-                    + "M404.6,503L555.4,503A32,32 0 0 1 555.4,567L404.6,567A32,32 0 0 1 404.6,503Z";
 
-    private static final String PATH_COPY =
-            "M360,720q-33,0-56.5-23.5T280,640V160q0-33 23.5-56.5T360,80H720"
-                    + "q33,0 56.5,23.5T800,160V640q0,33-23.5,56.5T720,720H360Z"
-                    + "m0-80H720V160H360V640ZM200,880q-33,0-56.5-23.5T120,800V240h80"
-                    + "V800H640v80H200ZM360,640V160V640Z";
+    // Samsung Gboard style (viewport 24): select all is a thin frame with a square handle at each
+    // corner and an A inside; copy is a sheet with C; paste is a clipboard with P. Letters are strokes.
+    private static final String PATH_SELECT_ALL_HANDLES =
+            "M2.4,2.4h3.2v3.2h-3.2zM18.4,2.4h3.2v3.2h-3.2zM2.4,18.4h3.2v3.2h-3.2zM18.4,18.4h3.2v3.2h-3.2z";
+    private static final String STROKE_SELECT_ALL_FRAME = "M5.6,4H18.4M20,5.6V18.4M18.4,20H5.6M4,18.4V5.6";
+    private static final String STROKE_SELECT_ALL_A = "M9,16.2L12,7.8L15,16.2M10.1,13.2H13.9";
+    private static final String PATH_COPY_SHEET =
+            "M16,1H4c-1.1,0 -2,0.9 -2,2v14h2V3h12V1zM19,5H8c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h11"
+                    + "c1.1,0 2,-0.9 2,-2V7c0,-1.1 -0.9,-2 -2,-2zM19,21H8V7h11v14z";
+    private static final String STROKE_COPY_C = "M15.9,11.6A3.3,3.3 0 1 0 15.9,16.4";
+    private static final String PATH_PASTE_BOARD =
+            "M19,2h-4.18C14.4,0.84 13.3,0 12,0c-1.3,0 -2.4,0.84 -2.82,2H5c-1.1,0 -2,0.9 -2,2v16"
+                    + "c0,1.1 0.9,2 2,2h14c1.1,0 2,-0.9 2,-2V4c0,-1.1 -0.9,-2 -2,-2zM12,2c0.55,0 1,0.45 1,1"
+                    + "s-0.45,1 -1,1 -1,-0.45 -1,-1 0.45,-1 1,-1zM19,20H5V4h2v3h10V4h2v16z";
+    private static final String STROKE_PASTE_P = "M10.2,18.5V9.5H13.2A2.25,2.25 0 0 1 13.2,14H10.2";
+    private static final String PATH_SCISSORS =
+            "M9.64,7.64c0.23,-0.5 0.36,-1.05 0.36,-1.64 0,-2.21 -1.79,-4 -4,-4S2,3.79 2,6s1.79,4 4,4"
+                    + "c0.59,0 1.14,-0.13 1.64,-0.36L10,12l-2.36,2.36C7.14,14.13 6.59,14 6,14c-2.21,0 -4,1.79 -4,4"
+                    + "s1.79,4 4,4 4,-1.79 4,-4c0,-0.59 -0.13,-1.14 -0.36,-1.64L12,14l7,7h3v-1L9.64,7.64z"
+                    + "M6,8c-1.1,0 -2,-0.89 -2,-2s0.9,-2 2,-2 2,0.89 2,2 -0.9,2 -2,2z"
+                    + "M6,20c-1.1,0 -2,-0.89 -2,-2s0.9,-2 2,-2 2,0.89 2,2 -0.9,2 -2,2z"
+                    + "M12,12.5c-0.28,0 -0.5,-0.22 -0.5,-0.5s0.22,-0.5 0.5,-0.5 0.5,0.22 0.5,0.5 -0.22,0.5 -0.5,0.5z"
+                    + "M19,3l-6,6 2,2 7,-7L22,3z";
+    // Cursor keys: one character (single chevron) or one word (double chevron).
+    private static final String PATH_CHAR_LEFT = "M15.41,7.41L14,6l-6,6 6,6 1.41,-1.41L10.83,12z";
+    private static final String PATH_CHAR_RIGHT = "M10,6L8.59,7.41 13.17,12l-4.58,4.59L10,18l6,-6z";
+    private static final String PATH_WORD_LEFT =
+            "M17.59,18L19,16.59 14.42,12 19,7.41 17.59,6l-6,6zM11,18l1.41,-1.41L7.83,12l4.58,-4.59L11,6l-6,6z";
+    private static final String PATH_WORD_RIGHT =
+            "M6.41,6L5,7.41 9.58,12 5,16.59 6.41,18l6,-6zM13,6l-1.41,1.41L16.17,12l-4.58,4.59L13,18l6,-6z";
 
-    private static final String PATH_CUT =
-            "M760,840L480,560l-94,94q8,15 11,32t3,34q0,66-47,113T240,880T127,833T80,720"
-                    + "t47-113t113-47q17,0 34,3t32,11l94-94l-94-94q-15,8-32,11t-34,3"
-                    + "q-66,0-113-47T80,240t47-113T240,80t113,47t47,113q0,17-3,34t-11,32"
-                    + "L880,800v40H760ZM600,440l-80-80L760,120H880v40L600,440Z"
-                    + "M296.5,296.5Q320,273 320,240t-23.5-56.5T240,160t-56.5,23.5T160,240"
-                    + "t23.5,56.5T240,320t56.5-23.5ZM494,494q6-6 6-14t-6-14t-14-6t-14,6"
-                    + "t-6,14t6,14t14,6t14-6ZM296.5,776.5Q320,753 320,720t-23.5-56.5"
-                    + "T240,640t-56.5,23.5T160,720t23.5,56.5T240,800t56.5-23.5Z";
+
 
     private static final String PATH_PASTE =
             "M200,840q-33,0-56.5-23.5T120,760V200q0-33 23.5-56.5T200,120H367"
@@ -103,13 +100,7 @@ public final class GboardEditingAccessPointIcons {
             "M11.59,7.41L15.17,11H1v2h14.17l-3.59,3.59L13,18l6,-6 -6,-6 -1.41,1.41z"
                     + "M20,6v12h2V6h-2z";
 
-    private static final String PATH_ARROW_LEFT =
-            "M432,480L588,636q11,11 11,28t-11,28t-28,11t-28-11L348,508q-6-6-8.5-13"
-                    + "T337,480t2.5-15t8.5-13L532,268q11-11 28-11t28,11t11,28t-11,28L432,480Z";
 
-    private static final String PATH_ARROW_RIGHT =
-            "M504,480L348,324q-11-11-11-28t11-28t28-11t28,11L588,452q6,6 8.5,13"
-                    + "t2.5,15t-2.5,15T588,508L404,692q-11,11-28,11t-28-11t-11-28t11-28L504,480Z";
 
     private static final String PATH_ARROW_UP =
             "M480,432L324,588q-11,11-28,11t-28-11t-11-28t11-28L452,348q12-12 28-12"
@@ -203,6 +194,17 @@ public final class GboardEditingAccessPointIcons {
             paint.setStyle(Paint.Style.FILL);
             paint.setColor(Color.WHITE);
             canvas.drawPath(scaled, paint);
+            for (int i = 0; i < spec.strokes.length; i++) {
+                Path stroke = GboardPatchesIcons.parsePathData(spec.strokes[i]);
+                stroke.transform(matrix);
+                Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+                line.setStyle(Paint.Style.STROKE);
+                line.setColor(Color.WHITE);
+                line.setStrokeWidth(spec.strokeWidths[i] * scale);
+                line.setStrokeCap(Paint.Cap.ROUND);
+                line.setStrokeJoin(Paint.Join.ROUND);
+                canvas.drawPath(stroke, line);
+            }
             return bitmap;
         } catch (RuntimeException ignored) {
             return null;
@@ -220,13 +222,21 @@ public final class GboardEditingAccessPointIcons {
         }
         switch (token) {
             case "text_edit_select_all":
-                return new IconSpec(PATH_SELECT_ALL, VIEWPORT_960, false);
+                return new IconSpec(PATH_SELECT_ALL_HANDLES, VIEWPORT_24,
+                        new String[] {STROKE_SELECT_ALL_FRAME, STROKE_SELECT_ALL_A},
+                        new float[] {1.2f, 1.7f});
             case "text_edit_copy":
-                return new IconSpec(PATH_COPY, VIEWPORT_960, false);
+                return new IconSpec(PATH_COPY_SHEET, VIEWPORT_24,
+                        new String[] {STROKE_COPY_C}, new float[] {1.7f});
             case "text_edit_cut":
-                return new IconSpec(PATH_CUT, VIEWPORT_960, false);
+                return new IconSpec(PATH_SCISSORS, VIEWPORT_24, false);
             case "text_edit_paste":
-                return new IconSpec(PATH_PASTE, VIEWPORT_960, false);
+                return new IconSpec(PATH_PASTE_BOARD, VIEWPORT_24,
+                        new String[] {STROKE_PASTE_P}, new float[] {1.7f});
+            case "text_edit_word_left":
+                return new IconSpec(PATH_WORD_LEFT, VIEWPORT_24, false);
+            case "text_edit_word_right":
+                return new IconSpec(PATH_WORD_RIGHT, VIEWPORT_24, false);
             case "text_edit_forward_delete":
                 return new IconSpec(PATH_FORWARD_DELETE, VIEWPORT_960, true);
             case "text_edit_paste_plain_text":
@@ -238,9 +248,9 @@ public final class GboardEditingAccessPointIcons {
             case "text_edit_tab":
                 return new IconSpec(PATH_TAB, VIEWPORT_24, false);
             case "text_edit_arrow_left":
-                return new IconSpec(PATH_ARROW_LEFT, VIEWPORT_960, false);
+                return new IconSpec(PATH_CHAR_LEFT, VIEWPORT_24, false);
             case "text_edit_arrow_right":
-                return new IconSpec(PATH_ARROW_RIGHT, VIEWPORT_960, false);
+                return new IconSpec(PATH_CHAR_RIGHT, VIEWPORT_24, false);
             case "text_edit_arrow_up":
                 return new IconSpec(PATH_ARROW_UP, VIEWPORT_960, false);
             case "text_edit_undo":
@@ -265,16 +275,29 @@ public final class GboardEditingAccessPointIcons {
         final float viewport;
         final boolean flipHorizontal;
         final float translateY;
+        final String[] strokes;
+        final float[] strokeWidths;
 
         IconSpec(String pathData, float viewport, boolean flipHorizontal) {
             this(pathData, viewport, flipHorizontal, 0f);
         }
 
+        IconSpec(String pathData, float viewport, String[] strokes, float[] strokeWidths) {
+            this(pathData, viewport, false, 0f, strokes, strokeWidths);
+        }
+
         IconSpec(String pathData, float viewport, boolean flipHorizontal, float translateY) {
+            this(pathData, viewport, flipHorizontal, translateY, new String[0], new float[0]);
+        }
+
+        IconSpec(String pathData, float viewport, boolean flipHorizontal, float translateY,
+                String[] strokes, float[] strokeWidths) {
             this.pathData = pathData;
             this.viewport = viewport;
             this.flipHorizontal = flipHorizontal;
             this.translateY = translateY;
+            this.strokes = strokes;
+            this.strokeWidths = strokeWidths;
         }
     }
 }
