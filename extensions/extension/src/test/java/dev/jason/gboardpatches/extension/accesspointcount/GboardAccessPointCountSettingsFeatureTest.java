@@ -122,6 +122,6 @@ public final class GboardAccessPointCountSettingsFeatureTest {
                 new GboardAccessPointCountSettingsFeature.AlignmentText(
                         "Button alignment",
                         "Alignment summary",
-                        new String[] {"Default", "Left", "Center", "Right"}));
+                        new String[] {"Default", "Left", "Center", "Right", "Spread"}));
     }
 }

@@ -58,7 +58,9 @@ public final class GboardAccessPointCountSettingsFeature
                                 text(context,
                                         R.string.gboard_patches_access_point_bar_alignment_center),
                                 text(context,
-                                        R.string.gboard_patches_access_point_bar_alignment_right)
+                                        R.string.gboard_patches_access_point_bar_alignment_right),
+                                text(context,
+                                        R.string.gboard_patches_access_point_bar_alignment_spread)
                         }));
     }
 
@@ -172,7 +174,8 @@ public final class GboardAccessPointCountSettingsFeature
                 GboardAccessPointCountSettings.ALIGNMENT_DEFAULT,
                 GboardAccessPointCountSettings.ALIGNMENT_LEFT,
                 GboardAccessPointCountSettings.ALIGNMENT_CENTER,
-                GboardAccessPointCountSettings.ALIGNMENT_RIGHT
+                GboardAccessPointCountSettings.ALIGNMENT_RIGHT,
+                GboardAccessPointCountSettings.ALIGNMENT_SPREAD
         };
         String[] labels = alignmentText.labels;
         String currentLabel = labels[0];

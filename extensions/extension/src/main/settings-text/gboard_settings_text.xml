@@ -2684,6 +2684,28 @@
         <translation locale="nl">Rechts</translation>
         <translation locale="sw">Kulia</translation>
     </string>
+    <string name="gboard_patches_access_point_bar_alignment_spread">
+        <translation locale="en">Spread evenly</translation>
+        <translation locale="ru">Равномерно</translation>
+        <translation locale="uk">Рівномірно</translation>
+        <translation locale="es">Distribuir uniformemente</translation>
+        <translation locale="pt">Distribuir uniformemente</translation>
+        <translation locale="de">Gleichmäßig verteilt</translation>
+        <translation locale="fr">Répartir uniformément</translation>
+        <translation locale="it">Distribuisci uniformemente</translation>
+        <translation locale="pl">Rozłóż równomiernie</translation>
+        <translation locale="tr">Eşit dağıt</translation>
+        <translation locale="ar">توزيع متساوٍ</translation>
+        <translation locale="fa">توزیع یکسان</translation>
+        <translation locale="hi">बराबर फैलाएँ</translation>
+        <translation locale="zh">均匀分布</translation>
+        <translation locale="ja">均等に配置</translation>
+        <translation locale="ko">균등 배치</translation>
+        <translation locale="id">Sebar merata</translation>
+        <translation locale="vi">Giãn đều</translation>
+        <translation locale="nl">Gelijk verdelen</translation>
+        <translation locale="sw">Sambaza sawasawa</translation>
+    </string>
     <string name="gboard_patches_access_point_count_error_title">
         <translation locale="en">Top toolbar item count unavailable</translation>
         <translation locale="ru">Настройка количества значков недоступна</translation>

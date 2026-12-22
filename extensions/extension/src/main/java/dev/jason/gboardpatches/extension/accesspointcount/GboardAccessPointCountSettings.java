@@ -16,8 +16,10 @@ public final class GboardAccessPointCountSettings {
     public static final String ALIGNMENT_LEFT = "left";
     public static final String ALIGNMENT_CENTER = "center";
     public static final String ALIGNMENT_RIGHT = "right";
+    /** Each button gets an equal share of the bar, centred in it. */
+    public static final String ALIGNMENT_SPREAD = "spread";
     /** Used until one is chosen; "default" is the choice for Gboard's own layout. */
-    public static final String DEFAULT_ALIGNMENT = ALIGNMENT_CENTER;
+    public static final String DEFAULT_ALIGNMENT = ALIGNMENT_SPREAD;
 
     private GboardAccessPointCountSettings() {
     }
@@ -117,7 +119,8 @@ public final class GboardAccessPointCountSettings {
 
     static String sanitizeAlignment(String value) {
         if (ALIGNMENT_DEFAULT.equals(value) || ALIGNMENT_LEFT.equals(value)
-                || ALIGNMENT_RIGHT.equals(value)) {
+                || ALIGNMENT_CENTER.equals(value) || ALIGNMENT_RIGHT.equals(value)
+                || ALIGNMENT_SPREAD.equals(value)) {
             return value;
         }
         return DEFAULT_ALIGNMENT;

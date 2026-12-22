@@ -49,7 +49,9 @@ public final class GboardAccessPointBarRuntime {
                 widths[index] = shown.get(index).getWidth();
             }
             int max = maxCount(group);
-            int slot = group.getWidth() / Math.max(max, widths.length);
+            int slot = GboardAccessPointCountSettings.ALIGNMENT_SPREAD.equals(alignment)
+                    ? group.getWidth() / widths.length
+                    : group.getWidth() / Math.max(max, widths.length);
             // Centre is within the bar: the second toolbar's header balance already puts the bar
             // itself on the keyboard's centre line.
             int[] lefts = positions(group.getWidth(), widths, max, alignment);
@@ -72,6 +74,9 @@ public final class GboardAccessPointBarRuntime {
 
     /** Left edge of each button: none wider than a slot, the block aligned within the bar. */
     static int[] positions(int barWidth, int[] widths, int maxCount, String alignment) {
+        if (GboardAccessPointCountSettings.ALIGNMENT_SPREAD.equals(alignment)) {
+            return spread(barWidth, widths);
+        }
         int slot = barWidth / Math.max(maxCount, widths.length);
         int block = 0;
         for (int width : widths) {
@@ -87,6 +92,20 @@ public final class GboardAccessPointBarRuntime {
         for (int index = 0; index < widths.length; index++) {
             lefts[index] = left;
             left += Math.min(widths[index], slot);
+        }
+        return lefts;
+    }
+
+    /** Each button centred in an equal share of the bar, so the gaps stay even when it is short. */
+    static int[] spread(int barWidth, int[] widths) {
+        int[] lefts = new int[widths.length];
+        if (widths.length == 0) {
+            return lefts;
+        }
+        float share = barWidth / (float) widths.length;
+        for (int index = 0; index < widths.length; index++) {
+            int width = Math.min(widths[index], (int) share);
+            lefts[index] = Math.round(index * share + (share - width) / 2f);
         }
         return lefts;
     }

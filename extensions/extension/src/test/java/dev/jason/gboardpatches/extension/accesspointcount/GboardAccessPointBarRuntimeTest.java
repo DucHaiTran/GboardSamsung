@@ -26,9 +26,21 @@ public final class GboardAccessPointBarRuntimeTest {
     }
 
     @Test
-    public void unsetOrUnknownAlignmentIsCentre() {
-        assertEquals("center", GboardAccessPointCountSettings.readAlignment(null));
-        assertEquals("center", GboardAccessPointCountSettings.sanitizeAlignment("even"));
+    public void spreadGivesEachButtonAnEqualShare() {
+        // A short bar (header between other keys) 500 wide with 5 buttons: shares of 100.
+        assertArrayEquals(new int[] {10, 110, 210, 310, 410},
+                GboardAccessPointBarRuntime.positions(500, new int[] {80, 80, 80, 80, 80}, 8,
+                        "spread"));
+        // Buttons wider than their share are cut to it.
+        assertArrayEquals(new int[] {0, 100},
+                GboardAccessPointBarRuntime.positions(200, new int[] {160, 160}, 8, "spread"));
+    }
+
+    @Test
+    public void unsetOrUnknownAlignmentIsSpread() {
+        assertEquals("spread", GboardAccessPointCountSettings.readAlignment(null));
+        assertEquals("spread", GboardAccessPointCountSettings.sanitizeAlignment("even"));
+        assertEquals("center", GboardAccessPointCountSettings.sanitizeAlignment("center"));
         assertEquals("default", GboardAccessPointCountSettings.sanitizeAlignment("default"));
         assertEquals("right", GboardAccessPointCountSettings.sanitizeAlignment("right"));
     }
