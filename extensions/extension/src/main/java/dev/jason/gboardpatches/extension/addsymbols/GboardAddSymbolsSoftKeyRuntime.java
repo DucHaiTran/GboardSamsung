@@ -82,6 +82,7 @@ public final class GboardAddSymbolsSoftKeyRuntime {
         metadata = GboardPeriodSwipeRuntime.patch(softKeyView, metadata);
         metadata = dev.jason.gboardpatches.extension.longpresskeys.GboardLongPressKeysRuntime
                 .patch(softKeyView, metadata);
+        dev.jason.gboardpatches.extension.swiftkeyskin.GboardSwiftKeySkinRuntime.attach(softKeyView);
         try {
             ClassLoader classLoader = softKeyView.getClass().getClassLoader();
             if (classLoader == null) {

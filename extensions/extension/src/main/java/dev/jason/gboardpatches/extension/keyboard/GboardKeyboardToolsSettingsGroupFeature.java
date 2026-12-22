@@ -54,6 +54,8 @@ public final class GboardKeyboardToolsSettingsGroupFeature
                         new GboardWhatsAppEnterSettingsFeature(context),
                         new GboardNumpadSettingsFeature(context),
                         new GboardLongPressKeysSettingsFeature(context),
+                        new dev.jason.gboardpatches.extension.swiftkeyskin
+                                .GboardSwiftKeySkinSettingsFeature(context),
                         new GboardAutofillSettingsFeature(context)));
     }
 
