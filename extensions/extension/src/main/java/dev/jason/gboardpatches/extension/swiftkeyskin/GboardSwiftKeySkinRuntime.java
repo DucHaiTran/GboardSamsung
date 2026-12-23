@@ -18,14 +18,15 @@ import java.util.List;
  */
 public final class GboardSwiftKeySkinRuntime {
     /** Measured on SwiftKey (S25, 1080 px wide): hint about 1.3x Gboard's, letter about 1.08x. */
-    static final float HINT_SCALE = 1.25f / GboardSwiftKeySkinSize.OWNER_LEVEL;
-    static final float LETTER_SCALE = 1.08f / GboardSwiftKeySkinSize.OWNER_LEVEL;
+    static final float HINT_SCALE = 1.25f;
+    static final float LETTER_SCALE = 1.08f;
     /** Letter centre moves from half the key height to about 65 % (share of the key view). */
     static final float LETTER_SHIFT = 0.12f;
+    /** The landscape keys are low: more shift would cut off the tails of g, j, p and y. */
+    static final float LETTER_SHIFT_LANDSCAPE = 0.13f;
     static final float HINT_SHIFT = 0.02f;
     /** Language name on the space bar: "Tiếng Việt" is 184 px wide on SwiftKey, 151 px on Gboard. */
-    static final float SPACE_LABEL_SCALE =
-            184f / 151f / GboardSwiftKeySkinSize.OWNER_LEVEL;
+    static final float SPACE_LABEL_SCALE = 184f / 151f;
     /** Gboard ids: the space bar, and the optional number row above the letters. */
     private static final int ID_SPACE = 0x7f0b05b5;
     private static final int ID_NUMBER_ROW = 0x7f0b06b1;
@@ -86,12 +87,24 @@ public final class GboardSwiftKeySkinRuntime {
             View numberRow = view.findViewById(ID_NUMBER_ROW);
             return GboardSwiftKeySkinSize.scaledHeight(height,
                     view.getResources().getDisplayMetrics().density,
-                    view.getResources().getConfiguration().orientation
-                            == Configuration.ORIENTATION_PORTRAIT,
+                    isPortrait(view),
                     numberRow != null && numberRow.getVisibility() == View.VISIBLE);
         } catch (Throwable ignored) {
             return height;
         }
+    }
+
+    private static boolean isPortrait(View view) {
+        return view.getResources().getConfiguration().orientation
+                == Configuration.ORIENTATION_PORTRAIT;
+    }
+
+    /**
+     * The scales above were measured at resize level 1; this makes up for the owner's lower level.
+     * Landscape keys are too low for that; there the letter keeps Gboard's own size.
+     */
+    private static float levelScale(View key) {
+        return isPortrait(key) ? 1f / GboardSwiftKeySkinSize.OWNER_LEVEL : 1f / LETTER_SCALE;
     }
 
     static void apply(ViewGroup key) {
@@ -99,7 +112,8 @@ public final class GboardSwiftKeySkinRuntime {
             List<TextView> labels = new ArrayList<>();
             collect(key, labels);
             if (key.getId() == ID_SPACE) {
-                float scale = enabled(key.getContext()) ? SPACE_LABEL_SCALE : 1f;
+                float scale = enabled(key.getContext())
+                        ? SPACE_LABEL_SCALE * levelScale(key) : 1f;
                 for (TextView label : labels) {
                     label.setPivotX(label.getWidth() / 2f);
                     label.setPivotY(label.getHeight() / 2f);
@@ -137,8 +151,10 @@ public final class GboardSwiftKeySkinRuntime {
             // Gboard centres the letter on the visible key; the view itself can be wider (the
             // edge keys A and L reach the screen edge), so the letter gives the centre line.
             float centre = left(letter, key) + textCentreX(letter);
-            place(hint, key, centre, HINT_SCALE, HINT_SHIFT * height);
-            place(letter, key, centre, LETTER_SCALE, LETTER_SHIFT * height);
+            float level = levelScale(key);
+            place(hint, key, centre, HINT_SCALE * level, HINT_SHIFT * height);
+            place(letter, key, centre, LETTER_SCALE * level,
+                    (isPortrait(key) ? LETTER_SHIFT : LETTER_SHIFT_LANDSCAPE) * height);
         } catch (Throwable ignored) {
             // Leave the key as it is.
         }
