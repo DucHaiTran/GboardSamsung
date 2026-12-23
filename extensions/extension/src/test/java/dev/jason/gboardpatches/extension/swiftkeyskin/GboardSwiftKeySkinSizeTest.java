@@ -9,9 +9,7 @@ public final class GboardSwiftKeySkinSizeTest {
 
     @Test
     public void portraitKeyAreaGetsSwiftKeyHeight() {
-        int height = GboardSwiftKeySkinSize.scaledHeight(641, S25_DENSITY, true, false);
-        assertEquals(651, height);
-        assertEquals(583, Math.round(height * GboardSwiftKeySkinSize.OWNER_LEVEL));
+        assertEquals(583, GboardSwiftKeySkinSize.scaledHeight(641, S25_DENSITY, true, false));
     }
 
     @Test

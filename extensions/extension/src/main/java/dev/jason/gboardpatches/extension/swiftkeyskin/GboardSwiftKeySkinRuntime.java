@@ -99,12 +99,9 @@ public final class GboardSwiftKeySkinRuntime {
                 == Configuration.ORIENTATION_PORTRAIT;
     }
 
-    /**
-     * The scales above were measured at resize level 1; this makes up for the owner's lower level.
-     * Landscape keys are too low for that; there the letter keeps Gboard's own size.
-     */
-    private static float levelScale(View key) {
-        return isPortrait(key) ? 1f / GboardSwiftKeySkinSize.OWNER_LEVEL : 1f / LETTER_SCALE;
+    /** Landscape keys are too low for a bigger letter; there it keeps Gboard's own size. */
+    private static float orientationScale(View key) {
+        return isPortrait(key) ? 1f : 1f / LETTER_SCALE;
     }
 
     static void apply(ViewGroup key) {
@@ -113,7 +110,7 @@ public final class GboardSwiftKeySkinRuntime {
             collect(key, labels);
             if (key.getId() == ID_SPACE) {
                 float scale = enabled(key.getContext())
-                        ? SPACE_LABEL_SCALE * levelScale(key) : 1f;
+                        ? SPACE_LABEL_SCALE * orientationScale(key) : 1f;
                 for (TextView label : labels) {
                     label.setPivotX(label.getWidth() / 2f);
                     label.setPivotY(label.getHeight() / 2f);
@@ -151,9 +148,9 @@ public final class GboardSwiftKeySkinRuntime {
             // Gboard centres the letter on the visible key; the view itself can be wider (the
             // edge keys A and L reach the screen edge), so the letter gives the centre line.
             float centre = left(letter, key) + textCentreX(letter);
-            float level = levelScale(key);
-            place(hint, key, centre, HINT_SCALE * level, HINT_SHIFT * height);
-            place(letter, key, centre, LETTER_SCALE * level,
+            float size = orientationScale(key);
+            place(hint, key, centre, HINT_SCALE * size, HINT_SHIFT * height);
+            place(letter, key, centre, LETTER_SCALE * size,
                     (isPortrait(key) ? LETTER_SHIFT : LETTER_SHIFT_LANDSCAPE) * height);
         } catch (Throwable ignored) {
             // Leave the key as it is.
