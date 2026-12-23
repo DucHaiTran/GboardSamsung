@@ -6,6 +6,7 @@ import dev.jason.gboardpatches.patches.gboard.features.editingaccesspoints.gboar
 import dev.jason.gboardpatches.patches.gboard.features.editingaccesspoints.gboardEditingAccessPointsLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarLifecyclePatch
+import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarResizePatch
 import app.morphe.patcher.patch.ResourcePatchBuilder
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
@@ -213,6 +214,7 @@ val gboardSecondToolbarRowPatch = resourcePatch(
         gboardPatchesSettingsPatch,
         gboardSecondToolbarFeatureMarkerPatch,
         gboardSecondToolbarLifecyclePatch,
+        gboardSecondToolbarResizePatch,
         gboardAccessPointContributions1803Patch,
     )
 }
