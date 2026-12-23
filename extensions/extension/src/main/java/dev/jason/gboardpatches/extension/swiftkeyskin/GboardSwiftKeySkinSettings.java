@@ -19,6 +19,7 @@ public final class GboardSwiftKeySkinSettings {
     static final String KEY_SAVED = "pref_swiftkey_skin_saved";
     static final String KEY_PREVIOUS_THEME = "pref_swiftkey_skin_previous_theme";
     static final String KEY_PREVIOUS_BORDER = "pref_swiftkey_skin_previous_border";
+    static final String KEY_THEME_VERSION = "pref_swiftkey_skin_theme_version";
     /** Gboard's own theme preferences (device-protected storage). */
     static final String GBOARD_THEME = "additional_keyboard_theme";
     static final String GBOARD_BORDER = "enable_key_border";
@@ -59,7 +60,8 @@ public final class GboardSwiftKeySkinSettings {
                 File archive = new File(context.getCacheDir(), "swiftkey_skin_theme.zip");
                 GboardSwiftKeySkinTheme.write(archive);
                 GboardCustomThemeInstaller.install(context, archive, true);
-                own.edit().putBoolean(KEY_ENABLED, true).commit();
+                own.edit().putBoolean(KEY_ENABLED, true)
+                        .putInt(KEY_THEME_VERSION, GboardSwiftKeySkinTheme.VERSION).commit();
             } else {
                 SharedPreferences.Editor editor = gboard.edit();
                 if (own.getBoolean(KEY_SAVED, false)) {
@@ -84,6 +86,37 @@ public final class GboardSwiftKeySkinSettings {
             GboardLongPressKeysRuntime.refresh(context);
         }
         return true;
+    }
+
+    /** After an update: replaces the installed SwiftKey theme when it is an older version. */
+    static void updateThemeInBackground(Context context) {
+        Context app = context.getApplicationContext() != null
+                ? context.getApplicationContext() : context;
+        new Thread(() -> {
+            try {
+                updateTheme(app);
+            } catch (Throwable error) {
+                Log.w(TAG, "SwiftKey theme update failed", error);
+            }
+        }, "GbSkinTheme").start();
+    }
+
+    private static void updateTheme(Context context) throws Exception {
+        SharedPreferences own = GboardPatchesSettings.preferencesOrNull(context);
+        if (own == null || own.getInt(KEY_THEME_VERSION, 1) >= GboardSwiftKeySkinTheme.VERSION) {
+            return;
+        }
+        String current = gboardPreferences(context).getString(GBOARD_THEME, null);
+        File installed = current != null && current.startsWith("files:")
+                ? new File(context.getFilesDir(), current.substring("files:".length())) : null;
+        // The user may have picked another theme since; that choice stays.
+        if (installed != null && GboardSwiftKeySkinTheme.isOurs(installed)) {
+            File archive = new File(context.getCacheDir(), "swiftkey_skin_theme.zip");
+            GboardSwiftKeySkinTheme.write(archive);
+            File updated = GboardCustomThemeInstaller.install(context, archive, true);
+            if (!updated.equals(installed)) installed.delete();
+        }
+        own.edit().putInt(KEY_THEME_VERSION, GboardSwiftKeySkinTheme.VERSION).commit();
     }
 
     private static SharedPreferences gboardPreferences(Context context) {

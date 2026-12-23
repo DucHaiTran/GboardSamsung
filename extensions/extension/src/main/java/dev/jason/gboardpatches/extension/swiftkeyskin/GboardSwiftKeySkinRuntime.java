@@ -1,6 +1,7 @@
 package dev.jason.gboardpatches.extension.swiftkeyskin;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.text.Layout;
 import android.view.View;
@@ -17,11 +18,17 @@ import java.util.List;
  */
 public final class GboardSwiftKeySkinRuntime {
     /** Measured on SwiftKey (S25, 1080 px wide): hint about 1.3x Gboard's, letter about 1.08x. */
-    static final float HINT_SCALE = 1.25f;
-    static final float LETTER_SCALE = 1.08f;
-    /** Letter centre moves from half the key height to about 70 % (share of the key view). */
-    static final float LETTER_SHIFT = 0.17f;
+    static final float HINT_SCALE = 1.25f / GboardSwiftKeySkinSize.OWNER_LEVEL;
+    static final float LETTER_SCALE = 1.08f / GboardSwiftKeySkinSize.OWNER_LEVEL;
+    /** Letter centre moves from half the key height to about 65 % (share of the key view). */
+    static final float LETTER_SHIFT = 0.12f;
     static final float HINT_SHIFT = 0.02f;
+    /** Language name on the space bar: "Tiếng Việt" is 184 px wide on SwiftKey, 151 px on Gboard. */
+    static final float SPACE_LABEL_SCALE =
+            184f / 151f / GboardSwiftKeySkinSize.OWNER_LEVEL;
+    /** Gboard ids: the space bar, and the optional number row above the letters. */
+    private static final int ID_SPACE = 0x7f0b05b5;
+    private static final int ID_NUMBER_ROW = 0x7f0b06b1;
     private static final int TAG_ATTACHED = 0x7e5c1001;
     private static final int TAG_CHANGED = 0x7e5c1002;
     private static final Typeface PLAIN = Typeface.create("sans-serif", Typeface.NORMAL);
@@ -58,14 +65,49 @@ public final class GboardSwiftKeySkinRuntime {
         if (value == null) {
             value = GboardSwiftKeySkinSettings.isEnabled(context);
             enabled = value;
+            if (value) {
+                GboardSwiftKeySkinSettings.updateThemeInBackground(context);
+            }
         }
         return value;
+    }
+
+    /**
+     * Called where Gboard reads the default height of a keyboard part (SoftKeyboardView.x/y).
+     * Only the default changes: the user's resize ratio still multiplies it, so the resize bar and
+     * the "Keyboard height" setting keep working. A keyboard with a number row stays as it is
+     * (five rows in the four-row height would be too low), and so does landscape.
+     */
+    public static int defaultHeight(Object keyboardView, int height) {
+        try {
+            if (height <= 0 || !(keyboardView instanceof View view) || !enabled(view.getContext())) {
+                return height;
+            }
+            View numberRow = view.findViewById(ID_NUMBER_ROW);
+            return GboardSwiftKeySkinSize.scaledHeight(height,
+                    view.getResources().getDisplayMetrics().density,
+                    view.getResources().getConfiguration().orientation
+                            == Configuration.ORIENTATION_PORTRAIT,
+                    numberRow != null && numberRow.getVisibility() == View.VISIBLE);
+        } catch (Throwable ignored) {
+            return height;
+        }
     }
 
     static void apply(ViewGroup key) {
         try {
             List<TextView> labels = new ArrayList<>();
             collect(key, labels);
+            if (key.getId() == ID_SPACE) {
+                float scale = enabled(key.getContext()) ? SPACE_LABEL_SCALE : 1f;
+                for (TextView label : labels) {
+                    label.setPivotX(label.getWidth() / 2f);
+                    label.setPivotY(label.getHeight() / 2f);
+                    label.setScaleX(scale);
+                    label.setScaleY(scale);
+                }
+                return;
+            }
             TextView letter = null;
             TextView hint = null;
             if (labels.size() == 2 && enabled(key.getContext())) {
@@ -73,7 +115,10 @@ public final class GboardSwiftKeySkinRuntime {
                 TextView b = labels.get(1);
                 letter = a.getTextSize() >= b.getTextSize() ? a : b;
                 hint = letter == a ? b : a;
-                if (letter.getText().length() != 1 || top(hint, key) > top(letter, key)) {
+                // Letters only: on the phone pad the second label (ABC, DEF) sits beside the digit.
+                if (letter.getText().length() != 1
+                        || !Character.isLetter(letter.getText().charAt(0))
+                        || top(hint, key) > top(letter, key)) {
                     letter = null;
                     hint = null;
                 }

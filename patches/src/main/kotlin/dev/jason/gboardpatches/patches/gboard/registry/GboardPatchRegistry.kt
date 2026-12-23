@@ -26,6 +26,7 @@ import dev.jason.gboardpatches.patches.gboard.features.calculator.gboardCalculat
 import dev.jason.gboardpatches.patches.gboard.features.about.gboardAboutPageResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.addsymbols.gboardCustomSymbolsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.addsymbols.gboardPeriodSwipeTouchPatch
+import dev.jason.gboardpatches.patches.gboard.features.swiftkeyskin.gboardSwiftKeySkinHeightPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardAdapterTrimPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardColumnCountPatch
@@ -635,6 +636,7 @@ val gboardCustomSymbolsPatch = gboardPublicResourcePatch(
         gboardAboutPageResourcePatch,
         gboardCustomSymbolsFeatureMarkerPatch,
         gboardPeriodSwipeTouchPatch,
+        gboardSwiftKeySkinHeightPatch,
     )
 }
 

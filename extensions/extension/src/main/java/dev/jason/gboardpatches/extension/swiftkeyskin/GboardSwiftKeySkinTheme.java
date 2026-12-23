@@ -3,8 +3,11 @@ package dev.jason.gboardpatches.extension.swiftkeyskin;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Scanner;
 import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
 /**
@@ -13,6 +16,12 @@ import java.util.zip.ZipOutputStream;
  * characters, toolbar #212121, keys rounded about 6 dp with SwiftKey's gaps.
  */
 public final class GboardSwiftKeySkinTheme {
+    /**
+     * Raise when the style sheet changes, so that installed copies are replaced. Change the id in
+     * METADATA too: Gboard caches built keyboards by theme id and would keep the old style.
+     */
+    static final int VERSION = 3;
+    private static final String ID = "gboard_patches_swiftkey_dark";
     static final String BACKGROUND = "#141414FF";
     static final String KEY = "#232323FF";
     static final String KEY_PRESSED = "#3A3A3AFF";
@@ -25,7 +34,7 @@ public final class GboardSwiftKeySkinTheme {
     static final String METADATA = """
             {
               "format_version": 3,
-              "id": "gboard_patches_swiftkey_dark",
+              "id": "gboard_patches_swiftkey_dark_v3",
               "name": "SwiftKey",
               "prefer_key_border": true,
               "lock_key_border": true,
@@ -37,6 +46,9 @@ public final class GboardSwiftKeySkinTheme {
             }
             """;
 
+    // No comments inside: Gboard's parser drops the rule after one.
+    // .for-bottom-key: Gboard adds 4 dp under the bottom row on phones with gesture navigation.
+    // 0.95 leaves 14 px under the last row on the S25, as on SwiftKey.
     static final String CSS = """
             @def color_base %BG%;
             @def color_header %TOOLBAR%;
@@ -110,6 +122,10 @@ public final class GboardSwiftKeySkinTheme {
                 background_shape: rectangle;
                 background_corner_radius: @default_background_corner_radius;
                 background_color: @color_state_key;
+            }
+            .keytop.for-bottom-key {
+                padding_bottom: 0;
+                padding_ratio_bottom: 0.95;
             }
             .keytop:pressed {
                 background_color: @color_state_key_pressed;
@@ -192,6 +208,20 @@ public final class GboardSwiftKeySkinTheme {
         try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(target, false))) {
             put(zip, "metadata.json", METADATA);
             put(zip, "style_sheet_md2.css", CSS);
+        }
+    }
+
+    /** Whether file is a copy of this theme (any version). */
+    static boolean isOurs(File file) {
+        try (ZipFile zip = new ZipFile(file)) {
+            ZipEntry entry = zip.getEntry("metadata.json");
+            if (entry == null) return false;
+            try (InputStream input = zip.getInputStream(entry);
+                 Scanner text = new Scanner(input, "UTF-8")) {
+                return text.findWithinHorizon(ID, 0) != null;
+            }
+        } catch (IOException error) {
+            return false;
         }
     }
 
