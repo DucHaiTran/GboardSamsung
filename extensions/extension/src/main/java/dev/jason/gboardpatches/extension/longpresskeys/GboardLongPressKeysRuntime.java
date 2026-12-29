@@ -13,7 +13,6 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -209,7 +208,8 @@ public final class GboardLongPressKeysRuntime {
         List<Item> stock = new ArrayList<>();
         for (int i = 0; i < entries.size(); i++) {
             stock.add(new Item(entries.get(i), h.data(entries.get(i)),
-                    label(h, (List<?>) h.popupLabels.get(longPress), entries, i)));
+                    label(h, (List<?>) h.popupLabels.get(longPress), entries, i),
+                    iconAt((int[]) h.popupIcons.get(longPress), i)));
         }
         boolean vietnamese = current.language.startsWith("vi");
         String stockHint = labels.get(hint).toString();
@@ -221,13 +221,7 @@ public final class GboardLongPressKeysRuntime {
         for (Object label : labels) keyLabels.add(label == null ? "" : label.toString());
         keyLabels.set(hint, changed.hint);
 
-        List<Object> newEntries = new ArrayList<>();
-        List<String> newLabels = new ArrayList<>();
-        for (Item item : changed.items) {
-            newEntries.add(item.entry);
-            newLabels.add(item.label);
-        }
-        Object action = h.buildAction(longPress, newEntries, newLabels);
+        Object action = h.buildAction(longPress, changed.items);
         Object builder = h.keyBuilder.newInstance();
         h.copyKey.invoke(builder, def);
         h.putAction.invoke(builder, action);
@@ -239,11 +233,26 @@ public final class GboardLongPressKeysRuntime {
     static final class Item {
         final Object entry;
         final String data, label;
+        /** Drawable shown instead of the label (Copy, Paste, Undo…), 0 for none. */
+        final int icon;
 
         Item(Object entry, String data, String label) {
+            this(entry, data, label, 0);
+        }
+
+        Item(Object entry, String data, String label, int icon) {
             this.entry = entry;
             this.data = data;
             this.label = label;
+            this.icon = icon;
+        }
+
+        /**
+         * Nothing to draw. Gboard cannot show such a popup cell: its empty text measures 0 by 0,
+         * and sliding the finger onto or off it sets a NaN scale, which crashes the keyboard.
+         */
+        boolean blank() {
+            return icon == 0 && (label == null || label.isEmpty());
         }
 
         boolean action() {
@@ -456,25 +465,36 @@ public final class GboardLongPressKeysRuntime {
         return patched != null ? patched : def;
     }
 
+    /** The icon of a popup entry; as in Gboard, a single icon belongs to every entry. */
+    static int iconAt(int[] icons, int index) {
+        if (icons == null || icons.length == 0) return 0;
+        if (icons.length == 1) return icons[0];
+        return index < icons.length ? icons[index] : 0;
+    }
+
+    /** The entries that can be drawn, or all of them when none can. */
+    static List<Item> drawable(List<Item> items) {
+        List<Item> result = new ArrayList<>();
+        for (Item item : items) {
+            if (!item.blank()) result.add(item);
+        }
+        return result.isEmpty() ? items : result;
+    }
+
     private static Object swapCurrency(Handles h, Object action, String phone, String wanted)
             throws Throwable {
         List<?> entries = (List<?>) h.entries.get(action);
-        List<Object> newEntries = new ArrayList<>();
-        List<String> newLabels = new ArrayList<>();
+        List<Item> items = new ArrayList<>();
         for (int i = 0; i < entries.size(); i++) {
             Object entry = entries.get(i);
             String data = h.data(entry);
             String label = label(h, (List<?>) h.popupLabels.get(action), entries, i);
             String swapped = phone.equals(data) ? wanted : wanted.equals(data) ? phone : null;
-            if (swapped != null) {
-                newEntries.add(h.entry(entry, swapped));
-                newLabels.add(swapped);
-            } else {
-                newEntries.add(entry);
-                newLabels.add(label);
-            }
+            int icon = iconAt((int[]) h.popupIcons.get(action), i);
+            items.add(swapped != null ? new Item(h.entry(entry, swapped), swapped, swapped, icon)
+                    : new Item(entry, data, label, icon));
         }
-        return h.buildAction(action, newEntries, newLabels);
+        return h.buildAction(action, items);
     }
 
     private static String label(Handles h, List<?> popupLabels, List<?> entries, int index)
@@ -549,6 +569,8 @@ public final class GboardLongPressKeysRuntime {
         final Method action, bind;
         final Field labels, labelLocations;
         final Field entries, popupLabels, popupIcons;
+        /** ActionDef's marker for "no label", compared by identity. */
+        final String noLabel;
         final Field keycode, intention, data, extra;
         final Constructor<?> entryConstructor;
         final Class<?> entryClass;
@@ -583,6 +605,7 @@ public final class GboardLongPressKeysRuntime {
             entries = field(actionDef, "f");
             popupLabels = field(actionDef, "p");
             popupIcons = field(actionDef, "q");
+            noLabel = (String) field(actionDef, "c").get(null);
             keycode = field(entryClass, "c");
             intention = field(entryClass, "d");
             data = field(entryClass, "e");
@@ -622,18 +645,25 @@ public final class GboardLongPressKeysRuntime {
                     text, extra.getInt(template));
         }
 
-        Object buildAction(Object template, List<Object> newEntries, List<String> labels)
+        Object buildAction(Object template, List<Item> wanted)
                 throws ReflectiveOperationException {
+            List<Item> items = drawable(wanted);
             Object builder = actionBuilder.newInstance();
             copyAction.invoke(builder, template);
-            Object array = Array.newInstance(entryClass, newEntries.size());
-            for (int i = 0; i < newEntries.size(); i++) Array.set(array, i, newEntries.get(i));
+            Object array = Array.newInstance(entryClass, items.size());
+            String[] labels = new String[items.size()];
+            int[] icons = new int[items.size()];
+            for (int i = 0; i < items.size(); i++) {
+                Item item = items.get(i);
+                Array.set(array, i, item.entry);
+                icons[i] = item.icon;
+                // Gboard draws the icon only when the label is this very String object.
+                labels[i] = item.icon != 0 && (item.label == null || item.label.isEmpty())
+                        ? noLabel : item.label;
+            }
             setEntries.invoke(builder, array);
-            setPopupLabels.invoke(builder, (Object) labels.toArray(new String[0]));
-            int[] icons = (int[]) popupIcons.get(template);
-            int[] newIcons = new int[newEntries.size()];
-            if (icons != null && icons.length == 1) Arrays.fill(newIcons, icons[0]);
-            actionBuilderIcons.set(builder, newIcons);
+            setPopupLabels.invoke(builder, (Object) labels);
+            actionBuilderIcons.set(builder, icons);
             return buildAction.invoke(builder);
         }
 

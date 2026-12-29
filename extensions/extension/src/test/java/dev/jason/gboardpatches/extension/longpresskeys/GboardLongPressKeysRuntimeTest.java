@@ -72,4 +72,39 @@ public class GboardLongPressKeysRuntimeTest {
         assertEquals("\u20ab", GboardLongPressKeysRuntime.currencySymbol("vi-vn"));
         assertEquals("\u20ab", GboardLongPressKeysRuntime.currencySymbol("vi"));
     }
+
+    @Test
+    public void popupIconsStayWithTheirEntries() {
+        // V: the symbol ' and then Paste, which has an icon and no text.
+        assertEquals(0, GboardLongPressKeysRuntime.iconAt(new int[] {0, 77}, 0));
+        assertEquals(77, GboardLongPressKeysRuntime.iconAt(new int[] {0, 77}, 1));
+        assertEquals(5, GboardLongPressKeysRuntime.iconAt(new int[] {5}, 3));
+        assertEquals(0, GboardLongPressKeysRuntime.iconAt(new int[0], 0));
+        assertEquals(0, GboardLongPressKeysRuntime.iconAt(null, 0));
+    }
+
+    @Test
+    public void reorderingKeepsTheIcon() throws Exception {
+        List<GboardLongPressKeysRuntime.Item> stock = new ArrayList<>(Arrays.asList(
+                new GboardLongPressKeysRuntime.Item("paste", null, "", 77),
+                new GboardLongPressKeysRuntime.Item("quote", "'", "'")));
+        GboardLongPressKeysRuntime.Arranged arranged = GboardLongPressKeysRuntime.arrange(
+                null, stock, "v", false, false, "en-us", "");
+        assertEquals(Arrays.asList("quote", "paste"), entries(arranged));
+        assertEquals(77, arranged.items.get(1).icon);
+    }
+
+    @Test
+    public void entriesWithNothingToDrawAreDropped() {
+        GboardLongPressKeysRuntime.Item quote =
+                new GboardLongPressKeysRuntime.Item("quote", "'", "'");
+        GboardLongPressKeysRuntime.Item paste =
+                new GboardLongPressKeysRuntime.Item("paste", null, "", 77);
+        GboardLongPressKeysRuntime.Item blank =
+                new GboardLongPressKeysRuntime.Item("blank", null, "");
+        assertEquals(Arrays.asList(quote, paste),
+                GboardLongPressKeysRuntime.drawable(Arrays.asList(quote, blank, paste)));
+        assertEquals(Arrays.asList(blank),
+                GboardLongPressKeysRuntime.drawable(Arrays.asList(blank)));
+    }
 }
