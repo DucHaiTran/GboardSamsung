@@ -396,4 +396,35 @@ public class VoicePunctuationTransformerTest {
         // Text Gboard does not show yet keeps its own case.
         assertEquals("Ok rồi\n", VoicePunctuationTransformer.caseFrom("ok", "Ok rồi\n"));
     }
+
+    @Test
+    public void dropsTextTypedAgainWhenTheMicStops() {
+        String head = "Thế lớp discovery 1 thì học ";
+        String rest = "vào buổi nào em";
+        assertEquals(rest, VoicePunctuationTransformer.withoutRepeat(head + rest, head, rest));
+        // Gboard adds marks and changes case as it commits, or keeps only the end.
+        assertEquals("Vào buổi nào em?", VoicePunctuationTransformer.withoutRepeat(
+                "thế lớp Discovery 1, thì học, Vào buổi nào em?", head, rest));
+        assertEquals("vào buổi nào em", VoicePunctuationTransformer.withoutRepeat(
+                "1 thì học vào buổi nào em", head, rest));
+        // Nothing was left composing.
+        assertEquals("", VoicePunctuationTransformer.withoutRepeat(
+                "Vào buổi nào em? ", "vào buổi nào em? ", ""));
+        // Not a repeat.
+        assertNull(VoicePunctuationTransformer.withoutRepeat(rest, head, rest));
+        assertNull(VoicePunctuationTransformer.withoutRepeat("Vào buổi nào em?", head, rest));
+        assertNull(VoicePunctuationTransformer.withoutRepeat("dạ " + rest, head, rest));
+        assertNull(VoicePunctuationTransformer.withoutRepeat("a", head, ""));
+    }
+
+    @Test
+    public void casesTheFirstLetterOfTextWithAddedMarks() {
+        assertTrue(VoicePunctuationTransformer.sameWords(
+                "Không nhắn, tắt mic.", "không nhắn tắt mic"));
+        assertFalse(VoicePunctuationTransformer.sameWords("không nhắn", "không nhắn tắt"));
+        assertEquals("không nhắn, tắt mic.", VoicePunctuationTransformer.firstLetterFrom(
+                "Không nhắn, tắt mic.", "không nhắn tắt mic"));
+        // Another letter: left alone.
+        assertEquals("Khi", VoicePunctuationTransformer.firstLetterFrom("Khi", "nhắn"));
+    }
 }

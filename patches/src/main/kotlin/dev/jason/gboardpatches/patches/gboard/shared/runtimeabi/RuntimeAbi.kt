@@ -40,6 +40,7 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     SECOND_TOOLBAR_RESIZE_LIMITS("Ldev/jason/gboardpatches/extension/secondtoolbar/GboardSecondToolbarResize;->extendLimits(Ljava/lang/Object;Ljava/lang/Object;)I"),
     SWIFTKEY_SKIN_DEFAULT_HEIGHT("Ldev/jason/gboardpatches/extension/swiftkeyskin/GboardSwiftKeySkinRuntime;->defaultHeight(Ljava/lang/Object;I)I"),
     VOICE_PUNCTUATION_ON_VOICE_RESULT("Ldev/jason/gboardpatches/extension/advancedvoice/GboardVoicePunctuationRuntime;->onVoiceResult(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;"),
+    VOICE_PUNCTUATION_ON_MIC_STOPPING("Ldev/jason/gboardpatches/extension/advancedvoice/GboardVoicePunctuationRuntime;->onMicStopping()V"),
     VOICE_MIC_ICON_DRAW("Ldev/jason/gboardpatches/extension/advancedvoice/GboardVoiceMicIcon;->draw(Landroid/view/View;Landroid/graphics/Canvas;)Z"),
     VOICE_LANGUAGE_ON_KEYBOARD_CLOSED("Ldev/jason/gboardpatches/extension/advancedvoice/GboardVoiceLanguageRuntime;->onKeyboardClosed()V"),
     VOICE_LANGUAGE_OVERRIDE_PRIMARY("Ldev/jason/gboardpatches/extension/advancedvoice/GboardVoiceLanguageRuntime;->overridePrimary(Ljava/lang/Object;)Ljava/lang/Object;"),

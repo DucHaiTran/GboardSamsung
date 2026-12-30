@@ -120,6 +120,17 @@ public final class GboardVoicePunctuationRuntime {
     private static String handedText;
     /** A hypothesis was handed since the last onUpdateSelection: Gboard composes it now. */
     private static boolean handedSinceUpdate;
+    /**
+     * trySplit committed heldHead and left heldRest composing, but Gboard's decoder still holds
+     * both as the last hypothesis it was handed, and types all of it when the mic is stopped
+     * (see onMicStopping). Null once the decoder is handed anything else.
+     */
+    private static String heldHead;
+    private static String heldRest;
+    /** What onMicStopping took back from the decoder, to undo it should it type that anyway. */
+    private static final long STOP_REPAIR_MS = 2000L;
+    private static String stoppedHead;
+    private static long stoppedAt = -1L;
     static final char LINE_SEPARATOR = '\u2028';
     private static final Runnable FIRE = GboardVoicePunctuationRuntime::fire;
     /** When the recognizer last sent a hypothesis; the mic icon shows speech from it. */
@@ -261,6 +272,11 @@ public final class GboardVoicePunctuationRuntime {
                     MAIN.post(() -> repairCommit(service, oldStart, oldLength, expected));
                 }
             }
+            String stopped = justStoppedHead();
+            if (!wasComposing && !composing && stopped != null && oldSelStart == oldSelEnd
+                    && newSelEnd > oldSelEnd && oldSelEnd == splitCursor) {
+                MAIN.post(() -> removeRepeat(service, oldSelEnd, stopped));
+            }
             // Before restoreLineBreaks, which must not type the same line break again.
             if (splitArmed) MAIN.post(() -> trySplit(service));
             if (!composing && separatorsPending) {
@@ -284,6 +300,85 @@ public final class GboardVoicePunctuationRuntime {
                 MAIN.post(() -> trimSpaceAfterLineBreak(service));
             }
         } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * Hook at the start of LatinIme.fI(), which tells the decoder that voice typing ended: it
+     * then types the last hypothesis it was handed over the composing text. When part of that
+     * one is committed already, that part would be typed twice, so hand the decoder only what is
+     * still composing. Not done right at the commit: the decoder capitalizes the first word of
+     * what it is handed, which would show in a message sent without stopping the mic.
+     */
+    public static void onMicStopping() {
+        try {
+            if (applying || heldHead == null) return;
+            String head = heldHead;
+            String rest = heldRest;
+            heldHead = null;
+            heldRest = null;
+            InputMethodService service = serviceRef.get();
+            Object sink = sinkRef.get();
+            Object result = lastResult;
+            if (service == null || sink == null || result == null || lastFinal) return;
+            InputConnection connection = service.getCurrentInputConnection();
+            if (connection == null || selStart != selEnd) return;
+            // Only while the field still ends with that text: not once the message was sent.
+            String wanted = head + rest;
+            if (wanted.length() > 64) wanted = wanted.substring(wanted.length() - 64);
+            CharSequence before = connection.getTextBeforeCursor(wanted.length(), 0);
+            boolean composing = candStart >= 0 && candEnd > candStart;
+            if (before == null || !wanted.equalsIgnoreCase(before.toString())
+                    || composing == rest.isEmpty()) {
+                debug("mic stopping: field does not end with " + quote(tail(wanted)));
+                return;
+            }
+            stoppedHead = head;
+            stoppedAt = SystemClock.uptimeMillis();
+            Proto proto = Proto.of(result);
+            String[] texts = proto == null ? null : proto.texts(result);
+            if (texts == null || texts.length == 0) return;
+            for (int index = 0; index < texts.length; index++) texts[index] = "";
+            texts[texts.length - 1] = rest;
+            Object rebuilt = proto.rebuild(result, texts);
+            if (rebuilt == null) return;
+            applying = true;
+            try {
+                proto.dispatch(sink, rebuilt, lastOptions, lastExtra);
+            } finally {
+                applying = false;
+            }
+            debug("mic stopping: decoder handed " + quote(rest) + " without " + quote(head));
+        } catch (Throwable failure) {
+            applying = false;
+            debug("mic stopping failed " + failure);
+        }
+    }
+
+    /** The text committed just before the mic was stopped; null when that was not just now. */
+    private static String justStoppedHead() {
+        return stoppedAt >= 0 && SystemClock.uptimeMillis() - stoppedAt <= STOP_REPAIR_MS
+                ? stoppedHead : null;
+    }
+
+    /** Stopping the mic typed text at start that was committed already: delete it again. */
+    private static void removeRepeat(InputMethodService service, int start, String head) {
+        if (selStart != selEnd || (candStart >= 0 && candEnd > candStart)) return;
+        int length = selEnd - start;
+        if (length <= 0) return;
+        try {
+            InputConnection connection = service.getCurrentInputConnection();
+            CharSequence typed = connection == null ? null
+                    : connection.getTextBeforeCursor(length, 0);
+            if (typed == null || typed.length() != length) return;
+            String kept = VoicePunctuationTransformer.withoutRepeat(typed.toString(), head, "");
+            if (kept == null) return;
+            stoppedHead = null;
+            boolean viaGboard = replaceViaGboard(service, length, kept);
+            debug("removed repeat " + quote(typed) + " viaGboard=" + viaGboard);
+        } catch (Throwable failure) {
+            applying = false;
+            debug("remove repeat failed " + failure);
         }
     }
 
@@ -605,6 +700,9 @@ public final class GboardVoicePunctuationRuntime {
     }
 
     private static void handed(String visible, boolean isFinal) {
+        heldHead = null;
+        heldRest = null;
+        stoppedHead = null;
         handedText = visible;
         handedSinceUpdate = !isFinal && visible != null && !visible.isEmpty();
     }
@@ -763,6 +861,8 @@ public final class GboardVoicePunctuationRuntime {
         candEnd = rest.isEmpty() ? -1 : cursor + rest.length();
         handedText = rest;
         handedSinceUpdate = false;
+        heldHead = head;
+        heldRest = rest;
         debug("commit: committed " + quote(head) + " composing " + quote(rest)
                 + " words=" + splitWords);
     }
@@ -777,7 +877,11 @@ public final class GboardVoicePunctuationRuntime {
         if (service == null || selStart != selEnd) return;
         if (candStart >= 0 && candEnd > candStart) return;
         int length = selEnd - start;
-        if (length <= 0 || length > oldLength + 200) return;
+        String stopped = justStoppedHead();
+        if (length <= 0
+                || length > oldLength + 200 + (stopped == null ? 0 : stopped.length())) {
+            return;
+        }
         try {
             InputConnection connection = service.getCurrentInputConnection();
             if (connection == null) return;
@@ -794,9 +898,22 @@ public final class GboardVoicePunctuationRuntime {
             String replacement;
             int deleteCount;
             String text = got.substring(spaces.length());
-            if (text.length() >= expected.length()) {
+            String single = stopped == null ? null
+                    : VoicePunctuationTransformer.withoutRepeat(got, stopped, expected);
+            if (single != null) {
+                // Stopping the mic typed text again that was committed before this.
+                stoppedHead = null;
+                deleteCount = got.length();
+                replacement = VoicePunctuationTransformer.firstLetterFrom(single, expected);
+            } else if (text.length() >= expected.length()
+                    && !text.regionMatches(true, 0, expected, 0, expected.length())) {
+                // Gboard may add marks as it commits; the first letter is still ours to case.
+                if (!VoicePunctuationTransformer.sameWords(text, expected)) return;
+                replacement = VoicePunctuationTransformer.firstLetterFrom(text, expected);
+                if (replacement.equals(text)) return;
+                deleteCount = text.length();
+            } else if (text.length() >= expected.length()) {
                 String head = text.substring(0, expected.length());
-                if (!head.equalsIgnoreCase(expected)) return;
                 // Gboard's case but where a sentence or line starts.
                 String fixed = VoicePunctuationTransformer.caseFrom(head, expected);
                 boolean trim = lineStarts && !spaces.isEmpty();
@@ -842,6 +959,8 @@ public final class GboardVoicePunctuationRuntime {
         splitRaw = null;
         splitCursor = -1;
         splitArmed = false;
+        heldHead = null;
+        heldRest = null;
         if (had) debug("new utterance (" + why + ")");
     }
 

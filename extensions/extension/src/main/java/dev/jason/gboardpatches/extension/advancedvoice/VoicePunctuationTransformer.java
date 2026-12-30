@@ -157,6 +157,69 @@ final class VoicePunctuationTransformer {
         return new String(chars);
     }
 
+    /** The words of text without the marks around them; tokens of only marks are left out. */
+    private static List<Token> plainWords(String text) {
+        List<Token> words = new ArrayList<>();
+        for (Token token : tokenize(text == null ? "" : text)) {
+            String norm = token.norm;
+            int start = 0;
+            int end = norm.length();
+            while (start < end && !isWordCodePoint(norm.charAt(start))) start++;
+            while (end > start && !isWordCodePoint(norm.charAt(end - 1))) end--;
+            if (end > start) {
+                words.add(new Token(token.start, token.end, norm.substring(start, end)));
+            }
+        }
+        return words;
+    }
+
+    private static boolean sameWords(List<Token> a, int from, List<Token> b, int at, int count) {
+        for (int index = 0; index < count; index++) {
+            if (!a.get(from + index).norm.equals(b.get(at + index).norm)) return false;
+        }
+        return true;
+    }
+
+    /** Whether the texts are the same words but for case and marks. */
+    static boolean sameWords(String a, String b) {
+        List<Token> first = plainWords(a);
+        List<Token> second = plainWords(b);
+        return first.size() == second.size() && sameWords(first, 0, second, 0, first.size());
+    }
+
+    /**
+     * got, which Gboard typed after head for what should have been rest, without the words of
+     * head it starts with: it typed head (or the end of it) a second time. Null when got is not
+     * that. Marks and case may differ.
+     */
+    static String withoutRepeat(String got, String head, String rest) {
+        List<Token> gotWords = plainWords(got);
+        List<Token> headWords = plainWords(head);
+        List<Token> restWords = plainWords(rest);
+        int repeated = gotWords.size() - restWords.size();
+        if (repeated <= 0 || repeated > headWords.size()) return null;
+        if (!sameWords(gotWords, 0, headWords, headWords.size() - repeated, repeated)) return null;
+        if (!sameWords(gotWords, repeated, restWords, 0, restWords.size())) return null;
+        return restWords.isEmpty() ? "" : got.substring(gotWords.get(repeated).start);
+    }
+
+    /** text with its first letter in the case of ours' first letter, when they are the same. */
+    static String firstLetterFrom(String text, String ours) {
+        int at = firstLetter(text);
+        int from = firstLetter(ours);
+        if (at < 0 || from < 0) return text;
+        char letter = ours.charAt(from);
+        if (Character.toLowerCase(letter) != Character.toLowerCase(text.charAt(at))) return text;
+        return text.substring(0, at) + letter + text.substring(at + 1);
+    }
+
+    private static int firstLetter(String text) {
+        for (int index = 0; index < text.length(); index++) {
+            if (Character.isLetter(text.charAt(index))) return index;
+        }
+        return -1;
+    }
+
     /** The last count words of raw's first words words, normalized. */
     static String[] lastWords(String raw, int words, int count) {
         List<Token> tokens = tokenize(raw == null ? "" : raw);

@@ -83,6 +83,11 @@ private fun BytecodePatchContext.applyVoiceExtras() {
         check-cast p1, Laaru;
     """.trimIndent())
 
+    // fI() has the decoder type the last hypothesis when the mic is stopped.
+    val stopping = findMutableMethodOrThrow(GboardMethodTarget(
+        "Lcom/google/android/apps/inputmethod/libs/latin5/LatinIme;", "fI", emptyList(), "V"))
+    stopping.addCallOnce(0, RuntimeCallId.VOICE_PUNCTUATION_ON_MIC_STOPPING, "")
+
     val primary = findMutableMethodOrThrow(GboardMethodTarget(
         "Lvec;", "aV", listOf("Landroid/content/Context;", "Ltgf;"), "Lsfc;"))
     val primaryInstructions = primary.implementation!!.instructions.toList()

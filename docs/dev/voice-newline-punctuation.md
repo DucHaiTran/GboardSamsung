@@ -43,6 +43,8 @@ cách gỡ lỗi. Mục đích là lần sau không phải dò lại từ đầu
 - Đầu hàm `LatinIme.j(aaru, sgm, String)` gọi `onVoiceResult(sink, result, options, extra)`.
   Mọi kiểu nhập giọng nói của Gboard đều đưa kết quả qua hàm này. Hàm móc trả về kết quả mà
   Gboard sẽ hiển thị, có thể đã sửa.
+- Đầu hàm `LatinIme.fI()` (báo hết giọng nói khi tắt mic) gọi `onMicStopping()` (mục 7, "Câu bị
+  lặp khi tắt mic").
 - `onUpdateSelection` của bàn phím gọi `onUpdateSelection(...)` để biết con trỏ và vùng đang
   soạn.
 - Đầu hàm `VoiceSolidPulsatingAnimationView.onDraw` gọi `GboardVoiceMicIcon.draw` (icon mic).
@@ -194,6 +196,26 @@ có lần 4 từ, nên giữ 4 từ cuối đang soạn là đủ.
        `caseFrom`. Các chữ khác giữ như Gboard hiện.
      - Văn bản đứng ngay sau "\n" thì bỏ dấu cách Gboard thêm ở đầu.
 
+### Câu bị lặp khi tắt mic (bản +13 trở về trước)
+
+- **Dấu hiệu**: đọc "Thế lớp discovery 1 thì học vào buổi nào em", bấm tắt mic thì ra "Thế lớp
+  discovery 1 thì học Thế lớp discovery 1 thì học vào buổi nào em". Bấm gửi luôn thì không bị. Câu
+  tối đa 40 ký tự, chưa có dấu, cũng không bị.
+- **Nguyên nhân**: khi tắt mic, bộ giải mã native ghi ra **giả thuyết cuối cùng nó được gửi**. Runtime
+  ghi hẳn phần đầu câu (`trySplit`) mà không báo cho nó, nên nếu sau đó không có giả thuyết nào nữa,
+  nó ghi lại cả câu vào chỗ phần còn đang soạn. Trong log: `commit: committed […]`, rồi `update
+  sel=43,43 cand=28,43`, rồi `update sel=71,71 cand=-1,-1` (dài thêm đúng 28 ký tự đã ghi hẳn). Có dấu
+  ở cuối ("… chấm hỏi") cũng bị: không còn gì đang soạn nhưng cả đoạn được gõ thêm lần nữa.
+- **Sửa**:
+  1. `heldHead`/`heldRest` nhớ phần đã ghi hẳn mà bộ giải mã còn giữ. `onMicStopping` (đầu
+     `LatinIme.fI()`) gửi cho nó chỉ phần còn đang soạn, ngay trước khi nó được báo hết giọng nói. Chỉ
+     làm khi ô nhập vẫn kết thúc bằng chữ đó (chưa gửi tin, chưa sửa tay).
+  2. Dự phòng: trong 2 giây sau khi tắt mic, nếu chữ vẫn bị ghi lặp thì `repairCommit` hoặc
+     `removeRepeat` cắt phần lặp (`withoutRepeat` so theo từ, bỏ qua dấu và hoa/thường vì Gboard có
+     thể thêm dấu khi ghi).
+- Không gửi lại ngay lúc ghi hẳn: bộ giải mã viết hoa chữ đầu của phần nhận được ("vào" → "Vào"), sẽ
+  lộ ra trong tin nhắn gửi luôn mà không tắt mic.
+
 ### Chữ đầu dòng không được viết hoa
 
 - **Nguyên nhân 1**: hai giả thuyết tới cách nhau khoảng 26 ms, trước khi `onUpdateSelection`
@@ -245,6 +267,8 @@ có lần 4 từ, nên giữ 4 từ cuối đang soạn là đủ.
   - `commit waits: composing […] sent […]`: Gboard chưa soạn xong bản đã gửi, sẽ thử lại.
   - `repaired commit: […] -> […] viaGboard=…`: Gboard ghi hẳn thiếu chữ hoặc đổi hoa/thường, đã
     đặt lại chữ đã gửi.
+  - `mic stopping: decoder handed […] without […]`: tắt mic, bộ giải mã chỉ còn giữ phần đang soạn.
+  - `removed repeat […]`: chữ vẫn bị ghi lặp, đã xóa phần lặp.
   - `new utterance (lý do)`: trạng thái câu nói được làm lại từ đầu.
   - `deleted N word(s) …`, `restored line breaks …`, `trimmed N space(s) …`.
 - Khi máy không cho xem giao diện (app riêng tư), chỉ dựa vào log này, không chụp màn hình.
@@ -261,7 +285,9 @@ có lần 4 từ, nên giữ 4 từ cuối đang soạn là đủ.
 6. "Xóa từ" ngay sau một dấu hoặc sau "xuống dòng": xóa đúng dấu hoặc lần xuống dòng đó trước.
 7. Bấm gửi lúc chữ còn gạch chân, rồi nói câu mới: vẫn ra chữ.
 8. Chạm vào văn bản để dừng mic: chữ còn đủ, con trỏ ở chỗ chạm.
-9. Trong log không còn `commit waits` lặp lại nhiều lần cho cùng một câu.
+9. Nói một câu hơn 40 ký tự, chờ phần đầu hết gạch chân, bấm tắt mic: câu chỉ có một lần. Làm lại với
+   câu kết thúc bằng "chấm hỏi". Rồi thử bấm gửi luôn, không tắt mic.
+10. Trong log không còn `commit waits` lặp lại nhiều lần cho cùng một câu.
 
 ## 10. Bẫy khi build tay
 
@@ -285,3 +311,4 @@ có lần 4 từ, nên giữ 4 từ cuối đang soạn là đủ.
 | +7 | Sau khi xuống dòng, phần sau là câu mới (cắt theo từ, đánh số lại khóa). Làm lại trạng thái khi gửi tin, dời con trỏ, câu khác hẳn hoặc mic bật lại. Sửa lỗi nói không ra chữ |
 | +7 (lần 2) | Ghi hẳn chữ trước mỗi dấu đã xác nhận, ghi sớm chữ dài (chỉ 4 từ cuối còn gạch chân). Sửa mất chữ khi bấm tắt mic (`repairCommit`), chữ đầu dòng không viết hoa |
 | +7 (lần 3) | "Xuống dòng" xuống ngay: so khớp chữ đang soạn không phân biệt hoa/thường; giữ hoa/thường của Gboard trừ chữ đầu câu, đầu dòng (`caseFrom`); bỏ dấu cách ở đầu dòng khi ghi hẳn |
+| +14 | Tắt mic không còn ghi lặp phần câu đã ghi hẳn (`onMicStopping`, `withoutRepeat`) |
