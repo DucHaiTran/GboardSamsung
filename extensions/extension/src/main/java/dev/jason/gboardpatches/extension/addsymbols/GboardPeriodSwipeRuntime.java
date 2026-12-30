@@ -4,12 +4,14 @@ import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * A swipe on the period key opens its long-press popup ("! , . ?") at once, as on SwiftKey, so
+ * A swipe on the period key opens its long-press popup ("! . , ?") at once, as on SwiftKey, so
  * the finger picks a symbol without the long-press wait. Gboard already handles slide actions on
  * keys (the Japanese flick keys use them); the period key just has none. This adds SLIDE_UP,
  * SLIDE_LEFT and SLIDE_RIGHT actions to its definition; when Gboard switches to one of them
@@ -23,6 +25,8 @@ import java.util.WeakHashMap;
 public final class GboardPeriodSwipeRuntime {
     private static final int KEYCODE_PERIOD = 56;
     private static final String QUESTION = "?";
+    /** The popup before "," became its preselected cell; shown as "! , . ?". */
+    private static final List<String> OLD_POPUP = Arrays.asList(".", "?", ",", "!");
 
     private static final Map<ClassLoader, Handles> HANDLES = new WeakHashMap<>();
     /** Gboard reuses definitions; patch each one once. */
@@ -101,6 +105,10 @@ public final class GboardPeriodSwipeRuntime {
         }
         Object metadataBuilder = handles.metadataBuilderConstructor.newInstance();
         handles.copyMetadata.invoke(metadataBuilder, metadata);
+        Object commaPopup = commaFirst(handles, longPress);
+        if (commaPopup != null) {
+            handles.putAction.invoke(metadataBuilder, commaPopup);
+        }
         // HIGH counts a swipe after about 21 px on the S25 (NORMAL needs 42, LESS 84), so the
         // popup opens about as soon as the finger starts moving, as on SwiftKey.
         Object sensitivity = handles.builderSensitivity.get(metadataBuilder);
@@ -122,6 +130,43 @@ public final class GboardPeriodSwipeRuntime {
         }
         log("period key gets swipe for ? (sensitivity was " + sensitivityName + ")");
         return patched;
+    }
+
+    /**
+     * The long-press action with "," in the preselected cell, or null when it is not the
+     * ". ? , !" popup. The layout XML already says ", ? . !", but Gboard keeps parsed keyboards
+     * on disk (cache/auto_clean/kb_def) until its versionCode changes, which a patched build
+     * never does, so an updated install still gets the old order from there.
+     */
+    private static Object commaFirst(Handles handles, Object longPress) throws Throwable {
+        Object[] entries = handles.entries(longPress);
+        List<String> data = new ArrayList<>();
+        for (Object entry : entries) {
+            Object value = handles.entryData.get(entry);
+            data.add(value == null ? null : value.toString());
+        }
+        int comma = commaToSwap(data);
+        if (comma < 0) {
+            return null;
+        }
+        Object array = Array.newInstance(
+                handles.entryConstructor.getDeclaringClass(), entries.length);
+        String[] labels = new String[entries.length];
+        for (int i = 0; i < entries.length; i++) {
+            int from = i == 0 ? comma : i == comma ? 0 : i;
+            Array.set(array, i, entries[from]);
+            labels[i] = data.get(from);
+        }
+        Object builder = handles.actionBuilderConstructor.newInstance();
+        handles.copyAction.invoke(builder, longPress);
+        handles.setEntries.invoke(builder, array);
+        handles.setPopupLabels.invoke(builder, (Object) labels);
+        return handles.buildAction.invoke(builder);
+    }
+
+    /** Where "," is in the old ". ? , !" list, to trade places with "."; -1 for any other list. */
+    static int commaToSwap(List<String> data) {
+        return OLD_POPUP.equals(data) ? OLD_POPUP.indexOf(",") : -1;
     }
 
     private static Object slide(Handles handles, Object press, Object type, Object entry)
@@ -185,8 +230,8 @@ public final class GboardPeriodSwipeRuntime {
     /**
      * Called at the start of Gboard's qin.n, which switches the touch to a new action while the
      * finger moves. When that action is one of the period key's swipes, open the key's
-     * long-press popup right away instead, as SwiftKey does: the finger then picks "!", ",",
-     * "." or "?" by where it goes, the same as after a long press. Returns true when the popup
+     * long-press popup right away instead, as SwiftKey does: the finger then picks "!", ".",
+     * "," or "?" by where it goes, the same as after a long press. Returns true when the popup
      * took over, so qin.n skips the swipe.
      */
     public static boolean openPopupForSlide(Object tracker, Object action) {

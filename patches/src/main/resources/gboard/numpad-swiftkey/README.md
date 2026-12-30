@@ -35,7 +35,7 @@ ABC ␣        ×  §  ¶  °  ↵
 | `res/values/public.xml` | merge into `res/values/public.xml` | Pins those ids to fixed numbers |
 | `res/xml-stock/xml_0x7f170c0a.xml` | replaces `res/xml/xml_0x7f170c0a.xml` | Letter long-press symbols in SwiftKey order, for `vi` and `en-US` only |
 | `res/xml-stock/xml_0x7f170c07.xml` | replaces `res/xml/xml_0x7f170c07.xml` | Maps the period key to `npk_period` for `vi` and `en-US` |
-| `res/xml-stock/xml_0x7f170efd.xml` | replaces `res/xml/xml_0x7f170efd.xml` | Defines `npk_period` (popup `! , . ?`, hint `,!?`) |
+| `res/xml-stock/xml_0x7f170efd.xml` | replaces `res/xml/xml_0x7f170efd.xml` | Defines `npk_period` (popup `! . , ?`, `,` preselected, hint `,!?`) |
 | `res/xml-stock/xml_0x7f170f00.xml` | replaces `res/xml/xml_0x7f170f00.xml` | Defines the Vietnamese tone keys `npk_vi_g/h/j/k/l` |
 | `res/values-stock/styles-key-gap.patch` | `patch -p1` on the decode | Caps the key bottom inset at 6dip in every theme, so the keys look taller |
 | `res/layout-stock/layout_0x7f0e050f.xml` | replaces `res/layout/layout_0x7f0e050f.xml` | Phone symbols-page bottom row without the `1234` key, so the space bar is centred |
@@ -66,7 +66,7 @@ Vietnamese only, tone mark first: `g` huyền/`-`, `h` hỏi/`+`, `j` ngã/`=`, 
 The tone items send the Telex letters `f r x s j` to the decoder. Not yet tested on a device.
 
 The popup puts the first item of `long_press_data` at the highlighted cell and the rest alternately
-to its right and left. `. ? , !` is therefore written in that order to display as `! , . ?`.
+to its right and left. `, ? . !` is therefore written in that order to display as `! . , ?`.
 
 ## Runtime side
 

@@ -1,4 +1,4 @@
-# Vuốt phím "." để mở bảng "! , . ?" (kiểu SwiftKey)
+# Vuốt phím "." để mở bảng "! . , ?" (kiểu SwiftKey)
 
 Ghi chép kỹ thuật cho tính năng vuốt phím "." trên GboardSamsung 18.5.4 (`18.5.4.993608717`).
 Tính năng nhìn đơn giản nhưng phải đi sâu vào bộ xử lý chạm của Gboard; tài liệu này lưu lại
@@ -11,8 +11,9 @@ dò lại từ đầu.
 ## 1. Hành vi
 
 - Chạm phím "." rồi nhích ngón lên, sang trái hoặc sang phải (~21 px) là bảng nhấn giữ
-  **"! , . ?"** hiện ngay, không phải chờ nhấn giữ.
+  **"! . , ?"** hiện ngay, không phải chờ nhấn giữ.
 - Ngón tay đi tới đâu thì chọn ký tự đó (giống hệt sau khi nhấn giữ); nhả tay là gõ.
+- Nhấn giữ rồi thả ngay: ra "," (ô chọn sẵn, từ 4.22.0+13; trước đó là ".").
 - Chạm thường vẫn ra ".". Gõ lướt (glide typing) không còn bắt đầu từ phím ".".
 - Nếu vì lý do gì không mở được bảng, cú vuốt vẫn gõ "?".
 
@@ -168,6 +169,13 @@ Tìm lại các lớp bằng chuỗi cố định thay vì tên:
 
 Trong Java, các tên trường Gboard được dùng qua reflection (`n`, `f`, `A`, `L`, `e`…) ở
 `GboardPeriodSwipeRuntime`; bản Gboard mới phải đối chiếu lại toàn bộ.
+
+### Sửa XML bàn phím mà máy vẫn hiện bản cũ
+
+Gboard lưu bàn phím đã đọc từ XML vào `cache/auto_clean/kb_def…` và chỉ bỏ khi `versionCode` (hoặc
+hệ điều hành) đổi. Bản vá giữ nguyên `versionCode`, nên cài đè xong vẫn dùng định nghĩa cũ. Vì vậy
+thứ tự "! . , ?" vừa nằm trong XML (`long_press_data=", ? . !"`), vừa được
+`GboardPeriodSwipeRuntime.commaFirst` đổi lúc chạy nếu gặp danh sách cũ `. ? , !`.
 
 ## 7. Cách dò lỗi đã dùng
 
